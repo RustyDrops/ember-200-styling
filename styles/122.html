@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearthlight Studio — Interior Design</title>
+<style>
+  :root{
+    --ink:#1d2f2b;
+    --ink-soft:#3f554e;
+    --cream:#fffaf0;
+    --paper:#fffdf7;
+    --teal:#0f4c4c;
+    --teal-deep:#0b3737;
+    --cobalt:#1d4e7a;
+    --saffron:#b96a00;
+    --saffron-bright:#d98e04;
+    --terra:#b14427;
+    --sand:#f3e5c8;
+    --sand-soft:#f8efdb;
+    --line:#d9c9a3;
+    --focus:#9a4a00;
+    --serif:Georgia,"Iowan Old Style","Times New Roman",Times,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    --mosaic:repeating-linear-gradient(90deg,var(--teal) 0 14px,var(--saffron-bright) 14px 28px,var(--terra) 28px 42px,var(--cobalt) 42px 56px,var(--cream) 56px 70px);
+    --diamond:conic-gradient(from 45deg,var(--teal) 0 25%,var(--saffron-bright) 0 50%,var(--terra) 0 75%,var(--cobalt) 0);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--serif);
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 1px 1px,rgba(15,76,76,.05) 1px,transparent 1.6px);
+    background-size:26px 26px;
+    background-color:var(--cream);
+    line-height:1.65;
+    font-size:18px;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%}
+  a{color:var(--teal)}
+  ::selection{background:var(--saffron-bright);color:#fff}
+
+  /* ---------- mosaic bands ---------- */
+  .mosaic-band{height:12px;background:var(--mosaic);background-size:70px 12px}
+  .diamond-band{
+    height:22px;
+    background:
+      var(--diamond) 0 0/22px 22px,
+      var(--diamond) 11px 11px/22px 22px;
+    background-color:var(--teal);
+    opacity:.92;
+  }
+
+  /* ---------- floating pill nav ---------- */
+  .site-header{position:sticky;top:14px;z-index:50;padding:0 20px}
+  .pillbar{
+    max-width:1180px;margin:0 auto;
+    display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+    background:rgba(255,253,247,.94);
+    backdrop-filter:blur(10px);
+    border:1.5px solid var(--line);
+    border-radius:999px;
+    padding:10px 12px 10px 26px;
+    box-shadow:0 10px 30px rgba(11,55,55,.14),0 2px 0 var(--sand);
+  }
+  .brand{
+    font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:.01em;
+    color:var(--teal-deep);text-decoration:none;white-space:nowrap;
+    display:flex;align-items:center;gap:10px;
+  }
+  .brand::before{
+    content:"";width:26px;height:26px;flex:none;border-radius:7px;
+    background:var(--diamond) 0 0/13px 13px,var(--diamond) 6.5px 6.5px/13px 13px;
+    background-color:var(--teal);
+    transform:rotate(0deg);
+    box-shadow:inset 0 0 0 2px var(--cream);
+  }
+  .main-nav{margin-left:auto}
+  .main-nav ul{display:flex;list-style:none;gap:4px;flex-wrap:wrap;align-items:center}
+  .main-nav a{
+    font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.11em;
+    text-transform:uppercase;text-decoration:none;color:var(--ink-soft);
+    padding:8px 16px;border-radius:999px;display:inline-block;
+    transition:background-color .25s,color .25s;
+  }
+  .main-nav a:hover{color:var(--teal-deep);background:var(--sand-soft)}
+  .main-nav a:active{background:var(--sand)}
+  .main-nav a[aria-current="page"]{background:var(--teal);color:#fff}
+  .main-nav a[aria-current="page"]:hover{background:var(--teal-deep);color:#fff}
+  .main-nav a:focus-visible,.brand:focus-visible{
+    outline:3px solid var(--focus);outline-offset:2px;
+  }
+
+  /* ---------- buttons: text + thin underline only, no fills ---------- */
+  .btn{
+    font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;text-decoration:none;
+    background:none;border:none;cursor:pointer;
+    color:var(--teal);
+    padding:2px 1px 7px;
+    border-bottom:2px solid var(--saffron-bright);
+    display:inline-flex;align-items:center;gap:8px;
+    transition:color .25s,border-color .25s,border-bottom-width .15s;
+  }
+  .btn::after{content:"→";font-weight:700;transition:transform .25s}
+  .btn:hover{color:var(--terra);border-bottom:3px solid var(--terra);padding-bottom:6px}
+  .btn:hover::after{transform:translateX(4px)}
+  .btn:active{color:var(--saffron);border-bottom-color:var(--saffron)}
+  .btn:disabled,.btn[disabled]{color:#8a948e;border-bottom:2px dashed #a9b4ac;cursor:not-allowed;pointer-events:none}
+  .btn:disabled::after{transform:none}
+  .btn:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:2px}
+  .btn-secondary{color:var(--ink-soft);border-bottom:1.5px solid var(--teal)}
+  .btn-secondary:hover{color:var(--teal-deep);border-bottom:2.5px solid var(--teal-deep);padding-bottom:5px}
+  .btn-small{font-size:12px;margin-left:6px;white-space:nowrap}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* ---------- hero: asymmetric two-column, photo right ---------- */
+  .hero{padding:52px 0 30px}
+  .hero-grid{
+    display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.85fr);
+    gap:56px;align-items:center;
+  }
+  .eyebrow{
+    font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--saffron);
+    display:flex;align-items:center;gap:12px;margin-bottom:22px;
+  }
+  .eyebrow::before{content:"";width:34px;height:2px;background:var(--mosaic);background-size:14px 2px;flex:none}
+  .eyebrow::after{content:"◆ ◆ ◆";font-size:8px;letter-spacing:3px;color:var(--teal)}
+  h1{
+    font-size:clamp(42px,5.4vw,68px);line-height:1.08;font-weight:400;
+    color:var(--teal-deep);letter-spacing:-.01em;margin-bottom:24px;max-width:12ch;
+  }
+  h1 em{font-style:italic;color:var(--terra)}
+  .hero p.lede{
+    font-size:20px;line-height:1.7;color:var(--ink-soft);max-width:44ch;margin-bottom:36px;
+  }
+  .hero-actions{display:flex;gap:34px;flex-wrap:wrap;align-items:center;margin-bottom:44px}
+  .hero-note{
+    font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-soft);display:flex;gap:10px;align-items:center;
+  }
+  .hero-note::before{content:"✦";color:var(--saffron-bright);font-size:14px}
+
+  .hero-photo{position:relative;min-width:0}
+  .hero-photo-frame{
+    border-radius:230px 230px 20px 20px;
+    padding:12px;
+    background:var(--paper);
+    border:1.5px solid var(--line);
+    box-shadow:0 24px 50px rgba(11,55,55,.18);
+    position:relative;
+  }
+  .hero-photo-frame::before{
+    content:"";position:absolute;inset:5px;border-radius:224px 224px 15px 15px;
+    border:2px solid transparent;
+    border-image:var(--mosaic) 1;
+    pointer-events:none;
+  }
+  .hero-photo-frame img.main-photo{
+    width:100%;height:520px;object-fit:cover;
+    border-radius:218px 218px 12px 12px;
+    filter:saturate(1.18) sepia(.10) contrast(1.02);
+  }
+  .hero-photo figcaption{
+    font-family:var(--sans);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink-soft);text-align:center;padding:14px 8px 4px;
+  }
+  .photo-inset{
+    position:absolute;left:-44px;bottom:44px;width:212px;
+    border-radius:14px;padding:7px;background:var(--paper);
+    border:1.5px solid var(--line);
+    box-shadow:0 16px 34px rgba(11,55,55,.22);
+    transform:rotate(-3deg);
+  }
+  .photo-inset img{width:100%;height:148px;object-fit:cover;border-radius:9px;filter:saturate(1.15) sepia(.08)}
+  .photo-inset figcaption{font-size:10px;padding:8px 4px 2px;text-align:left}
+
+  /* ---------- wide photo strip ---------- */
+  .photo-strip{padding:26px 0 6px}
+  .photo-strip figure{position:relative;border-radius:20px;overflow:hidden;border:1.5px solid var(--line);box-shadow:0 18px 40px rgba(11,55,55,.14)}
+  .photo-strip img{width:100%;height:340px;object-fit:cover;filter:saturate(1.2) sepia(.12)}
+  .photo-strip figcaption{
+    position:absolute;left:18px;bottom:18px;
+    font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:#fff;background:rgba(11,55,55,.86);padding:9px 16px;border-radius:999px;
+  }
+  .photo-strip figcaption::before{content:"◆ ";color:var(--saffron-bright)}
+
+  /* ---------- sections ---------- */
+  section.block{padding:64px 0 8px}
+  .section-head{margin-bottom:34px;max-width:640px}
+  .section-head .eyebrow{margin-bottom:12px}
+  h2{font-size:clamp(30px,3.6vw,42px);font-weight:400;line-height:1.15;color:var(--teal-deep)}
+  h2 em{font-style:italic;color:var(--terra)}
+  .section-head p{color:var(--ink-soft);margin-top:12px;font-size:18px}
+
+  /* feature cards */
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .card{
+    background:var(--paper);border:1.5px solid var(--line);border-radius:6px 22px 6px 22px;
+    padding:34px 28px 30px;position:relative;overflow:hidden;
+    transition:transform .3s,box-shadow .3s;
+  }
+  .card::before{content:"";position:absolute;inset:0 0 auto 0;height:10px;background:var(--mosaic);background-size:70px 10px}
+  .card::after{
+    content:"";position:absolute;right:-26px;bottom:-26px;width:92px;height:92px;border-radius:50%;
+    background:var(--diamond) 0 0/20px 20px,var(--diamond) 10px 10px/20px 20px;
+    background-color:var(--sand-soft);opacity:.5;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(11,55,55,.14)}
+  .card .num{
+    font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.24em;
+    color:var(--saffron);text-transform:uppercase;display:block;margin:6px 0 16px;
+  }
+  .card h3{font-size:24px;font-weight:400;color:var(--teal-deep);margin-bottom:10px;position:relative;z-index:1}
+  .card p{color:var(--ink-soft);font-size:17px;position:relative;z-index:1}
+
+  /* pricing */
+  .pricing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+  .price-card{
+    background:var(--paper);border:1.5px solid var(--line);border-radius:22px 6px 22px 6px;
+    padding:32px 28px;display:flex;flex-direction:column;
+  }
+  .price-card.featured{border:2.5px solid var(--teal);box-shadow:0 18px 38px rgba(11,55,55,.15);position:relative}
+  .price-card.featured::before{content:"";position:absolute;inset:0 0 auto 0;height:12px;border-radius:22px 6px 0 0;background:var(--mosaic);background-size:70px 12px}
+  .price-name{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--terra);margin-bottom:14px}
+  .price-card.featured .price-name{color:var(--saffron);padding-top:6px}
+  .price{font-size:46px;line-height:1;color:var(--teal-deep);font-weight:400}
+  .price-card p{color:var(--ink-soft);margin:14px 0 24px;font-size:17px;flex:1}
+  .price-card .btn{align-self:flex-start}
+
+  /* ---------- form ---------- */
+  .form-panel{
+    display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:52px;
+    background:var(--paper);border:1.5px solid var(--line);border-radius:26px;
+    padding:44px;position:relative;overflow:hidden;
+  }
+  .form-panel::before{content:"";position:absolute;inset:0 auto 0 0;width:12px;background:var(--mosaic);background-size:12px 70px}
+  .form-intro p{color:var(--ink-soft);margin-top:14px;font-size:18px;max-width:34ch}
+  .form-intro .diamond-chip{
+    width:64px;height:64px;margin-top:28px;border-radius:14px;
+    background:var(--diamond) 0 0/22px 22px,var(--diamond) 11px 11px/22px 22px;
+    background-color:var(--teal);box-shadow:inset 0 0 0 3px var(--cream);
+  }
+  form{display:grid;grid-template-columns:1fr 1fr;gap:24px 22px}
+  .field{display:flex;flex-direction:column;gap:7px}
+  .field.full{grid-column:1/-1}
+  label.lbl,.form-panel legend{
+    font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--teal);
+  }
+  input[type="text"],input[type="email"],select{
+    font-family:var(--serif);font-size:17px;color:var(--ink);
+    background:var(--cream);border:1.5px solid var(--line);border-radius:10px;
+    padding:12px 14px;width:100%;appearance:none;
+    transition:border-color .25s,box-shadow .25s;
+  }
+  select{
+    background-image:linear-gradient(45deg,transparent 49%,var(--teal) 50%),linear-gradient(-45deg,transparent 49%,var(--teal) 50%);
+    background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;
+    background-size:6px 6px;background-repeat:no-repeat;padding-right:36px;cursor:pointer;
+  }
+  input:hover,select:hover{border-color:var(--saffron-bright)}
+  input:focus-visible,select:focus-visible{
+    outline:3px solid var(--focus);outline-offset:2px;border-color:var(--teal);
+  }
+  input::placeholder{color:#7c8a82;font-style:italic}
+  fieldset{border:none}
+  .check-field{
+    flex-direction:row;align-items:flex-start;gap:12px;
+    font-family:var(--serif);font-size:16px;color:var(--ink-soft);text-transform:none;letter-spacing:0;
+    cursor:pointer;
+  }
+  .check-field input[type="checkbox"]{
+    appearance:none;width:22px;height:22px;flex:none;margin-top:2px;cursor:pointer;
+    border:1.5px solid var(--teal);border-radius:6px;background:var(--cream);
+    display:grid;place-content:center;transition:background-color .2s;
+  }
+  .check-field input[type="checkbox"]::before{
+    content:"✦";font-size:13px;line-height:1;color:#fff;transform:scale(0);transition:transform .15s;
+  }
+  .check-field input[type="checkbox"]:checked{background:var(--teal)}
+  .check-field input[type="checkbox"]:checked::before{transform:scale(1)}
+  .check-field input[type="checkbox"]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  form .submit-row{grid-column:1/-1;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+  .submit-row .hint{font-family:var(--sans);font-size:12px;letter-spacing:.06em;color:var(--ink-soft)}
+
+  /* ---------- table ---------- */
+  .table-wrap{
+    background:var(--paper);border:1.5px solid var(--line);border-radius:20px;overflow:hidden;
+    box-shadow:0 14px 32px rgba(11,55,55,.08);
+  }
+  .table-scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;min-width:520px}
+  caption{text-align:left}
+  thead th{
+    font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+    text-align:left;color:#fff;background:var(--teal-deep);padding:16px 22px;
+  }
+  tbody td{padding:18px 22px;font-size:17px;color:var(--ink);border-top:1px solid var(--sand)}
+  tbody tr:nth-child(even){background:var(--sand-soft)}
+  tbody tr{transition:background-color .2s}
+  tbody tr:hover{background:#f6e8c9}
+  td.project{font-weight:700;color:var(--teal-deep)}
+  td.person{font-style:italic;color:var(--ink-soft)}
+  .status{
+    font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    padding:5px 13px;border-radius:999px;display:inline-block;white-space:nowrap;
+  }
+  .status.done{color:var(--teal-deep);border:1.5px solid var(--teal);background:#eaf2ec}
+  .status.done::before{content:"◆ ";color:var(--saffron-bright);font-size:9px}
+  .status.progress{color:#7a3b00;border:1.5px dashed var(--saffron);background:#fdf3e0}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--teal-deep);color:#fdf6e3;margin-top:80px}
+  footer .diamond-band{background-color:var(--saffron)}
+  .footer-inner{
+    max-width:1180px;margin:0 auto;padding:44px 24px 38px;
+    display:flex;gap:28px;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  }
+  .footer-brand{font-size:23px;color:#fff}
+  .footer-brand .mark{
+    display:inline-grid;place-content:center;width:30px;height:30px;border-radius:9px;margin-right:12px;vertical-align:-7px;
+    background:var(--diamond) 0 0/15px 15px,var(--diamond) 7.5px 7.5px/15px 15px;background-color:var(--saffron-bright);
+    box-shadow:inset 0 0 0 2px var(--teal-deep);
+  }
+  footer p{font-size:16px;color:#e9dfc4}
+  footer .hours{font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#f0d9a0}
+  footer .mosaic-band{height:8px}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:minmax(0,1fr);gap:38px}
+    .hero-photo-frame img.main-photo{height:440px}
+    .photo-inset{left:auto;right:-6px;bottom:-24px;width:180px}
+    .photo-strip img{height:260px}
+    .cards,.pricing{grid-template-columns:minmax(0,1fr)}
+    .form-panel{grid-template-columns:minmax(0,1fr);gap:30px;padding:34px 26px}
+    .hero{padding-top:38px}
+  }
+  @media (max-width:560px){
+    body{font-size:17px}
+    .site-header{top:8px;padding:0 12px}
+    .pillbar{border-radius:24px;padding:14px 16px;gap:10px;justify-content:center;text-align:center}
+    .brand{width:100%;justify-content:center}
+    .main-nav{margin:0}
+    .main-nav ul{justify-content:center}
+    .main-nav a{padding:7px 12px;font-size:11.5px}
+    .btn-small{margin-left:0}
+    .wrap{padding:0 16px}
+    h1{font-size:40px}
+    .hero-actions{gap:22px}
+    .hero-photo-frame img.main-photo{height:360px}
+    .photo-inset{position:static;width:100%;transform:none;margin-top:12px;box-shadow:none}
+    .photo-inset img{height:150px}
+    .photo-strip img{height:200px}
+    form{grid-template-columns:minmax(0,1fr)}
+    .price{font-size:40px}
+    .footer-inner{justify-content:center;text-align:center}
+    section.block{padding-top:48px}
+  }
+
+  /* ===== SHOWCASE MOTION LAYER v2 — 122 Moroccan Mosaic =====
+     M187 Layered cutout reveal + E147 Glassmorphism (Typography) adapted:
+     hero depth layers part like mosaic tiles; glass pill caption layers
+     separate on hover. Entrance ends exactly at the static layout. */
+  @keyframes moroccanmosaicParallaxLayersIn{
+    from{opacity:0;transform:translate3d(0,var(--enter-x,32px),0) rotate(var(--enter-rotate,0deg))}
+    to{opacity:1;transform:translate3d(0,0,0) rotate(var(--enter-rotate,0deg))}
+  }
+  @keyframes moroccanmosaicAmbientDrift{
+    from{transform:translate3d(0,0,0)}
+    to{transform:translate3d(-6px,0,0)}
+  }
+  /* Hero entrance — center (text column) first, then outward:
+     foreground 32px / frame 16px (half) / inset 8px (quarter),
+     86ms steps, 686ms each; last ends at 172+686=858ms (<1.4s). */
+  .hero-grid>div:first-child{
+    --enter-x:32px;
+    animation:moroccanmosaicParallaxLayersIn 686ms cubic-bezier(0.16,1,0.3,1) 0ms backwards;
+  }
+  .hero-photo-frame{
+    --enter-x:16px;
+    animation:moroccanmosaicParallaxLayersIn 686ms cubic-bezier(0.16,1,0.3,1) 86ms backwards;
+  }
+  .hero-photo-frame img.main-photo{will-change:transform,opacity}
+  .photo-inset{
+    --enter-x:8px;
+    --enter-rotate:-3deg;
+    animation:moroccanmosaicParallaxLayersIn 686ms cubic-bezier(0.16,1,0.3,1) 172ms backwards;
+  }
+  @media (max-width:560px){
+    .photo-inset{--enter-rotate:0deg}
+  }
+  /* Signature ambient (the one): background diamond layer drifts 6px
+     opposite the foreground entrance direction, 10s alternate. */
+  .form-intro .diamond-chip{
+    animation:moroccanmosaicAmbientDrift 10s ease-in-out infinite alternate;
+    will-change:transform;
+  }
+  /* Scroll reveals (below fold) — hidden only when JS adds .reveal-init,
+     so content is fully visible with JavaScript disabled. */
+  html.reveal-init .reveal{opacity:0}
+  html.reveal-init .reveal.is-revealed{
+    opacity:1;
+    --enter-x:16px;
+    animation:moroccanmosaicParallaxLayersIn 686ms cubic-bezier(0.16,1,0.3,1) backwards;
+  }
+  html.reveal-init .cards .card.is-revealed,
+  html.reveal-init .pricing .price-card.is-revealed{animation-delay:0ms}
+  html.reveal-init .cards .card:nth-child(2).is-revealed,
+  html.reveal-init .pricing .price-card:nth-child(2).is-revealed{animation-delay:86ms}
+  html.reveal-init .cards .card:nth-child(3).is-revealed,
+  html.reveal-init .pricing .price-card:nth-child(3).is-revealed{animation-delay:172ms}
+  /* Hover: layers separate — text shifts 2px one way, pattern/photo 2px back. */
+  .card .num,.card h3,.card p{transition:transform .35s cubic-bezier(0.16,1,0.3,1)}
+  .card::after{transition:transform .35s cubic-bezier(0.16,1,0.3,1)}
+  .card:hover .num,.card:hover h3,.card:hover p{transform:translate3d(2px,0,0)}
+  .card:hover::after{transform:translate3d(-2px,-2px,0)}
+  .price-card{transition:transform .35s cubic-bezier(0.16,1,0.3,1)}
+  .price-card:hover{transform:translateY(-4px)}
+  .price-card .price-name,.price-card .price,.price-card p{transition:transform .35s cubic-bezier(0.16,1,0.3,1)}
+  .price-card:hover .price-name,.price-card:hover .price,.price-card:hover p{transform:translate3d(2px,0,0)}
+  .photo-strip img{transition:transform .35s cubic-bezier(0.16,1,0.3,1)}
+  .photo-strip figcaption{transition:transform .35s cubic-bezier(0.16,1,0.3,1)}
+  .photo-strip figure:hover img{transform:translate3d(-2px,0,0) scale(1.02)}
+  .photo-strip figure:hover figcaption{transform:translate3d(2px,0,0)}
+  /* Buttons / nav press + focus */
+  .btn:active{transform:translateY(1px)}
+  .main-nav a:active{transform:translateY(1px)}
+  .btn:focus-visible,.main-nav a:focus-visible,.brand:focus-visible,
+  input:focus-visible,select:focus-visible{
+    outline:3px solid var(--focus);outline-offset:3px;
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    *::before,*::after{animation:none!important;transition:none!important}
+    html.reveal-init .reveal{opacity:1!important;transform:none!important}
+    html.reveal-init .reveal.is-revealed{opacity:1!important;transform:none!important;animation:none!important}
+    .hero-grid>div:first-child,.hero-photo-frame,.photo-inset{animation:none!important;opacity:1}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="pillbar">
+    <a class="brand" href="#">Hearthlight Studio</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="#" aria-current="page">Home</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="btn btn-small">Book a consult</button>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Interior design studio</p>
+        <h1>Rooms that feel like <em>morning light.</em></h1>
+        <p class="lede">We design calm, practical homes for busy families, from first sketch to final shelf.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#contact">Start a project</a>
+          <a class="btn btn-secondary" href="#work">See our work</a>
+        </div>
+        <p class="hero-note">Ada, Oklahoma &nbsp;·&nbsp; Homes with warmth, pattern &amp; air</p>
+      </div>
+      <figure class="hero-photo">
+        <div class="hero-photo-frame">
+          <img class="main-photo" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&amp;w=1600&amp;auto=format&amp;fit=crop" alt="Sunlit living room with a soft sofa, layered cushions and warm wood accents">
+          <figcaption>Morning light, layered textiles, room to gather</figcaption>
+        </div>
+        <figure class="photo-inset">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&amp;w=800&amp;auto=format&amp;fit=crop" alt="Calm interior corner with soft seating and natural light">
+          <figcaption>A quiet corner, done properly</figcaption>
+        </figure>
+      </figure>
+    </div>
+  </div>
+
+  <div class="diamond-band" aria-hidden="true"></div>
+
+  <div class="photo-strip wrap reveal">
+    <figure>
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&amp;w=1800&amp;auto=format&amp;fit=crop" alt="Bright open-plan interior with clean lines, warm materials and tiled surfaces">
+      <figcaption>Pattern, colour &amp; calm air — in every room</figcaption>
+    </figure>
+  </div>
+
+  <!-- Features -->
+  <section class="block wrap" id="services">
+    <div class="section-head reveal">
+      <p class="eyebrow">What we do</p>
+      <h2>Simple rooms, <em>thoughtfully</em> made</h2>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <span class="num">01 — ◆ ◆ ◆</span>
+        <h3>Space planning</h3>
+        <p>Layouts that fit how you actually live, not how a catalog imagines it.</p>
+      </article>
+      <article class="card reveal">
+        <span class="num">02 — ◆ ◆ ◆</span>
+        <h3>Natural materials</h3>
+        <p>Wood, linen, stone and clay, chosen to age well and clean easily.</p>
+      </article>
+      <article class="card reveal">
+        <span class="num">03 — ◆ ◆ ◆</span>
+        <h3>Lighting design</h3>
+        <p>Warm, layered light for early mornings and long evenings.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="block wrap" id="about">
+    <div class="section-head reveal">
+      <p class="eyebrow">Ways to work with us</p>
+      <h2>Clear prices, <em>calm</em> process</h2>
+    </div>
+    <div class="pricing">
+      <article class="price-card reveal">
+        <p class="price-name">Refresh</p>
+        <p class="price">$450</p>
+        <p>One room, paint, textiles and a new layout.</p>
+        <button type="button" class="btn">Choose Refresh</button>
+      </article>
+      <article class="price-card featured reveal">
+        <p class="price-name">Whole home</p>
+        <p class="price">$2,400</p>
+        <p>Every room, start to finish, one calm plan.</p>
+        <button type="button" class="btn">Choose Whole home</button>
+      </article>
+      <article class="price-card reveal">
+        <p class="price-name">Consult</p>
+        <p class="price">$95</p>
+        <p>One hour, your questions, a written action list.</p>
+        <button type="button" class="btn">Choose Consult</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- Form -->
+  <section class="block wrap" id="contact">
+    <div class="form-panel reveal">
+      <div class="form-intro">
+        <p class="eyebrow">Start here</p>
+        <h2>Tell us about <em>your project</em></h2>
+        <p>A few honest details are plenty. We reply within two working days with next steps and a calm plan.</p>
+        <div class="diamond-chip" aria-hidden="true"></div>
+      </div>
+      <form action="#" method="post">
+        <div class="field">
+          <label class="lbl" for="name">Name</label>
+          <input type="text" id="name" name="name" autocomplete="name" placeholder="Your name" required>
+        </div>
+        <div class="field">
+          <label class="lbl" for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field full">
+          <label class="lbl" for="project-type">Project type</label>
+          <select id="project-type" name="project-type">
+            <option>One room</option>
+            <option>Whole home</option>
+            <option>Consult</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label class="check-field" for="flexible">
+            <input type="checkbox" id="flexible" name="flexible-timeline">
+            <span>I have a flexible timeline</span>
+          </label>
+        </div>
+        <div class="submit-row">
+          <button type="submit" class="btn">Send enquiry</button>
+          <span class="hint">No pressure — just a conversation.</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Table -->
+  <section class="block wrap" id="work">
+    <div class="section-head reveal">
+      <p class="eyebrow">From the studio book</p>
+      <h2>Recent <em>projects</em></h2>
+    </div>
+    <div class="table-wrap reveal">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">Project</th><th scope="col">Lead</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="project">Maple Street Kitchen</td><td class="person">Ada</td><td><span class="status done">Complete</span></td></tr>
+            <tr><td class="project">Hillcrest Reading Nook</td><td class="person">Ada</td><td><span class="status progress">In progress</span></td></tr>
+            <tr><td class="project">Sunrise Porch</td><td class="person">Norman</td><td><span class="status done">Complete</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="diamond-band" aria-hidden="true"></div>
+  <div class="footer-inner">
+    <div>
+      <p class="footer-brand"><span class="mark" aria-hidden="true"></span>Hearthlight Studio, Ada, Oklahoma</p>
+    </div>
+    <p class="hours">Open Monday to Friday, 9 to 5.</p>
+  </div>
+  <div class="mosaic-band" aria-hidden="true"></div>
+</footer>
+
+<script>
+document.documentElement.classList.add('reveal-init');
+var revealEls=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('is-revealed');io.unobserve(e.target);}
+    });
+  },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+  revealEls.forEach(function(el){io.observe(el);});
+}else{
+  revealEls.forEach(function(el){el.classList.add('is-revealed');});
+}
+</script>
+</body>
+</html>
+
+
+
+
+

@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearthlight Studio — Obsidian</title>
+<style>
+/* OBSIDIAN — black mineral, sharp reflective edges, split bar, pill + circle buttons,
+   Verdana soft headlines, cards overlapping the hero photo. */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Verdana,Geneva,Tahoma,sans-serif;
+  font-size:16px;line-height:1.6;color:#ececf1;
+  background-color:#08080a;
+  background-image:
+    radial-gradient(900px 520px at 85% -5%,rgba(190,205,230,.13),transparent 60%),
+    radial-gradient(700px 500px at -10% 30%,rgba(255,184,107,.07),transparent 60%),
+    repeating-linear-gradient(115deg,rgba(255,255,255,.018) 0 2px,transparent 2px 8px),
+    repeating-linear-gradient(-38deg,rgba(0,0,0,.55) 0 3px,transparent 3px 11px),
+    linear-gradient(180deg,#0d0d10,#070708 55%,#0a0a0c);
+}
+img{max-width:100%;display:block}
+a{color:#f2c078}
+::selection{background:#f2c078;color:#111}
+:focus{outline:none}
+:focus-visible{outline:3px solid #ffd166;outline-offset:3px;border-radius:999px}
+h1,h2,h3{font-family:Verdana,Geneva,Tahoma,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.18;color:#f7f7fa;margin:0}
+h1{font-size:clamp(2.3rem,5.2vw,4.15rem)}
+h2{font-size:clamp(1.55rem,3vw,2.15rem)}
+h3{font-size:1.18rem;font-weight:700}
+p{margin:0;color:#cfd0da}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+
+/* ---------- Buttons: pill + circle mix, playful scale ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;
+  font:700 .95rem/1.2 Verdana,Geneva,Tahoma,sans-serif;text-decoration:none;cursor:pointer;
+  transition:transform .18s ease,background .18s ease,color .18s ease,box-shadow .18s ease,opacity .18s ease;
+}
+.btn-pill{
+  border-radius:999px;padding:1rem 1.9rem;transform:scale(1.04);
+  background:linear-gradient(180deg,#ffd9a0,#f2b25c 55%,#e8a04a);color:#171006;
+  border:1px solid #ffe3b8;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -3px 0 rgba(0,0,0,.22),0 10px 24px rgba(0,0,0,.55);
+}
+.btn-pill:hover{transform:scale(1.10) rotate(-1deg);background:linear-gradient(180deg,#ffe7bd,#ffc06e 55%,#f0ab52)}
+.btn-pill:active{transform:scale(.98) rotate(0deg)}
+.btn-circle{
+  width:112px;height:112px;flex:0 0 112px;border-radius:50%;padding:.7rem;
+  background:radial-gradient(circle at 32% 22%,#4b5261,#171922 58%,#0b0c10);
+  color:#f3f4f8;border:2px solid #9fb0c3;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -8px 16px rgba(0,0,0,.7),0 12px 26px rgba(0,0,0,.6);
+}
+.btn-circle:hover{transform:scale(1.09) rotate(2deg);border-color:#ffd166;color:#ffd166}
+.btn-circle:active{transform:scale(.96)}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.38;cursor:not-allowed;transform:none;pointer-events:none}
+button:disabled{opacity:.38;cursor:not-allowed}
+
+/* ---------- Header: split bar — logo left, links right, one block CTA ---------- */
+.site-header{
+  position:sticky;top:0;z-index:30;
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 1px),linear-gradient(180deg,#131318,#0a0a0d);
+  border-bottom:1px solid #4d5464;
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,.14),0 8px 24px rgba(0,0,0,.55);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;padding:.85rem 0;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;color:#fff;font-weight:700;font-size:1.08rem;letter-spacing:.01em}
+.brand-mark{width:34px;height:34px;flex:0 0 34px;transform:rotate(45deg);border-radius:7px;
+  background:linear-gradient(135deg,#dfe8f2 0%,#6f7b8d 38%,#14161c 62%,#3a4152 100%);
+  border:1px solid #c6d2e0;box-shadow:inset 0 1px 0 #fff,0 4px 10px rgba(0,0,0,.6)}
+.brand em{font-style:normal;color:#f2c078}
+.nav{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;justify-content:flex-end}
+.nav a{
+  color:#e8e9ef;text-decoration:none;font-size:.92rem;padding:.55rem .85rem;border-radius:999px;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+  background:transparent;transition:transform .16s ease,background .16s ease,color .16s ease;
+}
+.nav a:hover{background:rgba(255,255,255,.10);color:#ffd166;transform:translateY(-2px)}
+.nav a:active{transform:translateY(0) scale(.97)}
+.cta-block{
+  margin-left:.7rem;padding:.8rem 1.35rem;color:#171006;font-weight:700;font-size:.92rem;text-decoration:none;
+  background:linear-gradient(180deg,#ffd9a0,#f0ad54);border:1px solid #ffe3b8;
+  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+  box-shadow:0 8px 18px rgba(0,0,0,.5);transition:transform .16s ease,background .16s ease;
+}
+.cta-block:hover{transform:scale(1.06) rotate(-1deg);background:linear-gradient(180deg,#ffe7bd,#ffc06e)}
+.cta-block:active{transform:scale(.97)}
+.cta-block:disabled{opacity:.38;cursor:not-allowed}
+
+/* ---------- Hero photo (first viewport) ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid #424857;
+  background-image:linear-gradient(90deg,rgba(5,5,7,.94) 0%,rgba(5,5,7,.82) 42%,rgba(5,5,7,.25) 72%,rgba(5,5,7,.45) 100%),linear-gradient(180deg,transparent 55%,#08080a);
+}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
+.hero-edge{position:absolute;inset:auto 0 0 0;height:2px;background:linear-gradient(90deg,transparent,#dfe8f2,#f2c078,#dfe8f2,transparent);z-index:2}
+.hero-inner{position:relative;z-index:1;padding:4.6rem 0 7.5rem;max-width:680px}
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;text-transform:uppercase;letter-spacing:.18em;font-size:.74rem;font-weight:700;color:#ffd9a0;margin:0 0 1.1rem}
+.eyebrow::before{content:"";width:34px;height:2px;background:linear-gradient(90deg,#f2c078,#dfe8f2)}
+.hero h1{text-shadow:0 2px 18px rgba(0,0,0,.8)}
+.hero .lead{margin-top:1.15rem;font-size:1.08rem;max-width:34rem;color:#e3e4ec;text-shadow:0 1px 10px #000}
+.hero-actions{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;margin-top:2.1rem}
+.hero-note{font-size:.82rem;color:#c9cad6}
+
+/* ---------- Cards OVERLAPPING the hero photo ---------- */
+.features{position:relative;z-index:5;margin-top:-5.2rem}
+.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.card{
+  padding:1.6rem 1.5rem 1.7rem;color:#e9eaf0;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 2px),
+    repeating-linear-gradient(118deg,rgba(255,255,255,.02) 0 2px,transparent 2px 9px),
+    linear-gradient(160deg,#20232c,#121218 60%,#0c0c10);
+  border:1px solid #596275;
+  clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 18px 34px rgba(0,0,0,.62);
+  transition:transform .18s ease;
+}
+.card:hover{transform:translateY(-6px) rotate(-.4deg)}
+.card:nth-child(2){transform:translateY(14px)}
+.card:nth-child(2):hover{transform:translateY(8px) rotate(.4deg)}
+.card .facet{width:30px;height:6px;margin-bottom:1rem;background:linear-gradient(90deg,#dfe8f2,#f2c078);clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.card h3{margin-bottom:.55rem}
+.card p{font-size:.94rem;color:#d5d6e0}
+
+/* ---------- Sections, pricing ---------- */
+section{padding:3.4rem 0}
+.section-head{max-width:42rem;margin-bottom:1.8rem}
+.section-head p{margin-top:.6rem}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;align-items:stretch}
+.price-card{
+  display:flex;flex-direction:column;padding:1.7rem 1.5rem;color:#ececf1;
+  background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 2px),linear-gradient(165deg,#191b22,#0d0d11);
+  border:1px solid #4c5263;
+  clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 14px 28px rgba(0,0,0,.5);
+}
+.price-card.featured{
+  border-color:#f2c078;transform:scale(1.03);
+  background:linear-gradient(180deg,rgba(255,217,160,.20),transparent 3px),linear-gradient(165deg,#2a241b,#14110d 65%);
+  box-shadow:inset 0 1px 0 #ffe7bd,0 18px 34px rgba(0,0,0,.65);
+}
+.price-card.featured:hover{transform:scale(1.045) rotate(-.4deg)}
+.price-card:hover{transform:translateY(-4px)}
+.price-card{transition:transform .18s ease}
+.price{font-size:2.25rem;line-height:1;color:#fff;margin:.8rem 0 .7rem}
+.price-card.featured .price{color:#ffd9a0}
+.price-card p{font-size:.93rem;color:#d0d1db;flex:1}
+.tag{align-self:flex-start;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#ffd9a0;border:1px solid #8a6b3d;padding:.35rem .7rem;border-radius:999px}
+
+/* ---------- Form + photos: same obsidian system ---------- */
+.work{display:grid;grid-template-columns:1fr 1.15fr;gap:1.5rem;align-items:start}
+.photo-pair{display:grid;gap:1.1rem}
+figure{margin:0}
+.photo-pair img{
+  width:100%;height:250px;object-fit:cover;border:1px solid #5b6376;
+  clip-path:polygon(26px 0,100% 0,100% calc(100% - 26px),calc(100% - 26px) 100%,0 100%,0 26px);
+  box-shadow:0 16px 30px rgba(0,0,0,.6);
+}
+figcaption{font-size:.8rem;color:#c6c7d4;margin-top:.55rem}
+.form-panel{
+  padding:2rem 1.8rem;color:#ececf1;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.15),transparent 2px),
+    repeating-linear-gradient(-42deg,rgba(255,255,255,.015) 0 2px,transparent 2px 10px),
+    linear-gradient(165deg,#20232c,#101016 70%);
+  border:1px solid #596275;
+  clip-path:polygon(24px 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%,0 24px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 18px 34px rgba(0,0,0,.6);
+}
+.form-panel h2{margin-bottom:1.4rem}
+.field{margin-bottom:1.15rem}
+label{display:block;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#ffd9a0;margin-bottom:.45rem}
+input[type="text"],input[type="email"],select{
+  width:100%;padding:.9rem 1rem;font:1rem Verdana,Geneva,Tahoma,sans-serif;color:#f5f5f8;
+  background:linear-gradient(180deg,#08080b,#15161d);border:1px solid #6a7286;border-radius:4px;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.22);
+}
+input::placeholder{color:#a8aaba}
+input:focus,select:focus{border-color:#ffd166;outline:3px solid #ffd166;outline-offset:2px}
+select{appearance:none}
+.check{display:flex;align-items:center;gap:.75rem;text-transform:none;letter-spacing:0;font-size:.95rem;color:#e9eaf0;font-weight:400}
+.check input{width:22px;height:22px;flex:0 0 22px;accent-color:#f2b25c;cursor:pointer}
+.submit-row{margin-top:1.6rem;display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+button[type="submit"]{
+  font:700 1rem Verdana,Geneva,Tahoma,sans-serif;border-radius:999px;padding:1rem 2rem;cursor:pointer;color:#171006;
+  background:linear-gradient(180deg,#ffd9a0,#f2b25c 55%,#e8a04a);border:1px solid #ffe3b8;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -3px 0 rgba(0,0,0,.22),0 10px 24px rgba(0,0,0,.55);
+  transition:transform .18s ease,background .18s ease;
+}
+button[type="submit"]:hover{transform:scale(1.08) rotate(-1deg)}
+button[type="submit"]:active{transform:scale(.97)}
+button[type="submit"]:disabled{opacity:.38;cursor:not-allowed;transform:none}
+
+/* ---------- Table ---------- */
+.table-shell{
+  border:1px solid #596275;overflow:hidden;
+  clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px);
+  background:linear-gradient(180deg,#171922,#0c0c10);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 16px 30px rgba(0,0,0,.55);
+  overflow-x:auto;
+}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.95rem}
+th,td{padding:1rem 1.2rem;text-align:left}
+thead th{
+  color:#111318;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;
+  background:linear-gradient(180deg,#f4f7fb,#b9c4d4 55%,#93a2b8);
+  border-bottom:1px solid #e8eef6;
+}
+tbody td{color:#e6e7ee;border-bottom:1px solid #2b2f3b}
+tbody tr:nth-child(even){background:rgba(255,255,255,.045)}
+tbody tr:hover{background:rgba(255,209,102,.09)}
+tbody tr:last-child td{border-bottom:0}
+.status{display:inline-block;padding:.32rem .8rem;border-radius:999px;font-size:.8rem;font-weight:700;border:1px solid #9fb0c3;color:#eaf0f7;background:rgba(255,255,255,.07)}
+.status-progress{border-color:#f2c078;color:#ffd9a0}
+
+/* ---------- Footer: split mineral bar ---------- */
+footer{
+  border-top:1px solid #596275;margin-top:1rem;
+  background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 2px),repeating-linear-gradient(115deg,rgba(255,255,255,.02) 0 2px,transparent 2px 9px),linear-gradient(180deg,#14151b,#08080a);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
+}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1.7rem 0}
+.footer-inner strong{color:#fff}
+.footer-inner p{color:#cfd0da;font-size:.92rem}
+
+/* ---------- Responsive: 390px, no clipping or overlap ---------- */
+@media (max-width:860px){
+  .card-grid,.pricing-grid,.work{grid-template-columns:1fr}
+  .card:nth-child(2){transform:none}
+  .price-card.featured{transform:none}
+  .hero-inner{padding:3.2rem 0 6.2rem}
+  .photo-pair img{height:210px}
+}
+@media (max-width:520px){
+  .wrap{width:calc(100% - 28px)}
+  .header-inner{justify-content:flex-start}
+  .nav{justify-content:flex-start}
+  .cta-block{margin-left:0}
+  .hero{background-image:linear-gradient(180deg,rgba(5,5,7,.88),rgba(5,5,7,.55) 60%,#08080a)}
+  .hero-inner{padding:2.6rem 0 5.4rem}
+  .hero-actions{gap:1rem}
+  .btn-circle{width:96px;height:96px;flex-basis:96px;font-size:.82rem}
+  .features{margin-top:-3.6rem}
+  section{padding:2.6rem 0}
+  .form-panel{padding:1.6rem 1.15rem}
+  table{min-width:480px}
+}
+
+/* ============================================================
+   SHOWCASE MOTION LAYER (v2) — Obsidian 159
+   Elastic mineral snap: scale .97 -> overshoot -> exact rest.
+   Hero entrance: last delay 381ms + 787ms = 1168ms (<= 1.4s).
+   Stagger step 127ms; features reveal before the pricing row.
+   Animates transform/opacity/filter only. will-change is set
+   only on the hero photo and the signature primary button.
+   ============================================================ */
+@keyframes obsidianElasticSnapIn{
+  0%{opacity:0;transform:scale(.97)}
+  68%{opacity:1;transform:scale(1.015)}
+  86%{opacity:1;transform:scale(.998)}
+  100%{opacity:1;transform:scale(1)}
+}
+/* Resting-offset variants so animated ends land byte-exact on
+   the original static transforms (card 2: translateY(14px);
+   featured price card: scale(1.03)). Fill is backwards only,
+   so after the snap each element returns to its base style. */
+@keyframes obsidianElasticSnapInOffset{
+  0%{opacity:0;transform:translateY(14px) scale(.97)}
+  68%{opacity:1;transform:translateY(14px) scale(1.015)}
+  86%{opacity:1;transform:translateY(14px) scale(.998)}
+  100%{opacity:1;transform:translateY(14px) scale(1)}
+}
+@keyframes obsidianElasticSnapInFeatured{
+  0%{opacity:0;transform:scale(1)}
+  68%{opacity:1;transform:scale(1.045)}
+  86%{opacity:1;transform:scale(1.028)}
+  100%{opacity:1;transform:scale(1.03)}
+}
+/* Signature ambient (the one allowed): primary-button glow
+   pulses elastic-soft over 11s. Filter only, so the hover
+   transform swell below remains live. */
+@keyframes obsidianGlowPulse{
+  0%,100%{filter:brightness(1) drop-shadow(0 0 0 rgba(242,178,92,0))}
+  42%{filter:brightness(1.04) drop-shadow(0 0 6px rgba(242,178,92,.35))}
+  58%{filter:brightness(1.07) drop-shadow(0 0 15px rgba(255,209,102,.55))}
+  74%{filter:brightness(1.02) drop-shadow(0 0 4px rgba(242,178,92,.22))}
+}
+
+/* --- Hero entrance (first viewport, noticeable at once) --- */
+.hero-photo{
+  will-change:transform,opacity;
+  animation:obsidianElasticSnapIn 787ms cubic-bezier(.34,1.56,.64,1) both;
+}
+.hero .eyebrow{animation:obsidianElasticSnapIn 787ms cubic-bezier(.34,1.56,.64,1) both;animation-delay:0ms}
+.hero h1{animation:obsidianElasticSnapIn 787ms cubic-bezier(.34,1.56,.64,1) both;animation-delay:127ms}
+.hero .lead{animation:obsidianElasticSnapIn 787ms cubic-bezier(.34,1.56,.64,1) both;animation-delay:254ms}
+.hero-actions{animation:obsidianElasticSnapIn 787ms cubic-bezier(.34,1.56,.64,1) both;animation-delay:381ms}
+
+/* --- Scroll reveals (below the fold): same snap character.
+   Hidden state is gated on html.js-motion, added by the
+   observer script, so content is fully visible with JS off. --- */
+html.js-motion .reveal{opacity:0}
+html.js-motion .reveal.is-visible{
+  opacity:1;
+  animation:obsidianElasticSnapIn 787ms cubic-bezier(.34,1.56,.64,1) backwards;
+}
+html.js-motion .card-grid .card.is-visible{animation-delay:0ms}
+html.js-motion .card-grid .card:nth-child(2).is-visible{animation-name:obsidianElasticSnapInOffset;animation-delay:127ms}
+html.js-motion .card-grid .card:nth-child(3).is-visible{animation-delay:254ms}
+html.js-motion .pricing-grid .price-card.is-visible{animation-delay:381ms}
+html.js-motion .pricing-grid .price-card:nth-child(2).is-visible{animation-name:obsidianElasticSnapInFeatured;animation-delay:508ms}
+html.js-motion .pricing-grid .price-card:nth-child(3).is-visible{animation-delay:635ms}
+html.js-motion .photo-pair figure:nth-child(2).is-visible{animation-delay:127ms}
+
+/* --- Hover / press: elastic swell 1.04, cards bounce-soft -3px --- */
+.btn,.cta-block,.nav a,button[type="submit"],.card,.price-card{
+  transition-timing-function:cubic-bezier(.34,1.56,.64,1);
+  transition-duration:.42s;
+}
+.btn-pill{
+  will-change:transform,filter;
+  animation:obsidianGlowPulse 11s cubic-bezier(.34,1.56,.64,1) infinite;
+}
+.btn-pill:hover{transform:scale(calc(1.04 * 1.04)) rotate(-1deg)}
+.btn-pill:active{transform:scale(.98) rotate(0deg);transition-duration:.14s}
+.btn-circle:hover{transform:scale(1.04) rotate(2deg)}
+.btn-circle:active{transform:scale(.94);transition-duration:.14s}
+.cta-block:hover{transform:scale(1.04) rotate(-1deg)}
+.cta-block:active{transform:scale(.96);transition-duration:.14s}
+button[type="submit"]:hover{transform:scale(1.04) rotate(-1deg)}
+button[type="submit"]:active{transform:scale(.95);transition-duration:.14s}
+.nav a:hover{transform:translateY(-3px)}
+.nav a:active{transform:translateY(-1px) scale(.97);transition-duration:.14s}
+.card:hover{transform:translateY(-3px)}
+.card:nth-child(2):hover{transform:translateY(11px)}
+.price-card:hover{transform:translateY(-3px)}
+.price-card.featured:hover{transform:scale(1.03) translateY(-3px)}
+.card:active,.price-card:active{transition-duration:.14s}
+
+/* --- Focus-visible (kept beyond the clipped facets too) --- */
+.btn:focus-visible,button[type="submit"]:focus-visible,a:focus-visible,
+input:focus-visible,select:focus-visible{
+  outline:3px solid #ffd166;outline-offset:3px;
+}
+.cta-block:focus-visible,.nav a:focus-visible{transform:scale(1.04)}
+.brand:focus-visible,.card:focus-visible,.price-card:focus-visible{outline:3px solid #ffd166;outline-offset:3px}
+
+/* At <=860px the offset/scale resting transforms are removed
+   by the original responsive rules, so the snap variants
+   must land on scale(1) with no offset there. */
+@media (max-width:860px){
+  @keyframes obsidianElasticSnapInOffset{
+    0%{opacity:0;transform:scale(.97)}
+    68%{opacity:1;transform:scale(1.015)}
+    86%{opacity:1;transform:scale(.998)}
+    100%{opacity:1;transform:scale(1)}
+  }
+  @keyframes obsidianElasticSnapInFeatured{
+    0%{opacity:0;transform:scale(.97)}
+    68%{opacity:1;transform:scale(1.015)}
+    86%{opacity:1;transform:scale(.998)}
+    100%{opacity:1;transform:scale(1)}
+  }
+  .card:nth-child(2):hover{transform:translateY(-3px)}
+  .price-card.featured:hover{transform:translateY(-3px)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+  html.js-motion .reveal,
+  html.js-motion .reveal.is-visible{opacity:1}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"></span>Hearthlight <em>Studio</em></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#">Home</a><a href="#">Work</a><a href="#">Services</a><a href="#">About</a><a href="#">Contact</a>
+      <a class="cta-block" href="#contact">Book a consult</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="hero-heading" style="padding:0">
+    <img class="hero-photo" src="https://images.pexels.com/photos/13722886/pexels-photo-13722886.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" alt="Sleek modern living room in dark tones with elegant furnishings and warm ambient lighting">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Interior design studio</p>
+      <h1 id="hero-heading">Rooms that feel like morning light.</h1>
+      <p class="lead">We design calm, practical homes for busy families, from first sketch to final shelf.</p>
+      <div class="hero-actions">
+        <a class="btn btn-pill" href="#contact">Start a project</a>
+        <a class="btn btn-circle" href="#work">See our work</a>
+      </div>
+    </div>
+    <div class="hero-edge" aria-hidden="true"></div>
+  </section>
+
+  <section class="features" aria-label="Services">
+    <div class="wrap card-grid">
+      <article class="card reveal"><div class="facet" aria-hidden="true"></div><h3>Space planning</h3><p>Layouts that fit how you actually live, not how a catalog imagines it.</p></article>
+      <article class="card reveal"><div class="facet" aria-hidden="true"></div><h3>Natural materials</h3><p>Wood, linen, stone and clay, chosen to age well and clean easily.</p></article>
+      <article class="card reveal"><div class="facet" aria-hidden="true"></div><h3>Lighting design</h3><p>Warm, layered light for early mornings and long evenings.</p></article>
+    </div>
+  </section>
+
+  <section aria-labelledby="pricing-heading">
+    <div class="wrap">
+      <div class="pricing-grid">
+        <article class="price-card reveal"><h3>Refresh</h3><p class="price">$450</p><p>One room, paint, textiles and a new layout.</p></article>
+        <article class="price-card featured reveal"><h3>Whole home</h3><p class="price">$2,400</p><p>Every room, start to finish, one calm plan.</p></article>
+        <article class="price-card reveal"><h3>Consult</h3><p class="price">$95</p><p>One hour, your questions, a written action list.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="form-heading">
+    <div class="wrap work">
+      <div class="photo-pair">
+        <figure class="reveal">
+          <img src="https://images.pexels.com/photos/14175921/pexels-photo-14175921.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Stylish bedroom featuring dark wood walls and contemporary furniture">
+        </figure>
+        <figure class="reveal">
+          <img src="https://images.pexels.com/photos/800305/pexels-photo-800305.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Modern dark-themed bathroom interior with minimalist decor and glossy black surfaces">
+        </figure>
+      </div>
+      <div class="form-panel reveal">
+        <h2 id="form-heading">Tell us about your project</h2>
+        <form action="#" method="post">
+          <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="type">Project type</label>
+            <select id="type" name="type">
+              <option>One room</option><option>Whole home</option><option>Consult</option>
+            </select>
+          </div>
+          <div class="field"><label class="check" for="flexible"><input id="flexible" name="flexible" type="checkbox"> I have a flexible timeline</label></div>
+          <div class="submit-row"><button type="submit">Send enquiry</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="table-heading">
+    <div class="wrap">
+      <div class="section-head reveal"><h2 id="table-heading">Recent projects</h2></div>
+      <div class="table-shell reveal">
+        <table>
+          <thead><tr><th scope="col">Project</th><th scope="col">Lead</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><td>Maple Street Kitchen</td><td>Ada</td><td><span class="status">Complete</span></td></tr>
+            <tr><td>Hillcrest Reading Nook</td><td>Ada</td><td><span class="status status-progress">In progress</span></td></tr>
+            <tr><td>Sunrise Porch</td><td>Norman</td><td><span class="status">Complete</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap footer-inner">
+    <strong>Hearthlight Studio, Ada, Oklahoma</strong>
+    <p>Open Monday to Friday, 9 to 5.</p>
+  </div>
+</footer>
+<script>
+document.documentElement.classList.add('js-motion');
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)||!els.length){els.forEach(function(el){el.classList.add('is-visible')});return}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}});
+  },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>

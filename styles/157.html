@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearthlight Studio — Cosmic Nebula</title>
+<style>
+  :root{
+    --void:#070418;
+    --deep:#0d0827;
+    --panel:#120c31;
+    --panel2:#171040;
+    --line:rgba(199,184,255,.34);
+    --line-soft:rgba(199,184,255,.16);
+    --text:#f5f1ff;
+    --muted:#d3c9f4;
+    --faint:#b7abdf;
+    --tonal:#b6a5ff;
+    --tonal-hover:#cdc0ff;
+    --tonal-deep:#8f7bf2;
+    --ink:#1a0f42;
+    --star:#ffd98a;
+    --focus:#8be9ff;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --condensed:"Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    color:var(--text);
+    background:
+      radial-gradient(900px 520px at 12% -5%, rgba(124,92,255,.34), transparent 62%),
+      radial-gradient(820px 560px at 92% 18%, rgba(38,140,190,.20), transparent 60%),
+      radial-gradient(700px 700px at 50% 115%, rgba(168,85,247,.18), transparent 62%),
+      linear-gradient(180deg,#0a0622 0%,var(--void) 42%,#09051d 100%);
+    background-color:var(--void);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* tiny star specks, purely decorative texture behind content */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 8% 12%, rgba(255,255,255,.85), transparent 60%),
+      radial-gradient(1px 1px at 22% 38%, rgba(255,255,255,.6), transparent 60%),
+      radial-gradient(1.5px 1.5px at 41% 8%, rgba(255,255,255,.7), transparent 60%),
+      radial-gradient(1px 1px at 63% 22%, rgba(255,255,255,.55), transparent 60%),
+      radial-gradient(2px 2px at 78% 10%, rgba(255,255,255,.8), transparent 60%),
+      radial-gradient(1px 1px at 88% 44%, rgba(255,255,255,.6), transparent 60%),
+      radial-gradient(1.5px 1.5px at 33% 66%, rgba(255,255,255,.5), transparent 60%),
+      radial-gradient(1px 1px at 71% 78%, rgba(255,255,255,.55), transparent 60%),
+      radial-gradient(1.5px 1.5px at 14% 88%, rgba(255,255,255,.6), transparent 60%),
+      radial-gradient(1px 1px at 55% 92%, rgba(255,255,255,.5), transparent 60%);
+  }
+  ::selection{background:var(--tonal);color:var(--ink)}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line);
+    background:
+      repeating-linear-gradient(90deg, transparent 0, transparent calc(100%/6 - 1px), var(--line-soft) calc(100%/6 - 1px), var(--line-soft) calc(100%/6));
+  }
+
+  /* ---------- Buttons: tonal filled, large radius ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+    font-family:var(--sans);font-weight:700;font-size:1rem;letter-spacing:.01em;
+    border-radius:999px;padding:.85rem 1.9rem;cursor:pointer;text-decoration:none;
+    border:1.5px solid transparent;transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .12s ease;
+  }
+  .btn-primary{background:var(--tonal);color:var(--ink);border-color:var(--tonal)}
+  .btn-primary:hover{background:var(--tonal-hover);border-color:var(--tonal-hover)}
+  .btn-primary:active{background:var(--tonal-deep);color:#fff;transform:translateY(1px)}
+  .btn-secondary{background:rgba(143,123,242,.20);color:#efe9ff;border-color:rgba(199,184,255,.65)}
+  .btn-secondary:hover{background:rgba(143,123,242,.38);border-color:#d8ccff}
+  .btn-secondary:active{background:rgba(143,123,242,.52);transform:translateY(1px)}
+  .btn:disabled,.btn[disabled]{background:#3a3266;color:#a99fd1;border-color:#3a3266;cursor:not-allowed;opacity:.75}
+  .btn:disabled:hover{background:#3a3266}
+  .btn-sm{padding:.55rem 1.35rem;font-size:.92rem}
+
+  /* ---------- Kicker / section numbering ---------- */
+  .kicker{
+    font-family:var(--condensed);text-transform:uppercase;letter-spacing:.34em;
+    font-size:.82rem;font-weight:700;color:var(--star);
+  }
+  .sec-head{display:flex;align-items:baseline;gap:1.1rem;margin-bottom:2rem}
+  .sec-no{
+    font-family:var(--condensed);font-weight:700;font-size:2.6rem;line-height:1;
+    color:transparent;-webkit-text-stroke:1.5px rgba(199,184,255,.75);
+  }
+  .sec-head h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:850;letter-spacing:-.02em;line-height:1.08}
+  .sec-rule{flex:1;height:1px;background:var(--line);align-self:center;min-width:20px}
+  section{border-top:1px solid var(--line);padding:3.4rem 3rem}
+
+  /* ---------- Header: centered wordmark, links underneath ---------- */
+  header{position:relative;text-align:center;padding:2.2rem 3rem 0}
+  .brand{display:inline-block;text-decoration:none}
+  .brand .mark{display:block;font-size:1.55rem;color:var(--star);line-height:1}
+  .brand .name{
+    display:block;font-weight:850;font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:.14em;
+    text-transform:uppercase;line-height:1.15;
+  }
+  .brand .sub{display:block;font-family:var(--condensed);text-transform:uppercase;letter-spacing:.42em;font-size:.72rem;color:var(--muted);margin-top:.35rem}
+  .head-cta{position:absolute;right:2rem;top:2.4rem}
+  nav{margin-top:1.7rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  nav ul{list-style:none;display:flex;justify-content:center;flex-wrap:wrap}
+  nav li+li{border-left:1px solid var(--line-soft)}
+  nav a{
+    display:block;padding:.95rem 1.6rem;text-decoration:none;
+    font-family:var(--condensed);text-transform:uppercase;letter-spacing:.26em;font-size:.92rem;font-weight:700;color:var(--muted);
+  }
+  nav a:hover{color:#fff;background:rgba(143,123,242,.16)}
+  nav a:active{color:var(--star)}
+
+  /* ---------- Hero ---------- */
+  .hero{border-top:none;padding-top:3rem}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+  .hero h1{font-size:clamp(2.5rem,5.4vw,4.3rem);font-weight:900;line-height:1.02;letter-spacing:-.025em;margin:1rem 0 1.25rem}
+  .hero h1 .light{color:var(--tonal)}
+  .hero p{font-size:1.14rem;color:var(--muted);max-width:34rem}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
+  .hero-meta{display:flex;gap:2.2rem;flex-wrap:wrap;margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--line-soft)}
+  .hero-meta div{font-family:var(--condensed);text-transform:uppercase;letter-spacing:.2em;font-size:.78rem;color:var(--faint)}
+  .hero-meta strong{display:block;font-family:var(--sans);letter-spacing:0;text-transform:none;font-size:1.05rem;color:var(--text)}
+  .hero-photo{position:relative}
+  .hero-photo::before{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--line);border-radius:6px;pointer-events:none}
+  .hero-photo img{position:relative;display:block;width:100%;height:100%;min-height:340px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+  .hero-photo figcaption{
+    position:relative;margin-top:.85rem;display:flex;justify-content:space-between;gap:1rem;
+    font-family:var(--condensed);text-transform:uppercase;letter-spacing:.22em;font-size:.74rem;color:var(--faint);
+  }
+
+  /* ---------- Feature cards on a visible grid ---------- */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));padding:0 0 1.8rem;overflow:hidden}
+  .card img{display:block;width:100%;height:170px;object-fit:cover;border-bottom:1px solid var(--line)}
+  .card-body{padding:1.5rem 1.7rem 0}
+  .card .idx{font-family:var(--condensed);letter-spacing:.3em;font-size:.75rem;font-weight:700;color:var(--star);text-transform:uppercase}
+  .card h3{font-size:1.35rem;font-weight:850;letter-spacing:-.01em;margin:.55rem 0 .6rem}
+  .card p{color:var(--muted)}
+
+  /* ---------- Pricing ---------- */
+  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .price{background:var(--panel);padding:2rem 1.8rem;text-align:center}
+  .price.featured{background:linear-gradient(180deg,#4533a8,#241261);box-shadow:inset 0 0 0 1px rgba(199,184,255,.45)}
+  .price .tier{font-family:var(--condensed);text-transform:uppercase;letter-spacing:.32em;font-size:.85rem;font-weight:700;color:var(--star)}
+  .price .amount{font-size:2.6rem;font-weight:900;letter-spacing:-.02em;margin:.7rem 0 .3rem}
+  .price p{color:var(--muted);max-width:17rem;margin:0 auto}
+  .price .flag{display:inline-block;margin-bottom:1rem;padding:.28rem .9rem;border-radius:999px;background:var(--tonal);color:var(--ink);
+    font-family:var(--condensed);text-transform:uppercase;letter-spacing:.22em;font-size:.7rem;font-weight:700}
+
+  /* ---------- Form ---------- */
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem 1.8rem}
+  .field{display:flex;flex-direction:column;gap:.5rem}
+  .field.full{grid-column:1/-1}
+  label{font-family:var(--condensed);text-transform:uppercase;letter-spacing:.26em;font-size:.8rem;font-weight:700;color:var(--muted)}
+  input[type="text"],input[type="email"],select{
+    width:100%;font-family:var(--sans);font-size:1rem;color:var(--text);
+    background:#0a0620;border:1.5px solid rgba(199,184,255,.5);border-radius:14px;
+    padding:.85rem 1.1rem;appearance:none;
+  }
+  select{background-image:linear-gradient(45deg,transparent 50%,var(--tonal) 50%),linear-gradient(135deg,var(--tonal) 50%,transparent 50%);
+    background-position:calc(100% - 22px) 55%,calc(100% - 15px) 55%;background-size:7px 7px;background-repeat:no-repeat;cursor:pointer}
+  input::placeholder{color:#9d92c9}
+  input:hover,select:hover{border-color:rgba(199,184,255,.85)}
+  input:focus,select:focus{outline:3px solid var(--focus);outline-offset:2px;border-color:var(--focus)}
+  .check{flex-direction:row;align-items:center;gap:.8rem;cursor:pointer}
+  .check input{width:1.35rem;height:1.35rem;accent-color:var(--tonal);cursor:pointer;flex:none}
+  .check span{font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:1rem;font-weight:400;color:var(--text)}
+  .form-foot{margin-top:1.8rem;display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}
+  .form-foot p{color:var(--faint);font-size:.92rem}
+
+  /* ---------- Table ---------- */
+  .table-scroll{overflow-x:auto;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;background:var(--panel)}
+  caption{text-align:left;padding:0 0 .8rem;font-family:var(--condensed);text-transform:uppercase;letter-spacing:.26em;font-size:.8rem;color:var(--faint)}
+  th,td{text-align:left;padding:1rem 1.3rem;border-bottom:1px solid var(--line-soft)}
+  thead th{background:linear-gradient(90deg,#2c1c78,#171040);font-family:var(--condensed);text-transform:uppercase;letter-spacing:.24em;
+    font-size:.82rem;color:#fff;border-bottom:1px solid var(--line)}
+  tbody tr:hover{background:rgba(143,123,242,.14)}
+  tbody th{font-weight:700}
+  td{color:var(--muted)}
+  .status{display:inline-block;padding:.3rem 1rem;border-radius:999px;font-family:var(--condensed);text-transform:uppercase;letter-spacing:.18em;font-size:.74rem;font-weight:700;white-space:nowrap}
+  .status.done{background:rgba(182,165,255,.22);color:#e6deff;border:1px solid rgba(199,184,255,.6)}
+  .status.live{background:transparent;color:var(--star);border:1px solid rgba(255,217,138,.65)}
+
+  /* ---------- Footer ---------- */
+  footer{border-top:3px double var(--line);text-align:center;padding:2.6rem 2rem 3rem}
+  footer .mark{color:var(--star);font-size:1.3rem}
+  footer .fname{font-weight:850;letter-spacing:.16em;text-transform:uppercase;font-size:1.15rem;margin:.4rem 0 .8rem}
+  footer p{color:var(--muted)}
+  footer .hours{font-family:var(--condensed);text-transform:uppercase;letter-spacing:.26em;font-size:.8rem;color:var(--faint);margin-top:.4rem}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1100px){
+    .head-cta{position:static;margin-top:1.2rem}
+    header{display:flex;flex-direction:column;align-items:center}
+  }
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr}
+    .cards,.pricing{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    section{padding:2.4rem 1.3rem}
+    header{padding:1.8rem 1.3rem 0}
+    nav a{padding:.8rem .85rem;font-size:.84rem;letter-spacing:.18em}
+    .form-grid{grid-template-columns:1fr}
+    .hero-actions .btn{flex:1 1 100%}
+    .sec-head{gap:.7rem}
+    .sec-no{font-size:2rem}
+    .sec-rule{display:none}
+    .wrap{background:repeating-linear-gradient(90deg, transparent 0, transparent calc(100%/3 - 1px), var(--line-soft) calc(100%/3 - 1px), var(--line-soft) calc(100%/3))}
+  }
+
+  /* ---------- SHOWCASE MOTION LAYER: Cosmic Nebula diagonal drift ---------- */
+  @keyframes cosmicnebulaDiagDownIn{
+    from{opacity:0;transform:translate(-17px,-17px)}
+    to{opacity:1;transform:translate(0,0)}
+  }
+  @keyframes cosmicnebulaDiagDownInAlt{
+    from{opacity:0;transform:translate(17px,-17px)}
+    to{opacity:1;transform:translate(0,0)}
+  }
+  @keyframes cosmicnebulaBgSlide{
+    0%{transform:translate(0,0)}
+    50%{transform:translate(8px,8px)}
+    100%{transform:translate(0,0)}
+  }
+  body::before{
+    will-change:transform;
+    animation:cosmicnebulaBgSlide 9s ease-in-out infinite;
+  }
+  .hero .kicker,.hero h1,.hero p,.hero-actions,.hero-meta,.hero-photo{
+    animation:cosmicnebulaDiagDownIn 681ms ease-out both;
+  }
+  .hero .kicker{animation-delay:0ms}
+  .hero h1{animation-delay:101ms}
+  .hero p{animation-delay:202ms}
+  .hero-actions{animation-delay:303ms}
+  .hero-meta{animation-delay:404ms}
+  .hero-photo{animation-delay:505ms;will-change:transform}
+  .price{transition:transform .18s ease-out}
+  .price:hover{transform:translate(3px,3px)}
+  .motion-ready main section:not(.hero).reveal,
+  .motion-ready footer.reveal{opacity:0;transform:translate(-17px,-17px)}
+  .motion-ready main section:not(.hero).reveal:nth-of-type(even),
+  .motion-ready footer.reveal{transform:translate(17px,-17px)}
+  .motion-ready main section:not(.hero).reveal.revealed{animation:cosmicnebulaDiagDownIn 681ms ease-out both}
+  .motion-ready main section:not(.hero).reveal:nth-of-type(even).revealed,
+  .motion-ready footer.reveal.revealed{animation:cosmicnebulaDiagDownInAlt 681ms ease-out both}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .btn{transition:none}
+    body::before{animation:none!important;transform:none!important}
+    .hero .kicker,.hero h1,.hero p,.hero-actions,.hero-meta,.hero-photo,
+    .motion-ready main section:not(.hero).reveal,.motion-ready footer.reveal,
+    .motion-ready main section:not(.hero).reveal.revealed,.motion-ready footer.reveal.revealed{
+      animation:none!important;opacity:1!important;transform:none!important}
+    .price:hover{transform:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+  <header>
+    <a class="brand" href="#top" aria-label="Hearthlight Studio — home">
+      <span class="mark" aria-hidden="true">&#10022;</span>
+      <span class="name">Hearthlight Studio</span>
+      <span class="sub">Ada &middot; Oklahoma</span>
+    </a>
+    <a class="btn btn-primary btn-sm head-cta" href="#contact">Book a consult</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#top">Home</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Introduction">
+      <p class="kicker">01 &middot; Interior design studio</p>
+      <div class="hero-grid">
+        <div>
+          <h1>Rooms that feel like <span class="light">morning light.</span></h1>
+          <p>We design calm, practical homes for busy families, from first sketch to final shelf.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Start a project</a>
+            <a class="btn btn-secondary" href="#work">See our work</a>
+          </div>
+          <div class="hero-meta">
+            <div><strong>Interior design studio</strong>Est. Ada, Oklahoma</div>
+            <div><strong>First sketch to final shelf</strong>One calm plan</div>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&amp;w=1600&amp;auto=format&amp;fit=crop" alt="Purple and blue nebula clouds filled with bright stars in deep space" width="1600" height="1067">
+          <figcaption><span>Deep field &middot; Nebula study</span><span>Fig. 01</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="services" aria-labelledby="services-h">
+      <div class="sec-head"><span class="sec-no" aria-hidden="true">02</span><h2 id="services-h">What we do</h2><span class="sec-rule" aria-hidden="true"></span><span class="kicker">Services</span></div>
+      <div class="cards">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="The Milky Way arching over a dark mountain landscape under a starry sky" width="1200" height="800" loading="lazy">
+          <div class="card-body"><span class="idx">A &middot; Plan</span><h3>Space planning</h3><p>Layouts that fit how you actually live, not how a catalog imagines it.</p></div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="A dense field of stars and the Milky Way against a dark purple night sky" width="1200" height="800" loading="lazy">
+          <div class="card-body"><span class="idx">B &middot; Materials</span><h3>Natural materials</h3><p>Wood, linen, stone and clay, chosen to age well and clean easily.</p></div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1465101162946-4377e57745c3?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="A starry purple night sky with countless stars above a quiet horizon" width="1200" height="800" loading="lazy">
+          <div class="card-body"><span class="idx">C &middot; Light</span><h3>Lighting design</h3><p>Warm, layered light for early mornings and long evenings.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="pricing-h">
+      <div class="sec-head"><span class="sec-no" aria-hidden="true">03</span><h2 id="pricing-h">Ways to work with us</h2><span class="sec-rule" aria-hidden="true"></span><span class="kicker">Pricing</span></div>
+      <div class="pricing">
+        <article class="price"><p class="tier">Refresh</p><p class="amount">$450</p><p>One room, paint, textiles and a new layout.</p></article>
+        <article class="price featured"><span class="flag">Most chosen</span><p class="tier">Whole home</p><p class="amount">$2,400</p><p>Every room, start to finish, one calm plan.</p></article>
+        <article class="price"><p class="tier">Consult</p><p class="amount">$95</p><p>One hour, your questions, a written action list.</p></article>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="form-h">
+      <div class="sec-head"><span class="sec-no" aria-hidden="true">04</span><h2 id="form-h">Tell us about your project</h2><span class="sec-rule" aria-hidden="true"></span><span class="kicker">Enquiry</span></div>
+      <form action="#" method="post">
+        <div class="form-grid">
+          <div class="field"><label for="name">Name</label><input type="text" id="name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+          <div class="field"><label for="type">Project type</label>
+            <select id="type" name="type">
+              <option>One room</option><option>Whole home</option><option>Consult</option>
+            </select>
+          </div>
+          <div class="field"><label aria-hidden="true">&nbsp;</label>
+            <label class="check" for="flex"><input type="checkbox" id="flex" name="flexible"><span>I have a flexible timeline</span></label>
+          </div>
+        </div>
+        <div class="form-foot">
+          <button class="btn btn-primary" type="submit">Send enquiry</button>
+          <p>We reply within two working days.</p>
+        </div>
+      </form>
+    </section>
+
+    <section id="work" aria-labelledby="table-h">
+      <div class="sec-head"><span class="sec-no" aria-hidden="true">05</span><h2 id="table-h">Recent projects</h2><span class="sec-rule" aria-hidden="true"></span><span class="kicker">Work</span></div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Project</th><th scope="col">Lead</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Maple Street Kitchen</th><td>Ada</td><td><span class="status done">Complete</span></td></tr>
+            <tr><th scope="row">Hillcrest Reading Nook</th><td>Ada</td><td><span class="status live">In progress</span></td></tr>
+            <tr><th scope="row">Sunrise Porch</th><td>Norman</td><td><span class="status done">Complete</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="mark" aria-hidden="true">&#10022;</span>
+    <p class="fname">Hearthlight Studio, Ada, Oklahoma</p>
+    <p class="hours">Open Monday to Friday, 9 to 5.</p>
+  </footer>
+</div>
+<script>
+(function(){
+  var targets=document.querySelectorAll('main section:not(.hero), footer');
+  targets.forEach(function(el){el.classList.add('reveal');});
+  document.documentElement.classList.add('motion-ready');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){entry.target.classList.add('revealed');io.unobserve(entry.target);}
+    });
+  },{threshold:0.15});
+  targets.forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>

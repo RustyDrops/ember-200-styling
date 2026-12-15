@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearthlight Studio — Rooms that feel like morning light.</title>
+<meta name="description" content="Interior design studio in Ada, Oklahoma. Calm, practical homes for busy families.">
+<style>
+  :root{
+    --ink:#171410;
+    --ink-soft:#2b2620;
+    --coal:#161310;
+    --paper:#f6f0e4;
+    --paper-dim:#efe7d6;
+    --line-on-light:#171410;
+    --line-on-dark:#f6f0e4;
+    --clay:#8a5420;
+    --clay-light:#e8b47c;
+    --radius-pill:999px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:clip;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  ::selection{background:var(--clay);color:#fff}
+
+  /* ---------- typography system ---------- */
+  .kicker{
+    font-family:"Arial Narrow","Avenir Next Condensed","Franklin Gothic Medium",Arial,sans-serif;
+    font-size:.78rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;
+    display:inline-flex;align-items:center;gap:.7rem;
+  }
+  .kicker::before{content:"";width:2rem;height:1px;background:currentColor;flex:none}
+  h1,h2,h3{font-weight:800;line-height:.98;letter-spacing:-.02em}
+  h1{font-size:clamp(2.6rem,6vw,4.9rem);text-wrap:balance}
+  h2{font-size:clamp(1.9rem,4vw,3.1rem);text-wrap:balance}
+  h3{font-size:1.25rem;line-height:1.15}
+  p{font-size:1.02rem}
+  .narrow{max-width:34rem}
+
+  /* ---------- buttons: thin-outline pills ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+    font-family:"Arial Narrow","Avenir Next Condensed",Arial,sans-serif;
+    font-size:.82rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    padding:.85rem 1.7rem;border-radius:var(--radius-pill);
+    border:1.5px solid currentColor;background:transparent;color:inherit;
+    text-decoration:none;cursor:pointer;white-space:nowrap;
+    transition:background-color .2s ease,color .2s ease,transform .15s ease;
+  }
+  .btn:hover{background:var(--ink);color:var(--paper);transform:translateY(-1px)}
+  .btn:active{transform:translateY(0)}
+  .btn--solid{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+  .btn--solid:hover{background:transparent;color:var(--paper)}
+  .btn--dark{border-color:var(--ink);color:var(--ink)}
+  .btn--dark:hover{background:var(--ink);color:var(--paper)}
+  .btn:disabled,.btn[disabled]{opacity:.4;cursor:not-allowed;transform:none;pointer-events:none}
+  :focus-visible{outline:3px solid var(--clay-light);outline-offset:3px;border-radius:4px}
+  .on-dark :focus-visible,.btn--solid:focus-visible{outline-color:#fff}
+
+  /* ---------- header: no bar, inline links in the flow, split behind ---------- */
+  header{
+    display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.4rem;
+    padding:1.4rem clamp(1.2rem,4vw,3.5rem);
+    background:linear-gradient(90deg,var(--coal) 0 50%,var(--paper) 50% 100%);
+  }
+  .brand{
+    font-family:"Arial Narrow","Avenir Next Condensed",Arial,sans-serif;
+    font-weight:800;font-size:1rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--paper);text-decoration:none;margin-right:auto;
+  }
+  .brand span{color:var(--clay-light)}
+  nav{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1.3rem}
+  nav a{
+    font-size:.82rem;font-weight:700;letter-spacing:.06em;text-decoration:none;
+    color:var(--ink);padding:.3rem 0;border-bottom:1px solid transparent;
+  }
+  nav a:hover{border-bottom-color:currentColor}
+  header .btn{color:var(--ink);border-color:var(--ink);padding:.55rem 1.2rem;font-size:.72rem}
+  header .btn:hover{background:var(--ink);color:var(--paper)}
+
+  /* ---------- split-screen hero: dark text half / light photo half ---------- */
+  .hero{
+    display:grid;grid-template-columns:1.02fr .98fr;min-height:calc(100vh - 74px);
+    background:var(--coal);color:var(--paper);
+  }
+  .hero__text{
+    display:flex;flex-direction:column;justify-content:center;gap:1.6rem;
+    padding:clamp(3rem,7vw,6rem) clamp(1.4rem,5vw,4.5rem);
+    max-width:44rem;
+  }
+  .hero__text .kicker{color:var(--clay-light)}
+  .hero__text p{color:#e9e0cd;max-width:32rem;font-size:1.12rem}
+  .hero__actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:.4rem}
+  .hero__meta{
+    display:flex;gap:2rem;flex-wrap:wrap;margin-top:1.2rem;padding-top:1.4rem;
+    border-top:1px solid rgba(246,240,228,.35);
+    font-family:"Arial Narrow","Avenir Next Condensed",Arial,sans-serif;
+    font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#d8cbb2;
+  }
+  .hero__photo{position:relative;min-height:22rem;overflow:hidden;background:var(--paper-dim)}
+  .hero__photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+  .hero__photo figcaption{
+    position:absolute;left:0;bottom:0;background:var(--paper);color:var(--ink);
+    font-family:"Arial Narrow","Avenir Next Condensed",Arial,sans-serif;
+    font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+    padding:.7rem 1.1rem;
+  }
+  .hero__photo figcaption b{color:var(--clay)}
+  /* the seam: a paper rule slants across the join */
+  .seam{height:2px;background:var(--clay-light)}
+
+  /* ---------- full-bleed photo breaks ---------- */
+  .break{position:relative;height:52vh;min-height:320px;overflow:hidden}
+  .break img{width:100%;height:100%;object-fit:cover}
+  .break__label{
+    position:absolute;bottom:1.4rem;left:clamp(1.2rem,4vw,3.5rem);
+    background:var(--coal);color:var(--paper);padding:1rem 1.3rem;max-width:26rem;
+  }
+  .break__label .kicker{color:var(--clay-light);font-size:.68rem}
+  .break__label p{font-size:.92rem;margin-top:.4rem;color:#e9e0cd}
+  .break--right .break__label{left:auto;right:clamp(1.2rem,4vw,3.5rem);background:var(--paper);color:var(--ink)}
+  .break--right .break__label p{color:var(--ink-soft)}
+  .break--right .break__label .kicker{color:var(--clay)}
+
+  /* ---------- mirrored zones: features (light invites, dark intro) ---------- */
+  .zone{display:grid;grid-template-columns:1.15fr .85fr}
+  .zone--mirror{grid-template-columns:.85fr 1.15fr}
+  .zone__light{background:var(--paper);color:var(--ink);padding:clamp(3rem,6vw,5.5rem) clamp(1.4rem,5vw,4.5rem)}
+  .zone__dark{background:var(--coal);color:var(--paper);padding:clamp(3rem,6vw,5.5rem) clamp(1.4rem,5vw,4.5rem)}
+  .zone__dark .kicker{color:var(--clay-light)}
+  .zone__light .kicker{color:var(--clay)}
+  .zone__dark p{color:#e9e0cd}
+  .zone__side-sticky{position:sticky;top:2rem;display:flex;flex-direction:column;gap:1.3rem;align-items:flex-start}
+  .zone__index{
+    font-family:"Arial Narrow","Avenir Next Condensed",Arial,sans-serif;
+    font-size:4.5rem;font-weight:800;line-height:1;letter-spacing:-.03em;opacity:.9;
+  }
+  .zone__dark .zone__index{color:rgba(246,240,228,.22)}
+  .zone__light .zone__index{color:rgba(23,20,16,.14)}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.2rem}
+  .card{
+    border:1.5px solid var(--ink);border-radius:18px 18px 18px 4px;
+    padding:1.5rem 1.3rem;display:flex;flex-direction:column;gap:.8rem;
+    background:transparent;transition:transform .2s ease,background-color .2s ease,color .2s ease;
+  }
+  .card:hover{transform:translateY(-4px);background:var(--ink);color:var(--paper)}
+  .card:hover .card__no{color:var(--clay-light)}
+  .card:hover p{color:#e9e0cd}
+  .card__no{
+    font-family:"Arial Narrow","Avenir Next Condensed",Arial,sans-serif;
+    font-size:.72rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--clay);
+  }
+  .card p{color:var(--ink-soft);font-size:.94rem}
+  .card--inverted{background:var(--ink);color:var(--paper)}
+  .card--inverted p{color:#e9e0cd}
+  .card--inverted .card__no{color:var(--clay-light)}
+  .card--inverted:hover{background:var(--paper);color:var(--ink)}
+  .card--inverted:hover p{color:var(--ink-soft)}
+
+  /* ---------- pricing: three halves across the seam ---------- */
+  .pricing__head{background:var(--coal);color:var(--paper);padding:3.5rem clamp(1.4rem,5vw,4.5rem) 0;text-align:left}
+  .pricing__head .kicker{color:var(--clay-light)}
+  .pricing__head p{color:#e9e0cd;margin-top:.8rem;max-width:32rem}
+  .pricing{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    background:linear-gradient(90deg,var(--coal) 50%,var(--paper) 50%);
+  }
+  .price{
+    padding:2.4rem clamp(1.3rem,3vw,2.4rem) 3rem;display:flex;flex-direction:column;gap:.7rem;
+    border-top:1px solid rgba(246,240,228,.3);
+  }
+  .price:nth-child(1){color:var(--paper)}
+  .price:nth-child(2){color:var(--ink);background:var(--paper);border-radius:22px 22px 0 0;margin-top:-1px}
+  .price:nth-child(3){color:var(--ink)}
+  .price__name{
+    font-family:"Arial Narrow","Avenir Next Condensed",Arial,sans-serif;
+    font-size:.78rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;
+  }
+  .price:nth-child(1) .price__name{color:var(--clay-light)}
+  .price:nth-child(n+2) .price__name{color:var(--clay)}
+  .price__amount{font-size:clamp(2.2rem,4vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1}
+  .price p{font-size:.95rem;max-width:18rem}
+  .price:nth-child(1) p{color:#e9e0cd}
+  .price:nth-child(n+2) p{color:var(--ink-soft)}
+  .price .btn{align-self:flex-start;margin-top:auto;padding-top:.7rem}
+  .price:nth-child(1) .btn{color:var(--paper);border-color:var(--paper)}
+  .price:nth-child(1) .btn:hover{background:var(--paper);color:var(--ink)}
+  .price:nth-child(n+2) .btn{color:var(--ink);border-color:var(--ink)}
+  .price:nth-child(n+2) .btn:hover{background:var(--ink);color:var(--paper)}
+  .price__flag{
+    align-self:flex-start;font-family:"Arial Narrow","Avenir Next Condensed",Arial,sans-serif;
+    font-size:.66rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+    border:1.5px solid currentColor;border-radius:var(--radius-pill);padding:.3rem .8rem;
+  }
+
+  /* ---------- form: mirrored — light fields / dark heading ---------- */
+  form{display:grid;gap:1.3rem;margin-top:2rem;max-width:32rem}
+  .field{display:grid;gap:.45rem}
+  label{
+    font-family:"Arial Narrow","Avenir Next Condensed",Arial,sans-serif;
+    font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);
+  }
+  input[type="text"],input[type="email"],select{
+    font:inherit;font-size:1rem;color:var(--ink);background:transparent;
+    border:none;border-bottom:1.5px solid var(--ink);border-radius:0;
+    padding:.65rem .1rem;width:100%;appearance:none;
+  }
+  select{
+    background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);
+    background-position:calc(100% - 14px) 55%,calc(100% - 9px) 55%;
+    background-size:5px 5px;background-repeat:no-repeat;padding-right:2rem;cursor:pointer;
+  }
+  input::placeholder{color:#6f6455}
+  input:focus,select:focus{outline:3px solid var(--clay-light);outline-offset:2px}
+  .check{display:flex;align-items:center;gap:.7rem;cursor:pointer}
+  .check input{
+    width:1.25rem;height:1.25rem;flex:none;accent-color:var(--ink);cursor:pointer;
+    border-radius:4px;
+  }
+  .check span{
+    font-family:"Arial Narrow","Avenir Next Condensed",Arial,sans-serif;
+    font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .check:focus-within{outline:3px solid var(--clay-light);outline-offset:4px;border-radius:4px}
+  form .btn{align-self:flex-start}
+
+  /* ---------- table on the dark half ---------- */
+  .table-wrap{overflow-x:auto;margin-top:2rem;border-top:1.5px solid var(--paper)}
+  table{width:100%;border-collapse:collapse;min-width:30rem}
+  caption{font-family:"Arial Narrow","Avenir Next Condensed",Arial,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;text-align:left;padding:1rem 0;color:var(--clay-light)}
+  th,td{padding:1rem .8rem 1rem 0;text-align:left;font-size:.98rem;vertical-align:top}
+  thead th{
+    font-family:"Arial Narrow","Avenir Next Condensed",Arial,sans-serif;
+    font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+    border-bottom:1.5px solid var(--paper);color:var(--paper);
+  }
+  tbody td{border-bottom:1px solid rgba(246,240,228,.28);color:#e9e0cd}
+  tbody td:first-child{color:var(--paper);font-weight:700}
+  tbody tr{transition:background-color .15s ease}
+  tbody tr:hover{background:rgba(246,240,228,.08)}
+  .status{
+    display:inline-block;font-family:"Arial Narrow","Avenir Next Condensed",Arial,sans-serif;
+    font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+    border:1.5px solid var(--paper);border-radius:var(--radius-pill);padding:.35rem .9rem;color:var(--paper);
+  }
+  .status--progress{border-color:var(--clay-light);color:var(--clay-light)}
+
+  /* ---------- footer: one line dark, one line light ---------- */
+  footer{
+    display:grid;grid-template-columns:1fr 1fr;
+    font-family:"Arial Narrow","Avenir Next Condensed",Arial,sans-serif;
+  }
+  footer .f-dark{
+    background:var(--coal);color:var(--paper);padding:2.2rem clamp(1.4rem,4vw,3.5rem);
+    font-size:.85rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    display:flex;align-items:center;
+  }
+  footer .f-light{
+    background:var(--paper);color:var(--ink);padding:2.2rem clamp(1.4rem,4vw,3.5rem);
+    font-size:.85rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    display:flex;align-items:center;justify-content:flex-end;text-align:right;
+    border-left:1.5px solid var(--ink);
+  }
+
+  /* ---------- responsive: halves stack, seam turns horizontal ---------- */
+  @media (max-width:860px){
+    .cards{grid-template-columns:1fr}
+    .pricing{grid-template-columns:1fr;background:linear-gradient(180deg,var(--coal) 0 33.4%,var(--paper) 33.4% 100%)}
+    .price:nth-child(2){border-radius:18px;margin:0 1rem}
+  }
+  @media (max-width:720px){
+    header{background:linear-gradient(180deg,var(--coal) 0 55%,var(--paper) 55% 100%);padding-bottom:1.8rem}
+    .brand{margin-right:0;width:100%}
+    nav{gap:.3rem 1rem}
+    nav a{color:var(--paper)}
+    nav a:nth-child(n+3){color:var(--ink)}
+    .hero{grid-template-columns:1fr;min-height:0}
+    .hero__photo{min-height:300px;height:320px}
+    .zone,.zone--mirror{grid-template-columns:1fr}
+    .zone__side-sticky{position:static}
+    footer{grid-template-columns:1fr}
+    footer .f-light{justify-content:flex-start;text-align:left;border-left:none;border-top:1.5px solid var(--ink)}
+    .break{height:44vh}
+    .break__label{left:1.2rem;right:1.2rem;max-width:none}
+    .break--right .break__label{left:1.2rem;right:1.2rem}
+  }
+
+  /* ---------- showcase motion layer: halves meet at the seam ---------- */
+  /* containment: edge-meeting reveals start offset past the viewport edge,
+     so clip each section at its own edge instead of widening the page */
+  section{overflow-x:clip}
+  @keyframes splitscreenEdgesInIn{
+    from{opacity:0;transform:translateX(-56px)}
+    to{opacity:1;transform:translateX(0)}
+  }
+  @keyframes splitscreenEdgesInInFromRight{
+    from{opacity:0;transform:translateX(56px)}
+    to{opacity:1;transform:translateX(0)}
+  }
+  @keyframes splitscreenEdgeBreath{
+    0%,100%{opacity:.45}
+    50%{opacity:1}
+  }
+  .hero__text>*{
+    animation:splitscreenEdgesInIn 464ms cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .hero__text>*:nth-child(1){animation-delay:0ms}
+  .hero__text>*:nth-child(2){animation-delay:64ms}
+  .hero__text>*:nth-child(3){animation-delay:128ms}
+  .hero__text>*:nth-child(4){animation-delay:192ms}
+  .hero__text>*:nth-child(5){animation-delay:256ms}
+  .hero__photo{
+    animation:splitscreenEdgesInInFromRight 464ms cubic-bezier(0.16,1,0.3,1) both;
+    will-change:transform;
+  }
+  .hero__photo figcaption{
+    animation:splitscreenEdgesInInFromRight 464ms cubic-bezier(0.16,1,0.3,1) 320ms both;
+  }
+  .seam{
+    animation:splitscreenEdgeBreath 13s ease-in-out infinite;
+    will-change:opacity;
+  }
+  /* scroll reveals: same edge-meeting character, pricing row stepped before features */
+  html.motion-ready [data-reveal]{
+    opacity:0;
+    transition:opacity 464ms cubic-bezier(0.16,1,0.3,1),transform 464ms cubic-bezier(0.16,1,0.3,1);
+    transition-delay:var(--reveal-delay,0ms);
+  }
+  html.motion-ready [data-reveal="left"]{transform:translateX(-56px)}
+  html.motion-ready [data-reveal="right"]{transform:translateX(56px)}
+  html.motion-ready [data-reveal].is-revealed{opacity:1;transform:translateX(0)}
+  .pricing .price:nth-child(1){--reveal-delay:0ms}
+  .pricing .price:nth-child(2){--reveal-delay:64ms}
+  .pricing .price:nth-child(3){--reveal-delay:128ms}
+  .cards .card:nth-child(1){--reveal-delay:128ms}
+  .cards .card:nth-child(2){--reveal-delay:192ms}
+  .cards .card:nth-child(3){--reveal-delay:256ms}
+  /* cards: an edge bar slides in from alternating sides */
+  .card{position:relative}
+  .card::before{
+    content:"";position:absolute;top:14px;bottom:14px;width:5px;border-radius:3px;
+    background:var(--clay);opacity:0;
+    transition:transform .35s cubic-bezier(0.16,1,0.3,1),opacity .35s ease;
+  }
+  .card:nth-child(odd)::before{left:0;transform:translateX(-8px)}
+  .card:nth-child(even)::before{right:0;background:var(--clay-light);transform:translateX(8px)}
+  .card:hover::before{transform:translateX(0);opacity:1}
+  /* links: a marker bar slides in along the baseline */
+  nav a{position:relative}
+  nav a::after{
+    content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:currentColor;
+    transform:scaleX(0);transform-origin:left center;
+    transition:transform .3s cubic-bezier(0.16,1,0.3,1);
+  }
+  nav a:hover{border-bottom-color:transparent}
+  nav a:hover::after,nav a:focus-visible::after{transform:scaleX(1)}
+  /* buttons: a firm press */
+  .btn{transition:background-color .2s ease,color .2s ease,transform .18s cubic-bezier(0.16,1,0.3,1)}
+  .btn:active{transform:translateY(1px) scale(.98)}
+  .card:active{transform:translateY(-2px) scale(.99)}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{
+      animation:none !important;
+      transition:none !important;
+      scroll-behavior:auto !important;
+    }
+    .hero__text>*,.hero__photo,.hero__photo figcaption,.seam{animation:none !important}
+    html.motion-ready [data-reveal],
+    html.motion-ready [data-reveal].is-revealed{
+      opacity:1 !important;
+      transform:none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#">Hearthlight <span>Studio</span></a>
+  <nav aria-label="Primary">
+    <a href="#">Home</a>
+    <a href="#work">Work</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn" href="#contact">Book a consult</a>
+</header>
+
+<section class="hero">
+  <div class="hero__text">
+    <span class="kicker">Interior design studio</span>
+    <h1>Rooms that feel like morning light.</h1>
+    <p>We design calm, practical homes for busy families, from first sketch to final shelf.</p>
+    <div class="hero__actions">
+      <a class="btn btn--solid" href="#contact">Start a project</a>
+      <a class="btn" href="#work">See our work</a>
+    </div>
+    <div class="hero__meta" aria-hidden="true">
+      <span>Dark half — rest</span>
+      <span>Light half — live</span>
+    </div>
+  </div>
+  <figure class="hero__photo">
+    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1800&auto=format&fit=crop" alt="Bright living room with a pale sofa, timber floor and tall windows pouring in morning light" width="1800" height="1200" fetchpriority="high">
+    <figcaption><b>01</b>&nbsp; Light half — the living room</figcaption>
+  </figure>
+</section>
+<div class="seam" aria-hidden="true"></div>
+
+<section class="zone" id="services" aria-labelledby="features-heading">
+  <div class="zone__light" data-reveal="left">
+    <span class="kicker">What we do</span>
+    <h2 id="features-heading" style="margin-top:1rem">Made for real days</h2>
+    <div class="cards">
+      <article class="card" data-reveal="left">
+        <span class="card__no">No. 01 — Dark</span>
+        <h3>Space planning</h3>
+        <p>Layouts that fit how you actually live, not how a catalog imagines it.</p>
+      </article>
+      <article class="card card--inverted" data-reveal="right">
+        <span class="card__no">No. 02 — Light</span>
+        <h3>Natural materials</h3>
+        <p>Wood, linen, stone and clay, chosen to age well and clean easily.</p>
+      </article>
+      <article class="card" data-reveal="left">
+        <span class="card__no">No. 03 — Dark</span>
+        <h3>Lighting design</h3>
+        <p>Warm, layered light for early mornings and long evenings.</p>
+      </article>
+    </div>
+  </div>
+  <div class="zone__dark" data-reveal="right">
+    <div class="zone__side-sticky">
+      <span class="zone__index" aria-hidden="true">½</span>
+      <span class="kicker">The mirrored plan</span>
+      <h2>Every room in two halves</h2>
+      <p class="narrow">A quiet side for rest and a bright side for gathering. We plan each home across the seam, so dark wood and pale linen sit in balance in every view.</p>
+    </div>
+  </div>
+</section>
+
+<figure class="break">
+  <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?q=80&w=2000&auto=format&fit=crop" alt="Open-plan loft interior split between a shadowed kitchen wall and a sunlit living space with large windows" width="2000" height="1200" loading="lazy">
+  <figcaption class="break__label" data-reveal="left">
+    <span class="kicker">Full-bleed — Maple Street</span>
+    <p>One room, two weathers. Cooking in shade, coffee in sun.</p>
+  </figcaption>
+</figure>
+
+<section id="about" aria-labelledby="pricing-heading">
+  <div class="pricing__head" data-reveal="left">
+    <span class="kicker">Pricing</span>
+    <h2 id="pricing-heading" style="margin-top:1rem">Start on either side</h2>
+    <p>Begin with a single room, or hand us the whole house. The plan stays calm either way.</p>
+  </div>
+  <div class="pricing">
+    <article class="price" data-reveal="left">
+      <span class="price__name">Refresh</span>
+      <span class="price__amount">$450</span>
+      <p>One room, paint, textiles and a new layout.</p>
+      <a class="btn" href="#contact">Choose Refresh</a>
+    </article>
+    <article class="price" data-reveal="right">
+      <span class="price__flag">Most chosen</span>
+      <span class="price__name">Whole home</span>
+      <span class="price__amount">$2,400</span>
+      <p>Every room, start to finish, one calm plan.</p>
+      <a class="btn" href="#contact">Choose Whole home</a>
+    </article>
+    <article class="price" data-reveal="right">
+      <span class="price__name">Consult</span>
+      <span class="price__amount">$95</span>
+      <p>One hour, your questions, a written action list.</p>
+      <a class="btn" href="#contact">Book a consult</a>
+    </article>
+  </div>
+</section>
+
+<figure class="break break--right">
+  <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=2000&auto=format&fit=crop" alt="Armchair and side table beside a pale wall in a calm corner, half in shadow and half in soft daylight" width="2000" height="1200" loading="lazy">
+  <figcaption class="break__label" data-reveal="right">
+    <span class="kicker">Full-bleed — Hillcrest</span>
+    <p>The reading nook sits exactly on the line between the two.</p>
+  </figcaption>
+</figure>
+
+<section class="zone zone--mirror" id="contact" aria-labelledby="form-heading">
+  <div class="zone__dark" data-reveal="left">
+    <div class="zone__side-sticky on-dark">
+      <span class="zone__index" aria-hidden="true">½</span>
+      <span class="kicker">Enquire</span>
+      <h2 id="form-heading">Tell us about your project</h2>
+      <p class="narrow">Tell us which half of the house needs help first. We reply within two working days.</p>
+    </div>
+  </div>
+  <div class="zone__light" data-reveal="right">
+    <form action="#" method="post">
+      <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" autocomplete="name" placeholder="Your name" required>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+      </div>
+      <div class="field">
+        <label for="project-type">Project type</label>
+        <select id="project-type" name="project-type">
+          <option>One room</option>
+          <option>Whole home</option>
+          <option>Consult</option>
+        </select>
+      </div>
+      <label class="check" for="flexible">
+        <input type="checkbox" id="flexible" name="flexible">
+        <span>I have a flexible timeline</span>
+      </label>
+      <button class="btn btn--dark" type="submit">Send enquiry</button>
+    </form>
+  </div>
+</section>
+
+<section class="zone" id="work" style="grid-template-columns:1fr" aria-labelledby="table-heading">
+  <div class="zone__dark" data-reveal="left">
+    <span class="kicker">Recent projects</span>
+    <h2 id="table-heading" style="margin-top:1rem">Recent projects</h2>
+    <div class="table-wrap">
+      <table>
+        <caption>Recent projects — Hearthlight Studio</caption>
+        <thead>
+          <tr><th scope="col">Project</th><th scope="col">Lead</th><th scope="col">Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Maple Street Kitchen</td>
+            <td>Ada</td>
+            <td><span class="status">Complete</span></td>
+          </tr>
+          <tr>
+            <td>Hillcrest Reading Nook</td>
+            <td>Ada</td>
+            <td><span class="status status--progress">In progress</span></td>
+          </tr>
+          <tr>
+            <td>Sunrise Porch</td>
+            <td>Norman</td>
+            <td><span class="status">Complete</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-dark">Hearthlight Studio, Ada, Oklahoma</div>
+  <div class="f-light">Open Monday to Friday, 9 to 5.</div>
+</footer>
+
+<script>
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('motion-ready');
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var el = entry.target;
+          el.classList.add('is-revealed');
+          revealObserver.unobserve(el);
+          window.setTimeout(function () {
+            el.removeAttribute('data-reveal');
+            el.classList.remove('is-revealed');
+          }, 1000);
+        }
+      });
+    }, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('[data-reveal]').forEach(function (el) {
+      revealObserver.observe(el);
+    });
+  }
+</script>
+
+</body>
+</html>
+
+
+
+
+
+

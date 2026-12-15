@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearthlight Studio — Rooms that feel like morning light</title>
+<style>
+  /* ============ GIS / geographic information system ============
+     System: cartographic paper, hairline rules, flat tonal bands,
+     compact legend-style controls. No fills on buttons, no nav bar,
+     no shadows, geology of thin lines instead of boxes. */
+  :root{
+    --ink:#17231f;
+    --ink-soft:#33463e;
+    --muted:#40574d;
+    --paper:#e9ede3;
+    --paper-2:#f4f2ea;
+    --wash:#dfe8e2;
+    --wash-blue:#dce6e3;
+    --deep:#1d3530;
+    --deep-2:#142825;
+    --teal:#0f766e;
+    --teal-dark:#0a5c56;
+    --river:#25657a;
+    --clay:#9a5b33;
+    --line:rgba(23,35,31,.28);
+    --line-soft:rgba(23,35,31,.16);
+    --line-light:rgba(244,242,234,.38);
+    --serif:"Avenir Next","Futura","Century Gothic","Trebuchet MS",Verdana,sans-serif;
+    --sans:"Avenir Next","Futura","Century Gothic","Trebuchet MS",Verdana,sans-serif;
+    --max:1180px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    font-weight:300;
+    font-size:17px;
+    line-height:1.55;
+    color:var(--ink);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  ::selection{background:var(--teal);color:#fff}
+
+  /* ---- visible focus everywhere ---- */
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
+    outline:2px dashed var(--teal-dark);
+    outline-offset:4px;
+  }
+  .band-dark a:focus-visible,.band-dark button:focus-visible{outline-color:#fff}
+
+  /* ================= HEADER — no bar, inline flow =================
+     The brand, the nav links and the consult link simply follow one
+     another in a single text stream, like a legend line on a map sheet.
+     No background, no border-bottom bar, no sticky shell. */
+  header.site-head{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:26px 28px 6px;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    column-gap:26px;
+    row-gap:6px;
+    background:transparent;
+  }
+  .brand{
+    font-family:var(--serif);
+    font-size:19px;
+    font-weight:400;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    text-decoration:none;
+    color:var(--ink);
+    margin-right:10px;
+    white-space:nowrap;
+  }
+  .brand::after{
+    content:"";
+    display:inline-block;
+    width:7px;height:7px;
+    margin-left:10px;
+    border:1px solid var(--teal-dark);
+    transform:rotate(45deg) translateY(-1px);
+  }
+  nav.main-nav{display:contents}
+  nav.main-nav a{
+    font-size:13.5px;
+    font-weight:400;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    text-decoration:none;
+    color:var(--ink-soft);
+    padding:2px 1px;
+    border-bottom:1px solid transparent;
+    transition:border-color .18s ease,color .18s ease;
+  }
+  nav.main-nav a:hover{
+    color:var(--teal-dark);
+    border-bottom-color:var(--teal);
+  }
+  nav.main-nav a:active{color:var(--river);border-bottom-color:var(--river)}
+
+  /* ================= BUTTONS — underline only, never filled ================= */
+  .btn,.book-btn,input[type="submit"]{
+    font-family:var(--sans);
+    font-weight:400;
+    font-size:14px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink);
+    background:transparent;
+    border:0;
+    border-bottom:1px solid var(--ink);
+    border-radius:0;
+    padding:5px 2px 6px;
+    cursor:pointer;
+    text-decoration:none;
+    display:inline-block;
+    transition:color .18s ease,border-color .18s ease,border-bottom-width .12s ease;
+  }
+  .btn--primary{
+    color:var(--teal-dark);
+    border-bottom:2px solid var(--teal-dark);
+    padding-bottom:5px;
+  }
+  .btn--secondary{
+    color:var(--ink-soft);
+    border-bottom:1px solid var(--line);
+  }
+  .book-btn{
+    margin-left:auto;
+    font-size:13px;
+    color:var(--teal-dark);
+    border-bottom:1px solid var(--teal);
+    white-space:nowrap;
+  }
+  .btn:hover,.book-btn:hover,input[type="submit"]:hover{
+    color:var(--river);
+    border-bottom-color:var(--river);
+    border-bottom-width:2px;
+  }
+  .btn:active,.book-btn:active,input[type="submit"]:active{
+    color:var(--clay);
+    border-bottom-color:var(--clay);
+    transform:translateY(1px);
+  }
+  .btn:disabled,.book-btn:disabled,input[type="submit"]:disabled,
+  .btn[disabled],.book-btn[disabled]{
+    color:var(--muted);
+    border-bottom:1px dashed var(--line);
+    opacity:.5;
+    cursor:not-allowed;
+    transform:none;
+    pointer-events:none;
+  }
+  .band-dark .btn,.band-dark .book-btn{
+    color:#f4f2ea;
+    border-bottom-color:var(--line-light);
+  }
+  .band-dark .btn--primary{border-bottom:2px solid #f4f2ea}
+  .band-dark .btn:hover{color:#bfe3dc;border-bottom-color:#bfe3dc}
+
+  /* ================= HERO BAND ================= */
+  .band-hero{
+    background:
+      repeating-linear-gradient(0deg,transparent 0 47px,rgba(23,35,31,.055) 47px 48px),
+      repeating-linear-gradient(90deg,transparent 0 47px,rgba(23,35,31,.055) 47px 48px),
+      linear-gradient(180deg,var(--paper) 0,var(--paper) 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .hero{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:44px 28px 64px;
+    display:grid;
+    grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+    gap:56px;
+    align-items:center;
+  }
+  .eyebrow{
+    margin:0 0 18px;
+    font-size:12.5px;
+    font-weight:400;
+    letter-spacing:.26em;
+    text-transform:uppercase;
+    color:var(--teal-dark);
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:34px;height:1px;
+    background:var(--teal-dark);
+    flex:0 0 auto;
+  }
+  .eyebrow::after{
+    content:"";
+    width:7px;height:7px;
+    border:1px solid var(--teal-dark);
+    transform:rotate(45deg);
+    flex:0 0 auto;
+  }
+  h1{
+    font-family:var(--serif);
+    font-weight:300;
+    font-size:clamp(38px,5.2vw,64px);
+    line-height:1.08;
+    letter-spacing:.01em;
+    margin:0 0 22px;
+    color:var(--ink);
+    max-width:12ch;
+  }
+  .hero p.lede,.hero-copy p{
+    font-size:19px;
+    line-height:1.6;
+    color:var(--ink-soft);
+    max-width:30em;
+    margin:0 0 30px;
+  }
+  .hero-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px 30px;
+    align-items:baseline;
+  }
+  /* map inset photograph */
+  .hero figure{
+    margin:0;
+    position:relative;
+  }
+  .hero figure::before{
+    content:"";
+    position:absolute;
+    inset:-14px 14px 14px -14px;
+    border:1px solid var(--line);
+    pointer-events:none;
+  }
+  .hero figure img{
+    width:100%;
+    height:auto;
+    aspect-ratio:4/3;
+    object-fit:cover;
+    border:1px solid rgba(23,35,31,.35);
+    filter:saturate(.92) contrast(1.02);
+  }
+  .hero figcaption{
+    margin-top:14px;
+    font-size:12.5px;
+    letter-spacing:.08em;
+    color:var(--muted);
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+  }
+  /* CSS scale bar under the inset — ticks only, no text */
+  .scalebar{
+    height:8px;
+    margin-top:8px;
+    border-bottom:1px solid var(--ink-soft);
+    background:
+      linear-gradient(90deg,var(--ink-soft) 0 50%,transparent 50% 100%) 0 100%/100% 1px,
+      repeating-linear-gradient(90deg,var(--ink-soft) 0 1px,transparent 1px 48px);
+    background-repeat:no-repeat;
+    opacity:.75;
+  }
+
+  /* ================= TYPOGRAPHY shared ================= */
+  h2{
+    font-family:var(--serif);
+    font-weight:300;
+    font-size:clamp(28px,3.4vw,40px);
+    line-height:1.15;
+    letter-spacing:.01em;
+    margin:0 0 14px;
+    color:var(--ink);
+  }
+  h3{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:21px;
+    letter-spacing:.02em;
+    margin:0 0 10px;
+    color:var(--ink);
+  }
+  .section-head{max-width:34em;margin-bottom:34px}
+  .section-head p{color:var(--ink-soft);margin:0}
+  .band-dark h2,.band-dark h3{color:#f4f2ea}
+  .band-dark .section-head p{color:#d8e2dc}
+
+  /* ================= FEATURES BAND — legend layers ================= */
+  .band-features{background:var(--paper-2);border-bottom:1px solid var(--line)}
+  .wrap{max-width:var(--max);margin:0 auto;padding:64px 28px}
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .card{
+    padding:28px 26px 30px;
+    border-left:1px solid var(--line-soft);
+    position:relative;
+    background:transparent;
+  }
+  .card:first-child{border-left:0}
+  .card::before{
+    content:"";
+    display:block;
+    width:26px;height:1px;
+    background:var(--teal-dark);
+    margin-bottom:20px;
+  }
+  .card:nth-child(2)::before{background:var(--river)}
+  .card:nth-child(3)::before{background:var(--clay)}
+  .card::after{
+    /* corner registration tick, like a map sheet corner */
+    content:"";
+    position:absolute;
+    top:10px;right:10px;
+    width:9px;height:9px;
+    border-top:1px solid var(--line);
+    border-right:1px solid var(--line);
+  }
+  .card p{margin:0;color:var(--ink-soft);font-size:16.5px}
+
+  /* second photograph strip inside features band */
+  .photo-strip{
+    margin-top:36px;
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+    border:1px solid var(--line);
+  }
+  .photo-strip figure{margin:0}
+  .photo-strip img{width:100%;height:100%;min-height:220px;object-fit:cover}
+  .photo-strip .strip-note{
+    padding:26px 28px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:10px;
+    border-left:1px solid var(--line-soft);
+    background:
+      repeating-linear-gradient(0deg,transparent 0 31px,rgba(23,35,31,.05) 31px 32px),
+      var(--wash);
+  }
+  .photo-strip .strip-note strong{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:19px;
+    color:var(--ink);
+  }
+  .photo-strip .strip-note span{color:var(--ink-soft);font-size:15.5px}
+
+  /* ================= PRICING BAND — dark flat tonal slab ================= */
+  .band-dark{
+    background:
+      repeating-linear-gradient(0deg,transparent 0 47px,rgba(244,242,234,.045) 47px 48px),
+      var(--deep);
+    color:#f4f2ea;
+    border-bottom:1px solid var(--deep-2);
+  }
+  .band-dark .wrap{padding-top:64px;padding-bottom:64px}
+  .pricing{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    border-top:1px solid var(--line-light);
+    border-bottom:1px solid var(--line-light);
+  }
+  .price-card{
+    padding:30px 26px 34px;
+    border-left:1px solid var(--line-light);
+  }
+  .price-card:first-child{border-left:0}
+  .price-card h3{margin-bottom:6px}
+  .price{
+    font-family:var(--serif);
+    font-weight:300;
+    font-size:44px;
+    line-height:1;
+    letter-spacing:.01em;
+    color:#fff;
+    margin:14px 0 16px;
+    padding-bottom:18px;
+    border-bottom:1px solid var(--line-light);
+  }
+  .price-card p{margin:0;color:#d8e2dc;font-size:16px;max-width:24em}
+  .price-card--featured{background:rgba(244,242,234,.05)}
+
+  /* ================= FORM + TABLE BAND ================= */
+  .band-form{
+    background:
+      repeating-linear-gradient(90deg,transparent 0 47px,rgba(23,35,31,.045) 47px 48px),
+      var(--wash-blue);
+    border-bottom:1px solid var(--line);
+  }
+  .form-table{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:64px;
+    align-items:start;
+  }
+  form{display:grid;gap:20px}
+  .field{display:grid;gap:6px}
+  .field label,.check label{
+    font-size:12.5px;
+    font-weight:400;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--teal-dark);
+  }
+  .field input[type="text"],
+  .field input[type="email"],
+  .field select{
+    font-family:var(--sans);
+    font-weight:300;
+    font-size:17px;
+    color:var(--ink);
+    background:transparent;
+    border:0;
+    border-bottom:1px solid var(--line);
+    border-radius:0;
+    padding:8px 2px 9px;
+    width:100%;
+    appearance:none;
+    -webkit-appearance:none;
+    transition:border-color .18s ease,border-bottom-width .12s ease;
+  }
+  .field select{
+    background-image:linear-gradient(45deg,transparent 50%,var(--teal-dark) 50%),linear-gradient(135deg,var(--teal-dark) 50%,transparent 50%);
+    background-position:calc(100% - 14px) 55%,calc(100% - 9px) 55%;
+    background-size:5px 5px;
+    background-repeat:no-repeat;
+    padding-right:28px;
+    cursor:pointer;
+  }
+  .field input:hover,.field select:hover{border-bottom-color:var(--ink-soft)}
+  .field input:focus,.field select:focus{
+    outline:none;
+    border-bottom:2px solid var(--teal-dark);
+    padding-bottom:8px;
+  }
+  .field input:focus-visible,.field select:focus-visible{outline:2px dashed var(--teal-dark);outline-offset:3px}
+  .field input::placeholder{color:var(--muted);opacity:1}
+  .field input:disabled,.field select:disabled{opacity:.5;cursor:not-allowed;border-bottom-style:dashed}
+  .check{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    cursor:pointer;
+  }
+  .check input[type="checkbox"]{
+    appearance:none;
+    -webkit-appearance:none;
+    width:18px;height:18px;
+    flex:0 0 auto;
+    margin:2px 0 0;
+    border:1px solid var(--teal-dark);
+    background:transparent;
+    display:grid;
+    place-content:center;
+    cursor:pointer;
+    transition:border-color .15s ease;
+  }
+  .check input[type="checkbox"]::before{
+    content:"";
+    width:10px;height:6px;
+    border-left:2px solid var(--teal-dark);
+    border-bottom:2px solid var(--teal-dark);
+    transform:rotate(-48deg) translateY(-1px) scale(0);
+    transition:transform .12s ease;
+  }
+  .check input[type="checkbox"]:checked::before{transform:rotate(-48deg) translateY(-1px) scale(1)}
+  .check input[type="checkbox"]:focus-visible{outline:2px dashed var(--teal-dark);outline-offset:3px}
+  .check label{cursor:pointer;text-transform:none;letter-spacing:.02em;font-size:15.5px;font-weight:300;color:var(--ink-soft);padding-top:1px}
+  form .btn,form input[type="submit"]{justify-self:start;margin-top:4px;font-size:14px}
+
+  /* table — legend / attribute table */
+  .table-photo{
+    width:100%;
+    height:auto;
+    aspect-ratio:16/7;
+    object-fit:cover;
+    border:1px solid var(--line);
+    margin-bottom:20px;
+  }
+  .table-wrap{overflow-x:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:16px;
+    color:var(--ink);
+  }
+  caption{
+    text-align:left;
+    font-size:12.5px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--muted);
+    padding:0 0 10px;
+  }
+  th{
+    text-align:left;
+    font-size:12px;
+    font-weight:400;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--teal-dark);
+    padding:14px 12px 12px 2px;
+    border-bottom:1px solid var(--line);
+    white-space:nowrap;
+  }
+  td{
+    padding:14px 12px 14px 2px;
+    border-bottom:1px solid var(--line-soft);
+    vertical-align:top;
+  }
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr{transition:background .15s ease}
+  tbody tr:hover{background:rgba(15,118,110,.06)}
+  td:first-child{font-weight:400}
+  td:last-child{color:var(--ink-soft);white-space:nowrap}
+  td:last-child::before{
+    content:"";
+    display:inline-block;
+    width:7px;height:7px;
+    border:1px solid var(--teal-dark);
+    margin-right:9px;
+    transform:rotate(45deg) translateY(-1px);
+  }
+
+  /* ================= FOOTER — final dark band, inline text ================= */
+  footer.site-foot{
+    background:var(--deep-2);
+    color:#e6ede8;
+  }
+  .foot-inner{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:34px 28px 40px;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    column-gap:28px;
+    row-gap:8px;
+    border-top:3px double rgba(230,237,232,.35);
+  }
+  .foot-inner p{margin:0;font-size:15.5px}
+  .foot-inner .foot-brand{
+    font-family:var(--serif);
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    font-size:14px;
+    color:#fff;
+  }
+  .foot-inner .foot-hours{color:#c3d2c9;margin-left:auto}
+
+  /* ================= RESPONSIVE 390px ================= */
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;gap:36px;padding:32px 22px 48px}
+    h1{max-width:none}
+    .cards,.pricing{grid-template-columns:1fr}
+    .card,.price-card{border-left:0;border-top:1px solid var(--line-soft)}
+    .card:first-child,.price-card:first-child{border-top:0}
+    .pricing .price-card{border-top-color:var(--line-light)}
+    .pricing .price-card:first-child{border-top:0}
+    .photo-strip{grid-template-columns:1fr}
+    .photo-strip .strip-note{border-left:0;border-top:1px solid var(--line-soft)}
+    .form-table{grid-template-columns:1fr;gap:48px}
+    .wrap{padding:48px 22px}
+    header.site-head{padding:22px 22px 2px;column-gap:18px}
+    .book-btn{margin-left:0}
+  }
+  @media (max-width:430px){
+    body{font-size:16px}
+    .brand{font-size:16px;white-space:normal}
+    nav.main-nav a{font-size:12px;letter-spacing:.12em}
+    h1{font-size:36px}
+    .hero-actions{gap:12px 22px}
+    .hero figure::before{inset:-8px 8px 8px -8px}
+    .price{font-size:38px}
+    th,td{padding-right:8px;font-size:14.5px}
+    td:last-child{white-space:normal}
+    .foot-inner{padding:28px 22px 34px}
+    .foot-inner .foot-hours{margin-left:0}
+  }
+
+  /* ============================================================
+     SHOWCASE MOTION LAYER (v2) — GIS 178
+     Cartographic survey motion: headline rises inside a mask like
+     a plotted line on the sheet; hairline rules draw left-to-right
+     like a scale bar being inked. Transform/opacity only.
+     ============================================================ */
+  @keyframes geographicinformationsystemMaskLinesIn{
+    from{transform:translateY(112%);opacity:0}
+    to{transform:translateY(0);opacity:1}
+  }
+  @keyframes gisRiseIn{
+    from{transform:translateY(16px);opacity:0}
+    to{transform:translateY(0);opacity:1}
+  }
+  @keyframes gisRuleRedraw{
+    0%{transform:scaleX(0)}
+    38%{transform:scaleX(1)}
+    68%{transform:scaleX(1)}
+    86%{transform:scaleX(0)}
+    100%{transform:scaleX(0)}
+  }
+
+  /* --- primary entrance: masked headline lines, 554ms, 44ms steps --- */
+  .hero-copy .mmask{
+    display:block;
+    overflow:hidden;
+    padding-bottom:.14em;
+    margin-bottom:-.14em;
+  }
+  .hero-copy .mmline{
+    display:block;
+    animation:geographicinformationsystemMaskLinesIn 554ms ease both;
+    animation-delay:44ms;
+  }
+  .hero .eyebrow{
+    animation:gisRiseIn 554ms ease both;
+    animation-delay:0ms;
+  }
+  .hero p.lede{
+    animation:gisRiseIn 554ms ease both;
+    animation-delay:88ms;
+  }
+  .hero-actions{
+    animation:gisRiseIn 554ms ease both;
+    animation-delay:132ms;
+  }
+  .hero figure{
+    animation:gisRiseIn 554ms ease both;
+    animation-delay:176ms;
+  }
+  .hero figure img{will-change:transform,opacity}
+
+  /* --- signature ambient: rule under headline redraws, 12s loop --- */
+  .hero h1{position:relative}
+  .hero h1::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-12px;
+    width:min(180px,62%);
+    height:2px;
+    background:var(--teal-dark);
+    transform-origin:left center;
+    transform:scaleX(0);
+    animation:gisRuleRedraw 12s ease-in-out infinite;
+    will-change:transform;
+  }
+
+  /* --- hover / micro: underlines draw left to right --- */
+  nav.main-nav a{
+    position:relative;
+    border-bottom-color:transparent;
+    transition:color .18s ease;
+  }
+  nav.main-nav a::after{
+    content:"";
+    position:absolute;
+    left:0;right:0;bottom:-1px;
+    height:1px;
+    background:var(--teal);
+    transform:scaleX(0);
+    transform-origin:left center;
+    transition:transform .28s ease;
+  }
+  nav.main-nav a:hover{border-bottom-color:transparent;color:var(--teal-dark)}
+  nav.main-nav a:hover::after{transform:scaleX(1)}
+  nav.main-nav a:active{color:var(--river)}
+  nav.main-nav a:active::after{background:var(--river);transform:scaleX(1)}
+
+  /* buttons: animated press (transform transition added) */
+  .btn,.book-btn,input[type="submit"]{
+    transition:color .18s ease,border-color .18s ease,border-bottom-width .12s ease,transform .12s ease;
+  }
+  .btn:active,.book-btn:active,input[type="submit"]:active{transform:translateY(1px)}
+
+  /* card legend tick grows on hover (pull-quote border analogue) */
+  .card::before{
+    transform-origin:left center;
+    transition:transform .32s ease;
+  }
+  .card:hover::before{transform:scaleX(2.6)}
+  .price-card{transition:transform .28s ease}
+  .price-card:hover{transform:translateY(-3px)}
+
+  /* --- scroll reveals: same rise character, pricing row before features ---
+     Pricing carries the earlier delay base (0ms); features sit one
+     survey step later (132ms). Within each row steps are 44ms.
+     Hidden state is gated on html.js so content is visible without JS. */
+  .js .reveal{
+    opacity:0;
+    transform:translateY(20px);
+    transition:opacity 554ms ease,transform 554ms ease;
+    transition-delay:var(--rd,0ms);
+  }
+  .js .reveal.is-visible{opacity:1;transform:translateY(0)}
+  .js .reveal.is-visible.price-card:hover{transform:translateY(-3px)}
+  .band-dark .pricing .reveal:nth-child(1){--rd:0ms}
+  .band-dark .pricing .reveal:nth-child(2){--rd:44ms}
+  .band-dark .pricing .reveal:nth-child(3){--rd:88ms}
+  .band-features .cards .reveal:nth-child(1){--rd:132ms}
+  .band-features .cards .reveal:nth-child(2){--rd:176ms}
+  .band-features .cards .reveal:nth-child(3){--rd:220ms}
+  .band-features .photo-strip.reveal{--rd:264ms}
+  .band-form .reveal{--rd:44ms}
+  .band-form .reveal:nth-child(2){--rd:88ms}
+  footer.site-foot .reveal{--rd:0ms}
+
+  a:focus-visible,.btn:focus-visible,.book-btn:focus-visible{
+    outline:2px dashed var(--teal-dark);
+    outline-offset:4px;
+  }
+  .band-dark a:focus-visible,.band-dark .btn:focus-visible{outline-color:#fff}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{
+      animation:none!important;
+      transition:none!important;
+    }
+    .js .reveal,.reveal{
+      opacity:1!important;
+      transform:none!important;
+    }
+    .hero-copy .mmline,.hero .eyebrow,.hero p.lede,.hero-actions,.hero figure{
+      opacity:1!important;
+      transform:none!important;
+    }
+    .hero h1::after{transform:scaleX(1)!important}
+    nav.main-nav a::after{transform:scaleX(1)!important}
+  }
+
+</style>
+</head>
+<body>
+
+<header class="site-head" id="home">
+  <a class="brand" href="#home">Hearthlight Studio</a>
+  <nav class="main-nav" aria-label="Primary">
+    <a href="#home">Home</a>
+    <a href="#work">Work</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn book-btn" href="#contact">Book a consult</a>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="band-hero">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Interior design studio</p>
+        <h1><span class="mmask"><span class="mmline">Rooms that feel like morning light.</span></span></h1>
+        <p class="lede">We design calm, practical homes for busy families, from first sketch to final shelf.</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#contact">Start a project</a>
+          <a class="btn btn--secondary" href="#work">See our work</a>
+        </div>
+      </div>
+      <figure>
+        <img src="https://images.pexels.com/photos/7411970/pexels-photo-7411970.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Laptop with a world map on its screen on a table in a minimalist workspace, with a wall map behind it" width="1600" height="1200">
+        <div class="scalebar" aria-hidden="true"></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="band-features" id="work">
+    <div class="wrap" id="about">
+      <div class="cards">
+        <article class="card reveal">
+          <h3>Space planning</h3>
+          <p>Layouts that fit how you actually live, not how a catalog imagines it.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Natural materials</h3>
+          <p>Wood, linen, stone and clay, chosen to age well and clean easily.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Lighting design</h3>
+          <p>Warm, layered light for early mornings and long evenings.</p>
+        </article>
+      </div>
+      <div class="photo-strip reveal">
+        <figure>
+          <img src="https://images.pexels.com/photos/4558710/pexels-photo-4558710.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Laptop with a map on a blue screen on a table at home" width="1600" height="1067" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="band-dark" id="services">
+    <div class="wrap">
+      <div class="pricing">
+        <article class="price-card reveal">
+          <h3>Refresh</h3>
+          <p class="price">$450</p>
+          <p>One room, paint, textiles and a new layout.</p>
+        </article>
+        <article class="price-card price-card--featured reveal">
+          <h3>Whole home</h3>
+          <p class="price">$2,400</p>
+          <p>Every room, start to finish, one calm plan.</p>
+        </article>
+        <article class="price-card reveal">
+          <h3>Consult</h3>
+          <p class="price">$95</p>
+          <p>One hour, your questions, a written action list.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORM + TABLE -->
+  <section class="band-form" id="contact">
+    <div class="wrap form-table">
+      <div class="reveal">
+        <h2>Tell us about your project</h2>
+        <form action="#" method="get">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="project-type">Project type</label>
+            <select id="project-type" name="project-type">
+              <option>One room</option>
+              <option>Whole home</option>
+              <option>Consult</option>
+            </select>
+          </div>
+          <label class="check" for="flexible">
+            <input type="checkbox" id="flexible" name="flexible">
+            <span>I have a flexible timeline</span>
+          </label>
+          <input type="submit" class="btn btn--primary" value="Send enquiry">
+        </form>
+      </div>
+      <div class="reveal">
+        <h2>Recent projects</h2>
+        <img class="table-photo" src="https://images.pexels.com/photos/29806465/pexels-photo-29806465.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Detailed topographic map of Dunnellon, Florida with a compass and pencil" width="1600" height="1067" loading="lazy">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Project</th><th scope="col">Lead</th><th scope="col">Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Maple Street Kitchen</td><td>Ada</td><td>Complete</td></tr>
+              <tr><td>Hillcrest Reading Nook</td><td>Ada</td><td>In progress</td></tr>
+              <tr><td>Sunrise Porch</td><td>Norman</td><td>Complete</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner reveal">
+    <p class="foot-brand">Hearthlight Studio, Ada, Oklahoma</p>
+    <p class="foot-hours">Open Monday to Friday, 9 to 5.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  if(!('IntersectionObserver' in window)){
+    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('is-visible');});
+    return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>

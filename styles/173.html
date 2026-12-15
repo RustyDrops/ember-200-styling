@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearthlight Studio — Scientific Laboratory</title>
+<style>
+  :root{
+    --bg:#e9efec;
+    --bg2:#f4f7f5;
+    --panel:#fbfcfb;
+    --panel2:#eef3f0;
+    --ink:#13221e;
+    --muted:#3a514b;
+    --faint:#5a716a;
+    --line:#b9cbc3;
+    --line-dark:#7fa198;
+    --accent:#0b5d54;
+    --accent-hover:#084f47;
+    --accent-active:#063f39;
+    --tonal:#d5e7df;
+    --tonal-hover:#bdd8cc;
+    --tonal-active:#a3c6b6;
+    --dark:#13221e;
+    --radius-btn:999px;
+    --radius:14px;
+    --rail-w:228px;
+    --sans:Arial, Helvetica, sans-serif;
+    --condensed:"Arial Narrow","Helvetica Neue Condensed",Impact,Arial,sans-serif;
+    --mono:ui-monospace,"Cascadia Mono","Roboto Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    background:
+      repeating-linear-gradient(to right,transparent 0,transparent 79px,rgba(11,93,84,.055) 79px,rgba(11,93,84,.055) 80px),
+      repeating-linear-gradient(to bottom,transparent 0,transparent 79px,rgba(11,93,84,.045) 79px,rgba(11,93,84,.045) 80px),
+      var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  ::selection{background:var(--accent);color:#fff}
+
+  /* ---------- vertical left rail ---------- */
+  .shell{display:grid;grid-template-columns:var(--rail-w) minmax(0,1fr);min-height:100vh}
+  .rail{
+    position:sticky;top:0;height:100vh;height:100dvh;
+    display:flex;flex-direction:column;
+    background:var(--dark);color:#eef4f1;
+    border-right:1px solid #2b3f3a;
+    padding:26px 22px 20px;
+    overflow-y:auto;
+    /* measurement ticks down the rail edge */
+    background-image:repeating-linear-gradient(to bottom,rgba(255,255,255,.28) 0 1px,transparent 1px 28px);
+    background-size:10px 100%;background-repeat:no-repeat;background-position:right top;
+  }
+  .rail-spec{
+    font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
+    color:#9fc4b8;border:1px solid #36514a;border-radius:6px;padding:8px 10px;margin-bottom:22px;line-height:1.7;
+  }
+  .rail-spec b{color:#fff;font-weight:600}
+  .brand{display:block;text-decoration:none;margin-bottom:8px}
+  .brand-mark{
+    display:block;width:42px;height:42px;margin-bottom:14px;border:1.5px solid #eef4f1;border-radius:50%;
+    position:relative;
+  }
+  .brand-mark::before,.brand-mark::after{content:"";position:absolute;background:#eef4f1}
+  .brand-mark::before{left:50%;top:6px;bottom:6px;width:1.5px;transform:translateX(-.75px)}
+  .brand-mark::after{top:50%;left:6px;right:6px;height:1.5px;transform:translateY(-.75px)}
+  .brand-name{
+    font-family:var(--condensed);font-weight:700;text-transform:uppercase;letter-spacing:.14em;
+    font-size:1.28rem;line-height:1.05;color:#fff;display:block;
+  }
+  .brand-sub{
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:#9fc4b8;display:block;margin-top:7px;
+  }
+  .rail-nav{display:flex;flex-direction:column;gap:2px;margin-top:30px}
+  .rail-nav a{
+    font-family:var(--condensed);text-transform:uppercase;letter-spacing:.18em;font-size:.92rem;font-weight:700;
+    text-decoration:none;color:#cfe0d9;padding:11px 10px 11px 14px;border-left:3px solid transparent;
+    display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+  }
+  .rail-nav a .idx{font-family:var(--mono);font-size:.62rem;letter-spacing:0;color:#8fb3a7;font-weight:400}
+  .rail-nav a:hover{background:#1d312c;border-left-color:#7fd1be;color:#fff}
+  .rail-nav a[aria-current="page"]{background:#1d312c;border-left-color:#fff;color:#fff}
+  .rail .btn{margin-top:26px;width:100%}
+  .rail-foot{
+    margin-top:auto;padding-top:22px;border-top:1px solid #2f4740;
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:#9fc4b8;line-height:1.9;
+  }
+  .rail-scale{height:10px;margin-bottom:14px;background:repeating-linear-gradient(to right,#6f9689 0 1px,transparent 1px 14px);background-size:100% 6px;background-repeat:no-repeat;background-position:bottom}
+
+  /* ---------- buttons : tonal filled, large radius ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    font-family:var(--condensed);font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:.98rem;
+    padding:15px 30px;border-radius:var(--radius-btn);border:1.5px solid transparent;cursor:pointer;
+    text-decoration:none;text-align:center;line-height:1;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .12s ease,box-shadow .18s ease;
+  }
+  .btn::after{content:"→";font-family:var(--sans);letter-spacing:0}
+  .btn-primary{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 8px 20px rgba(11,93,84,.22)}
+  .btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);transform:translateY(-1px)}
+  .btn-primary:active{background:var(--accent-active);border-color:var(--accent-active);transform:translateY(1px);box-shadow:none}
+  .btn-secondary{background:var(--tonal);color:var(--ink);border-color:var(--line-dark)}
+  .btn-secondary:hover{background:var(--tonal-hover);border-color:var(--accent);transform:translateY(-1px)}
+  .btn-secondary:active{background:var(--tonal-active);border-color:var(--accent);transform:translateY(1px)}
+  .btn:disabled,.btn[disabled]{background:#c9d4cf;color:#5a6e68;border-color:#c9d4cf;cursor:not-allowed;transform:none;box-shadow:none;opacity:.75}
+  .btn-primary:disabled{background:#c9d4cf;border-color:#c9d4cf;color:#455b54}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{
+    outline:3px solid var(--accent);outline-offset:3px;
+  }
+  .rail a:focus-visible,.rail button:focus-visible{outline-color:#7fd1be}
+  .btn-rail{background:#eef4f1;color:var(--ink);border-color:#eef4f1}
+  .btn-rail::after{content:"→"}
+  .btn-rail:hover{background:var(--tonal);border-color:var(--tonal)}
+  .btn-rail:active{background:var(--tonal-active);border-color:var(--tonal-active)}
+  .btn-rail:disabled{background:#4a6059;color:#b9cbc3;border-color:#4a6059}
+
+  /* ---------- single centered column ---------- */
+  main{min-width:0;padding:0 40px}
+  .column{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:96px;padding:72px 0 0}
+
+  .kicker{
+    font-family:var(--condensed);font-weight:700;text-transform:uppercase;letter-spacing:.22em;
+    font-size:.95rem;color:var(--accent);display:flex;align-items:center;justify-content:center;gap:14px;
+  }
+  .kicker::before,.kicker::after{content:"";height:1px;width:44px;background:var(--accent)}
+  .kicker.left{justify-content:flex-start}
+  .kicker.left::after{display:none}
+  .kicker .tick{width:9px;height:9px;border:1.5px solid var(--accent);flex:none;transform:rotate(45deg)}
+  .kicker .tick::after{display:none}
+  .kicker::before{background:var(--line-dark)}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 38px}
+  .sec-head.left{text-align:left;margin-left:0}
+  .sec-head h2{margin-top:14px}
+  .sec-head p{color:var(--muted);margin-top:12px;font-size:1.02rem}
+
+  h1,h2{
+    font-weight:800;letter-spacing:-.025em;line-height:1.02;color:var(--ink);
+  }
+  h1{font-size:clamp(2.9rem,6.2vw,4.9rem);text-transform:uppercase}
+  h1 .light{color:transparent;-webkit-text-stroke:1.6px var(--accent);text-stroke:1.6px var(--accent)}
+  h2{font-size:clamp(1.9rem,3.6vw,2.7rem);text-transform:uppercase}
+  h3{font-size:1.18rem;font-weight:750;letter-spacing:-.01em;line-height:1.25}
+
+  /* ruler strip used as section divider / measurement scale */
+  .ruler{
+    height:14px;border-top:1px solid var(--line-dark);position:relative;margin-bottom:28px;
+    background:repeating-linear-gradient(to right,var(--line-dark) 0 1px,transparent 1px 20px);
+    background-size:100% 7px;background-repeat:no-repeat;background-position:top;
+  }
+  .ruler::after{
+    content:attr(data-label);position:absolute;right:0;top:-22px;
+    font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);
+  }
+
+  /* ---------- hero ---------- */
+  .hero{text-align:center}
+  .hero h1{margin:22px auto 0;max-width:14ch}
+  .hero p{max-width:56ch;margin:24px auto 0;color:var(--muted);font-size:1.13rem;line-height:1.65}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:34px}
+  .hero-meta{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:28px;
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);
+  }
+  .hero-meta span::before{content:"＋  ";color:var(--accent)}
+  .hero-figure{margin-top:48px;text-align:left}
+  .frame{
+    position:relative;border:1.5px solid var(--line-dark);background:var(--panel);padding:10px;border-radius:6px;
+    box-shadow:10px 10px 0 rgba(11,93,84,.12);
+  }
+  .frame::before,.frame::after{
+    content:"+";position:absolute;font-family:var(--mono);font-size:1rem;line-height:1;color:var(--accent);z-index:2;
+  }
+  .frame::before{top:-9px;left:-5px}
+  .frame::after{bottom:-9px;right:-5px}
+  .frame img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#d7e2dc;border-radius:3px}
+  figcaption{
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;padding-top:12px;
+    font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  }
+  figcaption b{color:var(--ink);font-weight:600}
+
+  /* specimen strip */
+  .specimens{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+
+  /* ---------- cards : instrument panels ---------- */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{
+    background:var(--panel);border:1.5px solid var(--line);border-radius:var(--radius);padding:28px 24px 26px;
+    position:relative;transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease;
+  }
+  .card::before{
+    content:"";display:block;height:12px;margin:-6px -4px 20px;
+    background:repeating-linear-gradient(to right,var(--accent) 0 1.5px,transparent 1.5px 18px);
+    background-size:100% 8px;background-repeat:no-repeat;background-position:top;
+    border-top:1px solid var(--line-dark);
+  }
+  .card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 14px 28px rgba(19,34,30,.10)}
+  .card-num{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;color:var(--accent);
+    display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;
+  }
+  .card-num::after{content:"";width:34px;height:1px;background:var(--line-dark)}
+  .card h3{text-transform:uppercase;font-family:var(--condensed);letter-spacing:.08em;font-size:1.28rem;font-weight:700}
+  .card p{color:var(--muted);margin-top:10px;font-size:.98rem}
+  .card-spec{
+    margin-top:18px;padding-top:14px;border-top:1px dashed var(--line-dark);
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);
+    display:flex;justify-content:space-between;gap:10px;
+  }
+
+  /* ---------- pricing ---------- */
+  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  .price-card{
+    background:var(--panel);border:1.5px solid var(--line);border-radius:20px;padding:30px 26px;
+    display:flex;flex-direction:column;transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease;
+  }
+  .price-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 14px 28px rgba(19,34,30,.10)}
+  .price-card.featured{background:var(--dark);color:#eef4f1;border-color:var(--dark);box-shadow:10px 10px 0 rgba(11,93,84,.18)}
+  .price-card.featured p,.price-card.featured .price-note{color:#b9d2c9}
+  .price-tag{
+    font-family:var(--condensed);font-weight:700;text-transform:uppercase;letter-spacing:.2em;font-size:.92rem;
+    color:var(--accent);display:flex;align-items:center;gap:10px;
+  }
+  .price-card.featured .price-tag{color:#7fd1be}
+  .price-tag::after{content:"";flex:1;height:1px;background:currentColor;opacity:.45}
+  .price{margin-top:16px;display:flex;align-items:baseline;gap:6px}
+  .price-amount{font-size:2.6rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .price-card p{color:var(--muted);margin-top:14px;font-size:.98rem}
+  .price-note{
+    margin-top:20px;padding-top:16px;border-top:1px dashed var(--line-dark);
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);
+  }
+  .price-card .btn{margin-top:auto;padding-top:0}
+  .price-card .btn{margin-top:24px;width:100%}
+  .featured-badge{
+    align-self:flex-start;background:var(--tonal);color:var(--ink);
+    font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
+    padding:6px 12px;border-radius:999px;margin-bottom:16px;border:1px solid var(--line-dark);
+  }
+
+  /* ---------- form : instrument panel ---------- */
+  .form-panel{
+    background:var(--panel);border:1.5px solid var(--line-dark);border-radius:20px;padding:38px;
+    box-shadow:10px 10px 0 rgba(11,93,84,.10);
+  }
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .field{display:flex;flex-direction:column;gap:8px}
+  .field.full{grid-column:1/-1}
+  label{
+    font-family:var(--condensed);font-weight:700;text-transform:uppercase;letter-spacing:.18em;font-size:.88rem;
+    color:var(--ink);display:flex;justify-content:space-between;align-items:baseline;
+  }
+  label .req{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;color:var(--accent);font-weight:400}
+  input[type="text"],input[type="email"],select{
+    width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--bg2);
+    border:1.5px solid var(--line-dark);border-radius:10px;padding:14px 16px;min-height:52px;
+    transition:border-color .15s ease,background .15s ease,box-shadow .15s ease;
+  }
+  input::placeholder{color:#6d857d}
+  input:hover,select:hover{border-color:var(--accent)}
+  input:focus,select:focus{background:#fff;border-color:var(--accent);box-shadow:0 0 0 3px rgba(11,93,84,.16)}
+  input:disabled,select:disabled{background:#e3eae6;color:#6d857d;cursor:not-allowed}
+  select{
+    appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:44px;
+    background-image:linear-gradient(45deg,transparent 50%,var(--accent) 50%),linear-gradient(135deg,var(--accent) 50%,transparent 50%);
+    background-position:calc(100% - 22px) 55%,calc(100% - 15px) 55%;background-size:7px 7px;background-repeat:no-repeat;
+  }
+  .check{
+    display:flex;align-items:center;gap:13px;grid-column:1/-1;cursor:pointer;
+    border:1.5px dashed var(--line-dark);border-radius:12px;padding:15px 17px;background:var(--panel2);
+  }
+  .check input{width:22px;height:22px;flex:none;accent-color:var(--accent);cursor:pointer}
+  .check span{font-family:var(--condensed);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.94rem}
+  .check:hover{border-color:var(--accent)}
+  .form-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;grid-column:1/-1;margin-top:4px}
+  .form-foot .note{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+
+  /* ---------- table : measurement log ---------- */
+  .table-wrap{background:var(--panel);border:1.5px solid var(--line-dark);border-radius:16px;overflow:hidden;box-shadow:8px 8px 0 rgba(11,93,84,.08)}
+  .table-head{
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;
+    padding:16px 20px;border-bottom:1.5px solid var(--line-dark);background:var(--panel2);
+    font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  }
+  .table-scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;min-width:560px}
+  caption{text-align:left;padding:0}
+  th{
+    font-family:var(--condensed);font-weight:700;text-transform:uppercase;letter-spacing:.18em;font-size:.86rem;
+    color:var(--accent);text-align:left;padding:15px 20px;border-bottom:1.5px solid var(--line-dark);background:#fff;white-space:nowrap;
+  }
+  th:last-child,td:last-child{text-align:right}
+  td{padding:17px 20px;border-bottom:1px solid var(--line);font-size:.99rem;color:var(--muted);vertical-align:middle}
+  td.project{color:var(--ink);font-weight:650}
+  td .row-id{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;color:var(--faint);display:block;margin-top:2px}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#eef4f0}
+  tbody tr:hover td.project{color:var(--accent)}
+  .status{
+    display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;
+    text-transform:uppercase;padding:7px 13px;border-radius:999px;border:1px solid;white-space:nowrap;
+  }
+  .status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+  .status.complete{background:var(--tonal);color:#0b4f47;border-color:var(--line-dark)}
+  .status.progress{background:#fff;color:var(--accent);border-color:var(--accent);border-style:dashed}
+  .status.progress::before{border-radius:0;transform:rotate(45deg)}
+
+  /* ---------- footer ---------- */
+  footer{
+    border-top:1.5px solid var(--line-dark);margin-top:8px;
+    padding:34px 0 44px;
+  }
+  .footer-ruler{height:12px;margin-bottom:24px;background:repeating-linear-gradient(to right,var(--line-dark) 0 1px,transparent 1px 18px);background-size:100% 8px;background-repeat:no-repeat}
+  .footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:18px 40px}
+  .footer-brand{font-family:var(--condensed);font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:1.15rem}
+  .footer-brand span{display:block;font-family:var(--mono);font-weight:400;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:6px}
+  footer p{color:var(--muted);font-size:.98rem}
+  .footer-meta{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);text-align:right;line-height:1.9}
+
+  /* ---------- responsive : rail stacks ---------- */
+  @media (max-width:860px){
+    .shell{grid-template-columns:1fr}
+    .rail{
+      position:static;height:auto;padding:22px 20px 18px;overflow:visible;
+      background-image:repeating-linear-gradient(to right,rgba(255,255,255,.25) 0 1px,transparent 1px 28px);
+      background-size:100% 10px;background-position:bottom;background-repeat:no-repeat;
+    }
+    .rail-spec{display:none}
+    .rail .brand{display:flex;align-items:center;gap:14px}
+    .brand-mark{flex:none;margin-bottom:0}
+    .brand-sub{margin-top:3px}
+    .rail-nav{flex-direction:row;flex-wrap:wrap;margin-top:18px;gap:4px}
+    .rail-nav a{border-left:none;border:1px solid #36514a;border-radius:999px;padding:9px 15px}
+    .rail-nav a .idx{display:none}
+    .rail-nav a:hover,.rail-nav a[aria-current="page"]{border-color:#7fd1be}
+    .rail .btn{width:auto;margin-top:16px}
+    .rail-foot{margin-top:18px}
+    main{padding:0 20px}
+    .column{gap:72px;padding-top:48px}
+    .cards,.pricing{grid-template-columns:1fr}
+    .form-grid{grid-template-columns:1fr}
+    .form-panel{padding:26px 20px}
+    .specimens{grid-template-columns:1fr}
+    .hero-actions .btn{flex:1 1 200px}
+    .footer-meta{text-align:left}
+  }
+  @media (max-width:420px){
+    h1{font-size:2.55rem}
+    .btn{padding:14px 22px;font-size:.92rem}
+    .rail-nav a{font-size:.82rem;padding:8px 12px}
+    td,th{padding-left:14px;padding-right:14px}
+  }
+
+  /* ---------- SHOWCASE MOTION LAYER : Scientific Laboratory ---------- */
+  /* M009 Blur to focus — instrument settling: blurred reading resolves to sharp measurement. */
+  @keyframes scientificlaboratoryBlurSoftIn{
+    from{opacity:0;filter:blur(10px)}
+    to{opacity:1;filter:blur(0)}
+  }
+  /* Signature ambient: hero photograph brightness breathes like a slow instrument reading. */
+  @keyframes scientificlaboratoryHeroBreathe{
+    from{filter:brightness(1)}
+    to{filter:brightness(1.04)}
+  }
+  /* Hero entrance: headline focuses first, body follows. Left column (rail) steps in
+     alongside the right column (hero); every step is 89ms. Last start 445ms + 909ms
+     duration = 1354ms total, inside the 1.4s budget, ending at the exact static layout. */
+  .rail-spec,.brand,.rail-nav,.rail .btn,.rail-foot,
+  .hero h1,.hero .kicker,.hero p:not(.hero-meta),.hero-actions,.hero-meta,.hero-figure{
+    animation:scientificlaboratoryBlurSoftIn 909ms cubic-bezier(0.25,0.8,0.35,1) both;
+  }
+  .rail-spec{animation-delay:0ms}
+  .brand{animation-delay:89ms}
+  .rail-nav{animation-delay:178ms}
+  .rail .btn{animation-delay:267ms}
+  .rail-foot{animation-delay:356ms}
+  .hero h1{animation-delay:0ms}
+  .hero .kicker{animation-delay:89ms}
+  .hero p:not(.hero-meta){animation-delay:178ms}
+  .hero-actions{animation-delay:267ms}
+  .hero-meta{animation-delay:356ms}
+  .hero-figure{animation-delay:445ms}
+  /* Signature ambient (the one ambient motion), scoped to the hero photograph only. */
+  .hero-figure .frame img{
+    animation:scientificlaboratoryHeroBreathe 7s ease-in-out infinite alternate;
+    will-change:filter;
+  }
+  /* Focus rings expand softly. */
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{
+    transition:outline-offset .22s ease;
+  }
+  /* E062 Tooltip, adapted: fade in while a slight blur clears. Inert unless data-tooltip is present. */
+  [data-tooltip]{position:relative}
+  [data-tooltip]::before{
+    content:attr(data-tooltip);position:absolute;left:50%;bottom:calc(100% + 10px);z-index:20;
+    transform:translateX(-50%);white-space:nowrap;pointer-events:none;
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;
+    background:var(--dark);color:#eef4f1;border:1px solid var(--line-dark);border-radius:6px;padding:7px 10px;
+    opacity:0;filter:blur(6px);transition:opacity .25s ease,filter .25s ease;
+  }
+  [data-tooltip]:hover::before,[data-tooltip]:focus-visible::before{opacity:1;filter:blur(0)}
+  /* Scroll reveals below the fold reuse the same blur-to-focus entrance.
+     The hidden state exists only under .motion-ready, which the inline observer
+     script adds — with JavaScript disabled everything stays fully visible. */
+  .motion-ready .reveal{opacity:0;filter:blur(10px)}
+  .motion-ready .reveal.is-visible{
+    animation:scientificlaboratoryBlurSoftIn 909ms cubic-bezier(0.25,0.8,0.35,1) both;
+  }
+  .motion-ready .cards .card.is-visible:nth-child(2),
+  .motion-ready .pricing .price-card.is-visible:nth-child(2),
+  .motion-ready .specimens figure.is-visible:nth-child(2){animation-delay:89ms}
+  .motion-ready .cards .card.is-visible:nth-child(3),
+  .motion-ready .pricing .price-card.is-visible:nth-child(3){animation-delay:178ms}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .motion-ready .reveal{opacity:1 !important;filter:none !important}
+    .motion-ready .reveal.is-visible{opacity:1 !important;filter:none !important}
+    .hero-figure .frame img{animation:none !important;filter:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="rail">
+    <p class="rail-spec">Unit <b>HL-01</b><br>Cal. due — on request<br>Scale 1 : 1</p>
+    <a class="brand" href="#" aria-label="Hearthlight Studio home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>
+        <span class="brand-name">Hearthlight Studio</span>
+        <span class="brand-sub">Interior measurement unit</span>
+      </span>
+    </a>
+    <nav class="rail-nav" aria-label="Primary">
+      <a href="#" aria-current="page">Home <span class="idx">01</span></a>
+      <a href="#work">Work <span class="idx">02</span></a>
+      <a href="#services">Services <span class="idx">03</span></a>
+      <a href="#about">About <span class="idx">04</span></a>
+      <a href="#contact">Contact <span class="idx">05</span></a>
+    </nav>
+    <a class="btn btn-rail" href="#contact">Book a consult</a>
+    <div class="rail-foot">
+      <div class="rail-scale" aria-hidden="true"></div>
+      Ada, Oklahoma<br>Mon — Fri · 09:00 — 17:00
+    </div>
+  </header>
+
+  <main>
+    <div class="column">
+
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="kicker"><span class="tick" aria-hidden="true"></span>Interior design studio</p>
+        <h1 id="hero-title">Rooms that feel like <span class="light">morning light.</span></h1>
+        <p>We design calm, practical homes for busy families, from first sketch to final shelf.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Start a project</a>
+          <a class="btn btn-secondary" href="#work">See our work</a>
+        </div>
+        <p class="hero-meta"><span>Measured in cm</span><span>Tolerance ±2 mm</span><span>Est. Ada, OK</span></p>
+        <figure class="hero-figure">
+          <div class="frame">
+            <img src="https://images.pexels.com/photos/2280549/pexels-photo-2280549.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" alt="Scientist in a clean laboratory examining a sample through a microscope beside precision instruments" width="1600" height="900" loading="eager">
+          </div>
+          <figcaption><span><b>Fig. 01</b> — Laboratory interior, instruments at rest</span><span>Scale 1:1 · Tolerance ±2 mm</span></figcaption>
+        </figure>
+      </section>
+
+      <section id="services" aria-labelledby="services-title">
+        <div class="ruler" data-label="Section 02 — Capability" aria-hidden="true"></div>
+        <div class="sec-head">
+          <p class="kicker">What we do</p>
+          <h2 id="services-title">Measured, made, mounted</h2>
+          <p>Every commission is logged, dimensioned and checked before a single shelf goes up.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <p class="card-num">Spec. 01</p>
+            <h3>Space planning</h3>
+            <p>Layouts that fit how you actually live, not how a catalog imagines it.</p>
+            <p class="card-spec"><span>Unit</span><span>Module · 600 mm</span></p>
+          </article>
+          <article class="card">
+            <p class="card-num">Spec. 02</p>
+            <h3>Natural materials</h3>
+            <p>Wood, linen, stone and clay, chosen to age well and clean easily.</p>
+            <p class="card-spec"><span>Sample</span><span>Aged naturally</span></p>
+          </article>
+          <article class="card">
+            <p class="card-num">Spec. 03</p>
+            <h3>Lighting design</h3>
+            <p>Warm, layered light for early mornings and long evenings.</p>
+            <p class="card-spec"><span>Output</span><span>2700 K warm</span></p>
+          </article>
+        </div>
+        <div class="specimens" style="margin-top:22px">
+          <figure>
+            <div class="frame">
+              <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Researcher in a bright laboratory holding a glass sample tube up to the light for inspection" width="1200" height="800" loading="lazy">
+            </div>
+            <figcaption><span><b>Fig. 02</b> — Sample inspection</span><span>Checked twice</span></figcaption>
+          </figure>
+          <figure>
+            <div class="frame">
+              <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Clean laboratory bench with a microscope and neatly arranged glassware under bright even light" width="1200" height="800" loading="lazy">
+            </div>
+            <figcaption><span><b>Fig. 03</b> — Instrument bench</span><span>Ready state</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="pricing-title">
+        <div class="ruler" data-label="Section 03 — Fees" aria-hidden="true"></div>
+        <div class="sec-head">
+          <p class="kicker">Fees</p>
+          <h2 id="pricing-title">Fixed rates, no surprises</h2>
+          <p>Three standard procedures. Each one is quoted in writing before work begins.</p>
+        </div>
+        <div class="pricing">
+          <article class="price-card">
+            <p class="price-tag">Refresh</p>
+            <p class="price"><span class="price-amount">$450</span></p>
+            <p>One room, paint, textiles and a new layout.</p>
+            <p class="price-note">Per room · 1 visit</p>
+            <a class="btn btn-secondary" href="#contact">Book Refresh</a>
+          </article>
+          <article class="price-card featured">
+            <p class="featured-badge">Most requested</p>
+            <p class="price-tag">Whole home</p>
+            <p class="price"><span class="price-amount">$2,400</span></p>
+            <p>Every room, start to finish, one calm plan.</p>
+            <p class="price-note">Whole home · One plan</p>
+            <a class="btn btn-rail" href="#contact">Book Whole home</a>
+          </article>
+          <article class="price-card">
+            <p class="price-tag">Consult</p>
+            <p class="price"><span class="price-amount">$95</span></p>
+            <p>One hour, your questions, a written action list.</p>
+            <p class="price-note">Per hour · Written list</p>
+            <a class="btn btn-secondary" href="#contact">Book Consult</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" aria-labelledby="form-title">
+        <div class="ruler" data-label="Section 04 — Intake" aria-hidden="true"></div>
+        <div class="sec-head left">
+          <p class="kicker left">Intake form</p>
+          <h2 id="form-title">Tell us about your project</h2>
+          <p>Four fields. We reply within one working day with next readings.</p>
+        </div>
+        <div class="form-panel">
+          <form action="#" method="post">
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Name <span class="req">Required</span></label>
+                <input type="text" id="name" name="name" placeholder="Your full name" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="email">Email <span class="req">Required</span></label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+              </div>
+              <div class="field full">
+                <label for="type">Project type <span class="req">Select one</span></label>
+                <select id="type" name="type" required>
+                  <option value="one-room">One room</option>
+                  <option value="whole-home">Whole home</option>
+                  <option value="consult">Consult</option>
+                </select>
+              </div>
+              <label class="check" for="flexible">
+                <input type="checkbox" id="flexible" name="flexible">
+                <span>I have a flexible timeline</span>
+              </label>
+              <div class="form-foot">
+                <p class="note">Response within 1 working day</p>
+                <button class="btn btn-primary" type="submit">Send enquiry</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="work" aria-labelledby="table-title">
+        <div class="ruler" data-label="Section 05 — Log" aria-hidden="true"></div>
+        <div class="sec-head left">
+          <p class="kicker left">Project log</p>
+          <h2 id="table-title">Recent projects</h2>
+        </div>
+        <div class="table-wrap">
+          <div class="table-head"><span>Log HL — Recent entries</span><span>3 records · Updated weekly</span></div>
+          <div class="table-scroll">
+            <table>
+              <caption class="sr-only" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">Recent projects by Hearthlight Studio</caption>
+              <thead>
+                <tr><th scope="col">Project</th><th scope="col">Lead</th><th scope="col">Status</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="project">Maple Street Kitchen<span class="row-id">REF HL-011</span></td>
+                  <td>Ada</td>
+                  <td><span class="status complete">Complete</span></td>
+                </tr>
+                <tr>
+                  <td class="project">Hillcrest Reading Nook<span class="row-id">REF HL-012</span></td>
+                  <td>Ada</td>
+                  <td><span class="status progress">In progress</span></td>
+                </tr>
+                <tr>
+                  <td class="project">Sunrise Porch<span class="row-id">REF HL-013</span></td>
+                  <td>Norman</td>
+                  <td><span class="status complete">Complete</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <footer id="about">
+        <div class="footer-ruler" aria-hidden="true"></div>
+        <div class="footer-inner">
+          <p class="footer-brand">Hearthlight Studio<span>Ada, Oklahoma</span></p>
+          <p>Open Monday to Friday, 9 to 5.</p>
+          <p class="footer-meta">Hearthlight Studio, Ada, Oklahoma<br>Unit HL-01 · Mon — Fri 09:00 — 17:00</p>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  document.documentElement.classList.add('motion-ready');
+  var els=document.querySelectorAll('main section:not(.hero) .sec-head, main section:not(.hero) .card, main section:not(.hero) .price-card, main section:not(.hero) .specimens figure, .form-panel, .table-wrap, footer');
+  els.forEach(function(el){el.classList.add('reveal');});
+  if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('is-visible');});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){entry.target.classList.add('is-visible');io.unobserve(entry.target);}
+    });
+  },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>
+
+
+
+
+
+
+

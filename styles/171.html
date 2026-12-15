@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearthlight Studio — Analytics Dashboard</title>
+<style>
+  :root{
+    --ink:#141210;
+    --ink-2:#2b2723;
+    --paper:#f6f3ec;
+    --panel:#ffffff;
+    --panel-2:#efeae0;
+    --muted:#59524a;
+    --line:#141210;
+    --line-soft:#d8d1c4;
+    --blue:#1e4f9c;
+    --teal:#0e6b62;
+    --amber:#9a5a08;
+    --red:#9c2b1e;
+    --focus:#1e4f9c;
+    --shadow:5px 5px 0 var(--ink);
+    --shadow-sm:4px 4px 0 var(--ink);
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:Arial,Helvetica,sans-serif;
+    --mono:"Courier New",Courier,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--serif);
+    font-size:17px;
+    line-height:1.65;
+    color:var(--ink);
+    background:var(--paper);
+    background-image:linear-gradient(to right,transparent 0,transparent 31px,rgba(20,18,16,.045) 31px,rgba(20,18,16,.045) 32px,transparent 32px);
+    background-size:32px 100%;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  ::selection{background:var(--blue);color:#fff}
+
+  /* ---------- Ruled top bar / black block wordmark ---------- */
+  header{
+    border-bottom:3px solid var(--ink);
+    box-shadow:0 1px 0 var(--ink),0 4px 0 -1px var(--panel);
+    background:var(--paper);
+  }
+  .header-inner{
+    max-width:920px;margin:0 auto;padding:20px 24px 0;
+    display:flex;flex-direction:column;gap:16px;
+  }
+  .brand-row{
+    display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  }
+  .brand{
+    background:var(--ink);color:#fff;text-decoration:none;
+    font-family:var(--sans);font-weight:700;font-size:15px;
+    letter-spacing:.14em;text-transform:uppercase;
+    padding:12px 16px 11px;line-height:1;
+    box-shadow:var(--shadow-sm);
+    border:2px solid var(--ink);
+  }
+  .brand span{color:#f2c14e}
+  nav ul{
+    list-style:none;display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;
+  }
+  nav a{
+    font-family:var(--sans);font-size:12px;font-weight:700;
+    letter-spacing:.16em;text-transform:uppercase;text-decoration:none;
+    color:var(--ink);padding:6px 2px;
+    border-bottom:3px solid transparent;
+  }
+  nav a:hover{color:var(--blue);border-bottom-color:var(--blue)}
+  nav a:focus-visible,.brand:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+  .nav-meta{
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    border-top:1px solid var(--line-soft);
+    padding:9px 0 11px;
+    font-family:var(--sans);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  }
+  .nav-meta b{color:var(--ink)}
+  .dot{display:inline-block;width:8px;height:8px;background:var(--teal);margin-right:6px;vertical-align:1px}
+  .dot.amber{background:var(--amber)}.dot.blue{background:var(--blue)}
+
+  /* ---------- Layout: single centered column ---------- */
+  main{max-width:920px;margin:0 auto;padding:0 24px}
+  section{padding:56px 0 8px}
+  section + section{border-top:1px solid var(--line-soft);margin-top:48px}
+
+  .eyebrow{
+    font-family:var(--sans);font-size:11px;font-weight:700;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--blue);
+    display:flex;align-items:center;gap:12px;margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:36px;height:3px;background:var(--blue);flex:none}
+  .eyebrow::after{content:"";height:1px;background:var(--line-soft);flex:1}
+  h1{
+    font-size:clamp(2.4rem,6vw,3.6rem);line-height:1.08;font-weight:400;
+    letter-spacing:-.01em;max-width:13em;margin-bottom:20px;
+  }
+  h1 em{font-style:italic;color:var(--ink-2)}
+  h2{
+    font-size:clamp(1.6rem,4vw,2rem);line-height:1.2;font-weight:400;margin-bottom:10px;
+  }
+  .lede{font-size:1.18rem;line-height:1.65;color:var(--ink-2);max-width:34em}
+  .section-note{
+    font-family:var(--sans);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+    margin-bottom:26px;
+  }
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+  .section-head .index{font-family:var(--mono);font-size:12px;color:var(--blue);letter-spacing:.08em}
+
+  /* ---------- Buttons: squares, hard offset shadow ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-family:var(--sans);font-size:13px;font-weight:700;
+    letter-spacing:.12em;text-transform:uppercase;text-decoration:none;
+    padding:14px 22px;min-height:48px;
+    border:2px solid var(--ink);border-radius:0;
+    box-shadow:var(--shadow-sm);
+    cursor:pointer;transition:transform .12s ease,box-shadow .12s ease,background .12s ease,color .12s ease;
+  }
+  .btn-primary{background:var(--ink);color:#fff}
+  .btn-primary:hover{background:var(--blue);transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--ink)}
+  .btn-secondary{background:var(--panel);color:var(--ink)}
+  .btn-secondary:hover{background:var(--panel-2);transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--ink)}
+  .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+  .btn:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+  .btn:disabled,.btn[disabled]{background:var(--panel-2);color:var(--muted);border-color:var(--muted);box-shadow:none;cursor:not-allowed;transform:none}
+  .btn-sm{padding:10px 16px;min-height:42px;font-size:12px}
+  .actions{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px}
+
+  /* ---------- Hero figure as data panel ---------- */
+  figure.panel{
+    margin-top:36px;background:var(--panel);border:2px solid var(--ink);
+    box-shadow:var(--shadow);
+  }
+  figure.panel .panel-bar{
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding:9px 14px;border-bottom:2px solid var(--ink);background:var(--panel-2);
+    font-family:var(--sans);font-size:10px;font-weight:700;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--ink);
+  }
+  figure.panel .panel-bar .r{color:var(--blue)}
+  figure.panel img{display:block;width:100%;height:auto;aspect-ratio:16/8;object-fit:cover;background:var(--panel-2)}
+  figure.panel figcaption{
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding:11px 14px;border-top:1px solid var(--line-soft);
+    font-family:var(--sans);font-size:11px;letter-spacing:.06em;color:var(--muted);
+  }
+  figure.panel figcaption b{color:var(--ink);text-transform:uppercase;letter-spacing:.12em;font-size:10px}
+  .figure-note{margin-top:22px}
+  .figure-note img{aspect-ratio:16/7}
+
+  /* ---------- Feature cards: structured panels ---------- */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+  .card{
+    background:var(--panel);border:2px solid var(--ink);border-radius:0;
+    box-shadow:var(--shadow-sm);padding:22px 20px 20px;
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .card .card-top{
+    display:flex;justify-content:space-between;align-items:center;
+    padding-bottom:12px;border-bottom:1px solid var(--line-soft);
+  }
+  .card .num{font-family:var(--mono);font-size:13px;font-weight:700}
+  .card .tag{
+    font-family:var(--sans);font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    border:1.5px solid currentColor;padding:3px 7px;line-height:1;
+  }
+  .card.c-blue{border-top:8px solid var(--blue)} .card.c-blue .num,.card.c-blue .tag{color:var(--blue)}
+  .card.c-teal{border-top:8px solid var(--teal)} .card.c-teal .num,.card.c-teal .tag{color:var(--teal)}
+  .card.c-amber{border-top:8px solid var(--amber)} .card.c-amber .num,.card.c-amber .tag{color:var(--amber)}
+  .card h3{font-size:1.22rem;line-height:1.25;font-weight:400}
+  .card p{font-size:.98rem;color:var(--ink-2);line-height:1.6;flex:1}
+  .card .metric{
+    border-top:1px dashed var(--line-soft);padding-top:11px;
+    font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    display:flex;justify-content:space-between;
+  }
+  .card .metric b{color:var(--ink)}
+
+  /* ---------- Pricing row ---------- */
+  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px;align-items:stretch}
+  .price-card{
+    background:var(--panel);border:2px solid var(--ink);padding:24px 20px 20px;
+    box-shadow:var(--shadow-sm);display:flex;flex-direction:column;
+  }
+  .price-card.featured{background:var(--ink);color:#fff;box-shadow:6px 6px 0 var(--blue)}
+  .price-card .plan{
+    font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    display:flex;justify-content:space-between;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line-soft);
+  }
+  .price-card.featured .plan{border-bottom-color:#4a443c}
+  .price-card .plan .code{font-family:var(--mono);color:var(--blue)}
+  .price-card.featured .plan .code{color:#f2c14e}
+  .price{font-size:2.15rem;line-height:1.1;margin:16px 0 6px;font-weight:400}
+  .price-card p{color:var(--ink-2);font-size:.98rem;line-height:1.6;flex:1}
+  .price-card.featured p{color:#e8e2d6}
+  .price-card .btn{margin-top:20px;width:100%}
+  .price-card.featured .btn{background:#fff;color:var(--ink)}
+  .price-card.featured .btn:hover{background:#f2c14e}
+
+  /* ---------- Form ---------- */
+  .form-panel{
+    margin-top:26px;background:var(--panel);border:2px solid var(--ink);
+    box-shadow:var(--shadow);
+  }
+  .form-panel .panel-bar{
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding:9px 14px;border-bottom:2px solid var(--ink);background:var(--panel-2);
+    font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .form-panel .panel-bar .r{color:var(--teal)}
+  form{padding:26px 24px 24px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .field{display:flex;flex-direction:column;gap:8px}
+  .field.full{grid-column:1 / -1}
+  label{
+    font-family:var(--sans);font-size:11px;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--ink);
+  }
+  label .req{color:var(--red)}
+  input[type="text"],input[type="email"],select,textarea{
+    font-family:var(--serif);font-size:16px;color:var(--ink);
+    background:#fff;border:2px solid var(--ink);border-radius:0;
+    padding:12px 12px;min-height:48px;width:100%;
+    box-shadow:inset 3px 3px 0 var(--panel-2);
+  }
+  textarea{resize:vertical;min-height:96px}
+  select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px;font-family:var(--sans);font-size:14px}
+  input::placeholder,textarea::placeholder{color:var(--muted);font-style:italic}
+  input:hover,select:hover,textarea:hover{border-color:var(--blue)}
+  input:focus,select:focus,textarea:focus{outline:3px solid var(--focus);outline-offset:2px;border-color:var(--ink)}
+  input:disabled,select:disabled,textarea:disabled{background:var(--panel-2);color:var(--muted);border-color:var(--muted);cursor:not-allowed}
+  .check{
+    grid-column:1 / -1;display:flex;align-items:flex-start;gap:12px;
+    border:1.5px solid var(--line-soft);background:var(--paper);padding:13px 14px;
+  }
+  .check input{
+    appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:none;margin-top:1px;
+    border:2px solid var(--ink);background:#fff;border-radius:0;cursor:pointer;position:relative;
+  }
+  .check input:checked{background:var(--ink)}
+  .check input:checked::after{
+    content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;
+    border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);
+  }
+  .check input:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+  .check label{font-family:var(--serif);font-size:15px;letter-spacing:0;text-transform:none;font-weight:400;cursor:pointer;line-height:1.45}
+  .check label small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+  form .submit-row{grid-column:1 / -1;display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line-soft);padding-top:20px}
+  form .submit-note{font-family:var(--sans);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+  /* ---------- Table ---------- */
+  .table-panel{
+    margin-top:26px;background:var(--panel);border:2px solid var(--ink);
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .table-scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;min-width:520px}
+  thead th{
+    background:var(--ink);color:#fff;text-align:left;
+    font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    padding:13px 16px;border-right:1px solid #3d3831;
+  }
+  thead th:last-child{border-right:none}
+  tbody td{padding:15px 16px;border-bottom:1px solid var(--line-soft);font-size:1rem;vertical-align:middle}
+  tbody tr:nth-child(even){background:var(--panel-2)}
+  tbody tr:hover{background:#e9eef7}
+  td.project{font-weight:700}
+  td.project small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:2px}
+  td.owner{font-family:var(--sans);font-size:13px;letter-spacing:.04em}
+  .status{
+    display:inline-flex;align-items:center;gap:7px;
+    font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    padding:5px 9px;border:1.5px solid var(--ink);line-height:1;white-space:nowrap;background:#fff;
+  }
+  .status::before{content:"";width:8px;height:8px;background:currentColor;flex:none}
+  .status.done{color:var(--teal)} .status.done::before{background:var(--teal)}
+  .status.progress{color:var(--amber)} .status.progress::before{background:var(--amber)}
+  .table-foot{
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding:10px 16px;border-top:2px solid var(--ink);background:var(--panel-2);
+    font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  }
+  .table-foot b{color:var(--ink)}
+
+  /* ---------- Footer ---------- */
+  footer{
+    margin-top:72px;background:var(--ink);color:#fff;
+    border-top:6px solid var(--blue);
+  }
+  .footer-inner{
+    max-width:920px;margin:0 auto;padding:36px 24px 30px;
+    display:flex;flex-direction:column;gap:18px;
+  }
+  .footer-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+  .footer-brand{font-family:var(--sans);font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+  .footer-brand span{color:#f2c14e}
+  .footer-hours{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#d8d1c4;line-height:1.9;text-align:right}
+  .footer-hours .live{color:#7fd1c4}
+  .footer-rule{height:1px;background:#3d3831}
+  .footer-links{display:flex;gap:20px;flex-wrap:wrap}
+  .footer-links a{
+    font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    color:#fff;text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px;
+  }
+  .footer-links a:hover{color:#f2c14e;border-bottom-color:#f2c14e}
+  .footer-links a:focus-visible{outline:3px solid #f2c14e;outline-offset:3px}
+  .footer-bottom{
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#a99f8f;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:760px){
+    body{font-size:16px}
+    .cards,.pricing{grid-template-columns:1fr}
+    form{grid-template-columns:1fr;padding:22px 18px}
+    .brand-row{align-items:flex-start;flex-direction:column}
+    nav ul{gap:4px 16px}
+    section{padding-top:44px}
+    section + section{margin-top:40px}
+    .footer-top{flex-direction:column}
+    .footer-hours{text-align:left}
+    figure.panel img{aspect-ratio:4/3}
+    .figure-note img{aspect-ratio:4/3}
+    .actions .btn{flex:1 1 100%}
+  }
+  @media (max-width:390px){
+    .header-inner,main,.footer-inner{padding-left:16px;padding-right:16px}
+    .brand{font-size:13px;padding:11px 12px}
+    .nav-meta{font-size:9px}
+    h1{font-size:2.15rem}
+    .card,.price-card{padding:20px 16px}
+    table{min-width:480px}
+  }
+
+  /* ---------- SHOWCASE MOTION LAYER v2 ---------- */
+  @keyframes analyticsdashboardElasticSnapIn{
+    0%{opacity:0;transform:scale(0.93)}
+    55%{opacity:1;transform:scale(1.03)}
+    75%{opacity:1;transform:scale(0.995)}
+    100%{opacity:1;transform:scale(1)}
+  }
+  @keyframes analyticsdashboardPrimaryGlow{
+    0%,100%{filter:drop-shadow(0 0 0 rgba(30,79,156,0))}
+    50%{filter:drop-shadow(0 0 14px rgba(30,79,156,.65))}
+  }
+  /* Hero entrance: reverse section order, 63ms steps, 803ms elastic; total 252+803=1055ms */
+  #home figure.panel{animation:analyticsdashboardElasticSnapIn 803ms cubic-bezier(0.34,1.56,0.64,1) 0ms both}
+  #home .actions{animation:analyticsdashboardElasticSnapIn 803ms cubic-bezier(0.34,1.56,0.64,1) 63ms both}
+  #home .lede{animation:analyticsdashboardElasticSnapIn 803ms cubic-bezier(0.34,1.56,0.64,1) 126ms both}
+  #home h1{animation:analyticsdashboardElasticSnapIn 803ms cubic-bezier(0.34,1.56,0.64,1) 189ms both}
+  #home .eyebrow{animation:analyticsdashboardElasticSnapIn 803ms cubic-bezier(0.34,1.56,0.64,1) 252ms both}
+  #home figure.panel img{will-change:transform}
+  /* Scroll reveals: hidden state only when JS adds .motion-ready, so no-JS stays visible */
+  html.motion-ready .reveal{opacity:0;transform:scale(0.93)}
+  html.motion-ready .reveal.is-revealed{animation:analyticsdashboardElasticSnapIn 803ms cubic-bezier(0.34,1.56,0.64,1) both}
+  /* Buttons: elastic swell on hover (M042 Elastic button / E005 FAB), press on active */
+  .btn{transition:transform .38s cubic-bezier(0.34,1.56,0.64,1)}
+  .btn:hover{transform:scale(1.04)}
+  .btn:active{transform:scale(0.97)}
+  .btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+  /* Signature ambient: primary button glow, elastic-soft, 5s */
+  .btn-primary{animation:analyticsdashboardPrimaryGlow 5s cubic-bezier(0.34,1.56,0.64,1) infinite;will-change:filter}
+  /* Cards: bounce-soft -3px */
+  .card,.price-card{transition:transform .45s cubic-bezier(0.34,1.56,0.64,1)}
+  .card:hover,.price-card:hover{transform:translateY(-3px)}
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;animation:none !important}
+    html{scroll-behavior:auto}
+    html.motion-ready .reveal,html.motion-ready .reveal.is-revealed{opacity:1 !important;transform:none !important;animation:none !important}
+    #home figure.panel,#home .actions,#home .lede,#home h1,#home .eyebrow{opacity:1 !important;transform:none !important;animation:none !important}
+    .btn-primary{animation:none !important;filter:none}
+    .btn:hover,.btn:active,.card:hover,.price-card:hover{transform:none}
+  }
+</style>
+<script>
+document.documentElement.classList.add('motion-ready');
+document.addEventListener('DOMContentLoaded',function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('is-revealed');});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('is-revealed');io.unobserve(en.target);}});
+  },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(el){io.observe(el);});
+});
+</script>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand-row">
+      <a class="brand" href="#">Hearthlight <span>Studio</span></a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-secondary btn-sm" href="#contact">Book a consult</a>
+    </div>
+    <div class="nav-meta" aria-hidden="true">
+      <span><span class="dot"></span><b>Studio</b> &nbsp;Ada, Oklahoma</span>
+      <span><span class="dot blue"></span>Design &nbsp;&nbsp;<span class="dot amber"></span>Build &nbsp;&nbsp;<span class="dot"></span>Care</span>
+      <span>Mon&ndash;Fri &nbsp;9&ndash;5</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <section id="home" aria-labelledby="hero-title">
+    <p class="eyebrow">Interior design studio</p>
+    <h1 id="hero-title">Rooms that feel like <em>morning light.</em></h1>
+    <p class="lede">We design calm, practical homes for busy families, from first sketch to final shelf.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#contact">Start a project</a>
+      <a class="btn btn-secondary" href="#work">See our work</a>
+    </div>
+
+    <figure class="panel">
+      <div class="panel-bar"><span>Fig. 01 &mdash; Studio workspace</span><span class="r">Live view &middot; Ada, OK</span></div>
+      <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Laptop screen showing analytics charts and data dashboards on a desk" width="1600" height="800" loading="eager">
+      <figcaption><span><b>Workspace</b> &nbsp;Screens, sketches and schedules in one place</span><span>Calm &middot; Practical &middot; Finished</span></figcaption>
+    </figure>
+  </section>
+
+  <!-- Feature cards -->
+  <section id="services" class="reveal" aria-labelledby="services-title">
+    <div class="section-head">
+      <h2 id="services-title">What we do</h2>
+      <span class="index">SEC. 01 / SERVICES</span>
+    </div>
+    <p class="section-note">Three services &mdash; one measured plan for every room</p>
+    <div class="cards">
+      <article class="card c-blue">
+        <div class="card-top"><span class="num">01</span><span class="tag">Plan</span></div>
+        <h3>Space planning</h3>
+        <p>Layouts that fit how you actually live, not how a catalog imagines it.</p>
+        <div class="metric"><span>Start</span><b>Sketch</b></div>
+      </article>
+      <article class="card c-teal">
+        <div class="card-top"><span class="num">02</span><span class="tag">Material</span></div>
+        <h3>Natural materials</h3>
+        <p>Wood, linen, stone and clay, chosen to age well and clean easily.</p>
+        <div class="metric"><span>Finish</span><b>Lasting</b></div>
+      </article>
+      <article class="card c-amber">
+        <div class="card-top"><span class="num">03</span><span class="tag">Light</span></div>
+        <h3>Lighting design</h3>
+        <p>Warm, layered light for early mornings and long evenings.</p>
+        <div class="metric"><span>Hours</span><b>All day</b></div>
+      </article>
+    </div>
+
+    <figure class="panel figure-note">
+      <div class="panel-bar"><span>Fig. 02 &mdash; Reviewing the plan</span><span class="r">Team &middot; In studio</span></div>
+      <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Laptop on a desk displaying analytics graphs and charts during a work review" width="1600" height="700" loading="lazy">
+      <figcaption><span><b>Review</b> &nbsp;Every layout checked against real daily routines</span><span>Fig. 02</span></figcaption>
+    </figure>
+  </section>
+
+  <!-- Pricing -->
+  <section id="about" class="reveal" aria-labelledby="pricing-title">
+    <div class="section-head">
+      <h2 id="pricing-title">Simple, fixed pricing</h2>
+      <span class="index">SEC. 02 / PRICING</span>
+    </div>
+    <p class="section-note">No surprises &mdash; pick the level of help you need</p>
+    <div class="pricing">
+      <article class="price-card">
+        <div class="plan"><span>Refresh</span><span class="code">A</span></div>
+        <p class="price">$450</p>
+        <p>One room, paint, textiles and a new layout.</p>
+        <a class="btn btn-secondary" href="#contact">Choose Refresh</a>
+      </article>
+      <article class="price-card featured">
+        <div class="plan"><span>Whole home</span><span class="code">B &middot; Most chosen</span></div>
+        <p class="price">$2,400</p>
+        <p>Every room, start to finish, one calm plan.</p>
+        <a class="btn" href="#contact">Choose Whole home</a>
+      </article>
+      <article class="price-card">
+        <div class="plan"><span>Consult</span><span class="code">C</span></div>
+        <p class="price">$95</p>
+        <p>One hour, your questions, a written action list.</p>
+        <a class="btn btn-secondary" href="#contact">Choose Consult</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- Form -->
+  <section id="contact" class="reveal" aria-labelledby="form-title">
+    <div class="section-head">
+      <h2 id="form-title">Tell us about your project</h2>
+      <span class="index">SEC. 03 / ENQUIRY</span>
+    </div>
+    <p class="section-note">We reply within two working days</p>
+
+    <div class="form-panel">
+      <div class="panel-bar"><span>Enquiry form</span><span class="r">Required fields marked *</span></div>
+      <form action="#" method="post">
+        <div class="field">
+          <label for="name">Name <span class="req">*</span></label>
+          <input type="text" id="name" name="name" placeholder="Your full name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email <span class="req">*</span></label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+        </div>
+        <div class="field full">
+          <label for="project-type">Project type <span class="req">*</span></label>
+          <select id="project-type" name="project-type" required>
+            <option value="one-room">One room</option>
+            <option value="whole-home">Whole home</option>
+            <option value="consult">Consult</option>
+          </select>
+        </div>
+        <div class="check">
+          <input type="checkbox" id="flexible" name="flexible-timeline">
+          <label for="flexible">I have a flexible timeline<small>We can book around your schedule</small></label>
+        </div>
+        <div class="submit-row">
+          <button class="btn btn-primary" type="submit">Send enquiry</button>
+          <span class="submit-note">No obligation &middot; Written reply</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Table -->
+  <section id="work" class="reveal" aria-labelledby="table-title">
+    <div class="section-head">
+      <h2 id="table-title">Recent projects</h2>
+      <span class="index">SEC. 04 / RECORD</span>
+    </div>
+    <p class="section-note">A short record of recent rooms, kitchens and porches</p>
+
+    <figure class="panel figure-note" style="margin-top:0;margin-bottom:26px">
+      <div class="panel-bar"><span>Fig. 03 &mdash; At the screens</span><span class="r">Studio &middot; Working</span></div>
+      <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Two people working together at computers with multiple screens in a bright office" width="1600" height="700" loading="lazy">
+      <figcaption><span><b>In studio</b> &nbsp;Plans reviewed together before anything is ordered</span><span>Fig. 03</span></figcaption>
+    </figure>
+
+    <div class="table-panel">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">Project</th><th scope="col">Lead</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="project">Maple Street Kitchen<small>Kitchen &middot; Ada</small></td>
+              <td class="owner">Ada</td>
+              <td><span class="status done">Complete</span></td>
+            </tr>
+            <tr>
+              <td class="project">Hillcrest Reading Nook<small>Reading nook &middot; Hillcrest</small></td>
+              <td class="owner">Ada</td>
+              <td><span class="status progress">In progress</span></td>
+            </tr>
+            <tr>
+              <td class="project">Sunrise Porch<small>Porch &middot; Sunrise</small></td>
+              <td class="owner">Norman</td>
+              <td><span class="status done">Complete</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-foot"><span><b>3</b> projects listed</span><span>2 complete &middot; 1 in progress</span></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <p class="footer-brand">Hearthlight <span>Studio</span></p>
+        <p style="margin-top:8px;font-size:15px;color:#e8e2d6">Hearthlight Studio, Ada, Oklahoma</p>
+      </div>
+      <p class="footer-hours"><span class="live">&#9679; Open</span><br>Open Monday to Friday, 9 to 5.</p>
+    </div>
+    <div class="footer-rule"></div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="#">Home</a><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="footer-bottom"><span>Hearthlight Studio, Ada, Oklahoma</span><span>Mon&ndash;Fri &middot; 9 to 5</span></div>
+  </div>
+</footer>
+
+</body>
+</html>
+
+

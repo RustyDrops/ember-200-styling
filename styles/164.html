@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearthlight Studio — Lavender Mist</title>
+<style>
+:root{
+  --ink:#2b213d;
+  --ink-soft:#463a5f;
+  --mist:#faf7fc;
+  --mist-deep:#efe8f6;
+  --lav:#d9c9ec;
+  --lav-mid:#b39dd1;
+  --lav-dark:#5b437f;
+  --lav-deep:#3d2c5c;
+  --rule:#8a76ad;
+  --rule-soft:#c9b8de;
+  --paper:#fffdfd;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",Times,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--serif);
+  color:var(--ink);
+  background:var(--mist);
+  font-size:17px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus{outline:none}
+:focus-visible{
+  outline:3px solid var(--lav-deep);
+  outline-offset:3px;
+  border-radius:2px;
+}
+::selection{background:var(--lav);color:var(--ink)}
+.wrap{max-width:720px;margin-inline:auto;padding-inline:24px}
+
+/* ============ MASTHEAD ============ */
+.masthead{
+  background:var(--paper);
+  border-top:6px solid var(--ink);
+  text-align:center;
+  padding:34px 24px 0;
+}
+.masthead-rule{height:0;border-top:1px solid var(--rule-soft);margin-top:18px}
+.brand{
+  font-size:clamp(2.6rem,8vw,4.4rem);
+  line-height:1.05;
+  font-weight:400;
+  letter-spacing:.01em;
+  color:var(--ink);
+}
+.brand em{font-style:italic;color:var(--lav-dark)}
+.brand-rule{
+  display:flex;align-items:center;gap:16px;
+  max-width:720px;margin:20px auto 0;
+  color:var(--lav-dark);
+}
+.brand-rule::before,.brand-rule::after{
+  content:"";flex:1;border-top:3px double var(--rule);
+}
+.brand-rule span{font-style:italic;font-size:.95rem;color:var(--lav-dark);white-space:nowrap}
+.main-nav{border-top:1px solid var(--ink);border-bottom:3px double var(--rule);margin-top:18px}
+.main-nav ul{
+  list-style:none;display:flex;flex-wrap:wrap;justify-content:center;
+  gap:6px 34px;padding:13px 16px;max-width:900px;margin-inline:auto;
+}
+.main-nav a{
+  text-decoration:none;font-size:.92rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-soft);padding:4px 2px;border-bottom:1px solid transparent;
+}
+.main-nav a:hover,.main-nav a:focus-visible{color:var(--lav-deep);border-bottom-color:var(--lav-mid)}
+.masthead-action{padding:20px 24px 26px;background:var(--paper)}
+
+/* ============ BUTTONS — thin-outline pills ============ */
+.btn{
+  display:inline-block;font-family:var(--serif);font-size:.98rem;font-style:italic;
+  text-decoration:none;cursor:pointer;text-align:center;
+  padding:11px 30px;border-radius:999px;border:1.5px solid var(--lav-dark);
+  background:transparent;color:var(--lav-deep);
+  transition:background-color .25s ease,color .25s ease,transform .15s ease;
+}
+.btn:hover{background:var(--mist-deep);color:var(--lav-deep)}
+.btn:active{background:var(--lav);transform:translateY(1px)}
+.btn-primary{background:var(--lav-deep);color:#fff;border-color:var(--lav-deep)}
+.btn-primary:hover{background:var(--lav-dark);color:#fff;border-color:var(--lav-dark)}
+.btn-primary:active{background:var(--ink);border-color:var(--ink)}
+.btn:disabled,.btn[disabled]{opacity:.45;cursor:not-allowed;pointer-events:none}
+.btn:focus-visible{outline:3px solid var(--lav-mid);outline-offset:3px}
+
+/* ============ HERO ============ */
+.hero{text-align:center;padding:64px 24px 54px;background:var(--mist)}
+.eyebrow{
+  font-size:.82rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--lav-dark);margin-bottom:22px;
+}
+.eyebrow::before,.eyebrow::after{content:" — ";color:var(--lav-mid)}
+.hero h1{
+  font-size:clamp(2.7rem,7.5vw,4.6rem);line-height:1.08;font-weight:400;
+  max-width:640px;margin:0 auto 22px;letter-spacing:-.01em;
+}
+.hero h1 em{font-style:italic;color:var(--lav-dark)}
+.hero p.lede{
+  font-size:1.22rem;font-style:italic;color:var(--ink-soft);
+  max-width:520px;margin:0 auto 36px;line-height:1.6;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.hero-ornament{margin-top:42px;color:var(--lav-mid);font-size:1.2rem;letter-spacing:.6em}
+
+/* ============ FULL-BLEED PHOTOGRAPHS ============ */
+.photo-bleed{width:100vw;position:relative;left:50%;transform:translateX(-50%)}
+.photo-bleed img{width:100%;height:min(58vh,560px);object-fit:cover}
+.photo-bleed figcaption{
+  max-width:720px;margin:0 auto;padding:12px 24px 18px;
+  font-style:italic;font-size:.92rem;color:var(--ink-soft);
+  border-bottom:1px solid var(--rule-soft);text-align:left;
+}
+.photo-bleed figcaption strong{font-style:normal;color:var(--ink)}
+
+/* ============ SECTIONS ============ */
+section{padding:58px 0 8px}
+.section-head{text-align:center;margin-bottom:36px}
+.section-head h2{
+  font-size:clamp(1.9rem,5vw,2.6rem);font-weight:400;line-height:1.2;
+}
+.section-head h2 em{font-style:italic;color:var(--lav-dark)}
+.section-head .rule{
+  display:flex;align-items:center;gap:14px;max-width:420px;margin:16px auto 0;
+}
+.section-head .rule::before,.section-head .rule::after{content:"";flex:1;border-top:1px solid var(--rule)}
+.section-head .rule span{color:var(--lav-mid);font-size:.9rem}
+
+/* ============ FEATURE CARDS — newspaper columns ============ */
+.cards{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  border-top:3px double var(--rule);
+}
+.card{
+  padding:28px 24px 32px;text-align:left;
+  border-bottom:1px solid var(--rule-soft);
+}
+.card + .card{border-left:1px solid var(--rule-soft)}
+.card .no{
+  font-style:italic;font-size:1.5rem;color:var(--lav-dark);
+  display:block;margin-bottom:14px;line-height:1;
+}
+.card h3{font-size:1.28rem;font-weight:400;margin-bottom:10px;line-height:1.3}
+.card p{font-size:1rem;color:var(--ink-soft);line-height:1.65}
+.card:hover{background:var(--paper)}
+
+/* ============ PRICING ============ */
+.pricing-section{background:var(--mist-deep);margin-top:58px;padding:58px 0 64px;border-top:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft)}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{
+  background:var(--paper);border:1px solid var(--rule-soft);
+  padding:30px 24px 28px;text-align:center;display:flex;flex-direction:column;
+}
+.plan.featured{border:1.5px solid var(--lav-dark);box-shadow:0 0 0 4px var(--mist-deep),0 0 0 5px var(--lav-mid)}
+.plan .plan-tag{
+  font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--lav-dark);margin-bottom:16px;min-height:1.2em;
+}
+.plan h3{font-size:1.35rem;font-weight:400;font-style:italic;margin-bottom:8px}
+.plan .price{font-size:2.4rem;line-height:1.1;color:var(--ink);margin:6px 0 14px}
+.plan .price small{font-size:1rem;font-style:italic;color:var(--ink-soft)}
+.plan .desc{font-size:.98rem;color:var(--ink-soft);line-height:1.6;flex:1}
+.plan .btn{margin-top:22px}
+
+/* ============ FORM — ruled ledger ============ */
+.form-box{
+  border-top:3px double var(--rule);border-bottom:1px solid var(--rule-soft);
+  background:var(--paper);padding:36px 32px 34px;
+}
+.field{margin-bottom:26px}
+.field label,.field legend{
+  display:block;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--lav-dark);margin-bottom:8px;font-weight:700;
+}
+.field input[type="text"],.field input[type="email"],.field select{
+  width:100%;font-family:var(--serif);font-size:1.08rem;color:var(--ink);
+  background:transparent;border:none;border-bottom:1.5px solid var(--lav-mid);
+  border-radius:0;padding:8px 2px 10px;appearance:none;-webkit-appearance:none;
+}
+.field select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%235b437f' stroke-width='1.8'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 4px center;padding-right:28px;cursor:pointer;
+}
+.field input::placeholder{font-style:italic;color:#7a6a96}
+.field input:hover,.field select:hover{border-bottom-color:var(--lav-dark)}
+.field input:focus,.field select:focus{border-bottom-color:var(--lav-deep);outline:none;box-shadow:0 2px 0 var(--lav-deep)}
+.field input:focus-visible,.field select:focus-visible{outline:3px solid var(--lav-mid);outline-offset:2px}
+.check-field{
+  display:flex;align-items:center;gap:12px;margin:4px 0 30px;cursor:pointer;
+  font-style:italic;font-size:1.02rem;color:var(--ink-soft);
+}
+.check-field input{
+  width:20px;height:20px;flex:none;accent-color:var(--lav-deep);cursor:pointer;
+}
+.form-box .btn{width:100%;padding-top:14px;padding-bottom:14px;font-size:1.05rem}
+
+/* ============ TABLE — newspaper listings ============ */
+.table-wrap{overflow-x:auto;border-top:3px double var(--rule);border-bottom:1px solid var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:1.02rem;min-width:340px}
+thead th{
+  text-align:left;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--lav-dark);font-weight:700;padding:14px 16px 12px;
+  border-bottom:1px solid var(--ink);
+}
+tbody td{padding:16px;border-bottom:1px solid var(--rule-soft);color:var(--ink-soft);vertical-align:top}
+tbody td:first-child{color:var(--ink);font-size:1.08rem}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--paper)}
+td.status{font-style:italic;color:var(--lav-deep);white-space:nowrap}
+td.status::before{content:"§ ";color:var(--lav-mid)}
+
+/* ============ FOOTER — colophon ============ */
+footer{
+  margin-top:64px;background:var(--paper);text-align:center;
+  border-top:3px double var(--rule);padding:38px 24px 42px;
+}
+footer .foot-brand{font-size:1.9rem;line-height:1.2}
+footer .foot-brand em{font-style:italic;color:var(--lav-dark)}
+footer .foot-line{font-style:italic;color:var(--ink-soft);margin-top:10px;font-size:1rem}
+footer .ornament{color:var(--lav-mid);letter-spacing:.5em;margin-top:18px;font-size:.95rem}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:760px){
+  .cards,.prices{grid-template-columns:1fr}
+  .card + .card{border-left:none;border-top:1px solid var(--rule-soft)}
+  .pricing-section .wrap{padding-inline:24px}
+  .plan.featured{box-shadow:0 0 0 4px var(--mist-deep),0 0 0 5px var(--lav-mid)}
+}
+@media (max-width:480px){
+  body{font-size:16px}
+  .wrap{padding-inline:18px}
+  .masthead{padding:26px 16px 0}
+  .main-nav ul{gap:4px 20px;padding:12px 10px}
+  .main-nav a{font-size:.84rem}
+  .hero{padding:48px 18px 42px}
+  .hero-actions .btn{width:100%}
+  .photo-bleed img{height:42vh}
+  section{padding-top:44px}
+  .form-box{padding:28px 18px}
+  thead th,tbody td{padding-inline:10px}
+  .brand-rule span{font-size:.85rem}
+}
+
+/* ============ SHOWCASE MOTION LAYER (v2) — Lavender Mist ============ */
+@keyframes lavendermistRollInIn{
+  from{opacity:0;transform:translateX(-32px) rotate(-6deg)}
+  60%{opacity:1;transform:translateX(8px) rotate(1.5deg)}
+  to{opacity:1;transform:none}
+}
+@keyframes lavendermistRollAmbient{
+  0%,100%{transform:translateX(-10px) rotate(-18deg)}
+  50%{transform:translateX(10px) rotate(18deg)}
+}
+/* Hero entrance: 432ms roll-in from the left, 82ms steps, right action before left action. Total ends at 1006ms, at the resting layout. */
+.masthead .brand{animation:lavendermistRollInIn 432ms cubic-bezier(0.16,1,0.3,1) both;animation-delay:0ms}
+.brand-rule{animation:lavendermistRollInIn 432ms cubic-bezier(0.16,1,0.3,1) both;animation-delay:82ms}
+.hero .eyebrow{animation:lavendermistRollInIn 432ms cubic-bezier(0.16,1,0.3,1) both;animation-delay:164ms}
+.hero h1{animation:lavendermistRollInIn 432ms cubic-bezier(0.16,1,0.3,1) both;animation-delay:246ms}
+.hero p.lede{animation:lavendermistRollInIn 432ms cubic-bezier(0.16,1,0.3,1) both;animation-delay:328ms}
+.hero-actions .btn:last-child{animation:lavendermistRollInIn 432ms cubic-bezier(0.16,1,0.3,1) both;animation-delay:410ms}
+.hero-actions .btn:first-child{animation:lavendermistRollInIn 432ms cubic-bezier(0.16,1,0.3,1) both;animation-delay:492ms}
+body>.photo-bleed:first-of-type img{animation:lavendermistRollInIn 432ms cubic-bezier(0.16,1,0.3,1) both;animation-delay:574ms;will-change:transform}
+/* Signature ambient: the round footer accent rolls back and forth 10px over 7s. */
+footer .ornament{animation:lavendermistRollAmbient 7s ease-in-out infinite;will-change:transform}
+/* Circular accents roll a full turn on hover (continuous-spin technique, adapted). */
+.hero-ornament{transition:transform 650ms cubic-bezier(0.16,1,0.3,1)}
+.hero-ornament:hover{transform:rotate(360deg)}
+.section-head .rule span{transition:transform 650ms cubic-bezier(0.16,1,0.3,1)}
+.section-head .rule span:hover{transform:rotate(360deg)}
+/* Cards and plans slide 4px on hover. */
+.card,.plan{transition:transform 432ms cubic-bezier(0.16,1,0.3,1),opacity 432ms cubic-bezier(0.16,1,0.3,1),background-color .25s ease}
+.card:hover{transform:translateY(-4px)}
+.plan:hover{transform:translateY(-4px)}
+/* Button press: a small rolling settle alongside the existing pressed background. */
+.btn:active{transform:translateY(2px) rotate(-1deg)}
+.btn:focus-visible{outline:3px solid var(--lav-mid);outline-offset:3px}
+.main-nav a:focus-visible,.field input:focus-visible,.field select:focus-visible{outline:3px solid var(--lav-mid);outline-offset:3px}
+/* Scroll reveals: hidden state exists only after JS adds .reveal-init, so no-JS content stays fully visible. Right column reveals first, then centre, then left. */
+.reveal-init{opacity:0;transform:translateX(-24px) rotate(-4deg);transition:opacity 432ms cubic-bezier(0.16,1,0.3,1),transform 432ms cubic-bezier(0.16,1,0.3,1)}
+.reveal-init.is-revealed{opacity:1;transform:none}
+.cards .card:nth-child(3),.prices .plan:nth-child(3){transition-delay:0ms}
+.cards .card:nth-child(2),.prices .plan:nth-child(2){transition-delay:82ms}
+.cards .card:nth-child(1),.prices .plan:nth-child(1){transition-delay:164ms}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .masthead .brand,.brand-rule,.hero .eyebrow,.hero h1,.hero p.lede,.hero-actions .btn,body>.photo-bleed:first-of-type img{opacity:1!important;transform:none!important}
+  .reveal-init,.reveal-init.is-revealed{opacity:1!important;transform:none!important}
+  footer .ornament{transform:none!important}
+  .card:hover,.plan:hover,.hero-ornament:hover,.section-head .rule span:hover{transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="brand">Hearthlight <em>Studio</em></div>
+  <div class="brand-rule"><span>Interior design, printed in morning light</span></div>
+  <nav class="main-nav" aria-label="Primary">
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="masthead-action">
+    <a class="btn" href="#contact">Book a consult</a>
+  </div>
+</header>
+
+<section class="hero" id="about">
+  <p class="eyebrow">Interior design studio</p>
+  <h1>Rooms that feel like <em>morning light.</em></h1>
+  <p class="lede">We design calm, practical homes for busy families, from first sketch to final shelf.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="#contact">Start a project</a>
+    <a class="btn" href="#work">See our work</a>
+  </div>
+  <div class="hero-ornament" aria-hidden="true">&#10087;</div>
+</section>
+
+<figure class="photo-bleed">
+  <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&amp;w=1800&amp;auto=format&amp;fit=crop" alt="Bright, calm living room with pale walls, a light sofa and soft daylight from large windows" width="1800" height="1100" loading="eager">
+  <figcaption><strong>A morning room.</strong> Pale walls, linen upholstery and light that arrives gently.</figcaption>
+</figure>
+
+<main class="wrap" id="services">
+
+  <section aria-labelledby="services-heading">
+    <div class="section-head">
+      <h2 id="services-heading">What we <em>do</em></h2>
+      <div class="rule" aria-hidden="true"><span>&#10087;</span></div>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <span class="no">No. 1</span>
+        <h3>Space planning</h3>
+        <p>Layouts that fit how you actually live, not how a catalog imagines it.</p>
+      </article>
+      <article class="card">
+        <span class="no">No. 2</span>
+        <h3>Natural materials</h3>
+        <p>Wood, linen, stone and clay, chosen to age well and clean easily.</p>
+      </article>
+      <article class="card">
+        <span class="no">No. 3</span>
+        <h3>Lighting design</h3>
+        <p>Warm, layered light for early mornings and long evenings.</p>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<figure class="photo-bleed">
+  <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&amp;w=1800&amp;auto=format&amp;fit=crop" alt="Soft living room interior with a pale sofa, cushions and natural wood details in daylight" width="1800" height="1100" loading="lazy">
+  <figcaption><strong>Layered calm.</strong> Linen, wood and stone chosen to age well.</figcaption>
+</figure>
+
+<div class="pricing-section" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Simple <em>prices</em></h2>
+      <div class="rule" aria-hidden="true"><span>&#10087;</span></div>
+    </div>
+    <div class="prices">
+      <article class="plan">
+        <p class="plan-tag">Begin</p>
+        <h3>Refresh</h3>
+        <p class="price">$450</p>
+        <p class="desc">One room, paint, textiles and a new layout.</p>
+        <a class="btn" href="#contact">Book a consult</a>
+      </article>
+      <article class="plan featured">
+        <p class="plan-tag">Most chosen</p>
+        <h3>Whole home</h3>
+        <p class="price">$2,400</p>
+        <p class="desc">Every room, start to finish, one calm plan.</p>
+        <a class="btn btn-primary" href="#contact">Start a project</a>
+      </article>
+      <article class="plan">
+        <p class="plan-tag">An hour</p>
+        <h3>Consult</h3>
+        <p class="price">$95</p>
+        <p class="desc">One hour, your questions, a written action list.</p>
+        <a class="btn" href="#contact">Book a consult</a>
+      </article>
+    </div>
+  </div>
+</div>
+
+<figure class="photo-bleed">
+  <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?q=80&amp;w=1800&amp;auto=format&amp;fit=crop" alt="Peaceful bedroom with pale bedding, soft pillows and gentle morning light" width="1800" height="1100" loading="lazy">
+  <figcaption><strong>Early mornings, long evenings.</strong> Warm, layered light for rest.</figcaption>
+</figure>
+
+<div class="wrap">
+
+  <section id="contact" aria-labelledby="contact-heading">
+    <div class="section-head">
+      <h2 id="contact-heading">Tell us about <em>your project</em></h2>
+      <div class="rule" aria-hidden="true"><span>&#10087;</span></div>
+    </div>
+    <form class="form-box" action="#" method="post">
+      <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="project-type">Project type</label>
+        <select id="project-type" name="project-type">
+          <option>One room</option>
+          <option>Whole home</option>
+          <option>Consult</option>
+        </select>
+      </div>
+      <label class="check-field" for="flexible">
+        <input type="checkbox" id="flexible" name="flexible">
+        I have a flexible timeline
+      </label>
+      <button class="btn btn-primary" type="submit">Send enquiry</button>
+    </form>
+  </section>
+
+  <section aria-labelledby="projects-heading">
+    <div class="section-head">
+      <h2 id="projects-heading">Recent <em>projects</em></h2>
+      <div class="rule" aria-hidden="true"><span>&#10087;</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Project</th>
+            <th scope="col">Designer</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Maple Street Kitchen</td>
+            <td>Ada</td>
+            <td class="status">Complete</td>
+          </tr>
+          <tr>
+            <td>Hillcrest Reading Nook</td>
+            <td>Ada</td>
+            <td class="status">In progress</td>
+          </tr>
+          <tr>
+            <td>Sunrise Porch</td>
+            <td>Norman</td>
+            <td class="status">Complete</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p class="foot-brand">Hearthlight <em>Studio</em>, Ada, Oklahoma</p>
+  <p class="foot-line">Open Monday to Friday, 9 to 5.</p>
+  <p class="ornament" aria-hidden="true">&#10087;</p>
+</footer>
+
+<script>
+(function(){
+  if(!('IntersectionObserver' in window)){return;}
+  var els=[];
+  document.querySelectorAll('.section-head,.card,.plan,.form-box,.table-wrap,footer .foot-brand,footer .foot-line').forEach(function(el){els.push(el);});
+  var photos=document.querySelectorAll('.photo-bleed img');
+  for(var i=1;i<photos.length;i++){els.push(photos[i]);}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-revealed');
+        io.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.12});
+  els.forEach(function(el){el.classList.add('reveal-init');io.observe(el);});
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearthlight Studio — Rooms that feel like morning light.</title>
+<style>
+  /* ============ E-INK SYSTEM ============
+     Grayscale only. High contrast. No gradients. No radius.
+     Own structure: plain text nav, magazine columns, full-width headline. */
+  :root{
+    --paper:#ffffff;
+    --ink:#000000;
+    --coal:#1a1a1a;
+    --mid:#404040;
+    --faint:#595959;
+    --line:#000000;
+    --wash:#f2f2f2;
+    --wash2:#e6e6e6;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,"Consolas","Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box;border-radius:0!important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:17px;line-height:1.55;
+  }
+  img{display:block;max-width:100%;filter:grayscale(1) contrast(1.18) brightness(1.02)}
+  a{color:var(--ink);text-underline-offset:3px}
+  ::selection{background:#000;color:#fff}
+
+  /* Visible focus everywhere (e-ink: thick double-feel outline, never colour alone) */
+  :focus-visible{outline:3px solid #000;outline-offset:3px}
+  .btn:focus-visible,.inv :focus-visible{outline:3px solid #fff;outline-offset:3px}
+  input:focus-visible,select:focus-visible{outline:3px solid #000;outline-offset:1px}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+  /* ---- Header: plain top row, text links, NO boxed nav button ---- */
+  header{border-bottom:4px double #000;background:#fff}
+  .head-row{display:flex;align-items:baseline;gap:28px;flex-wrap:wrap;padding:18px 0 14px}
+  .brand{
+    font-family:var(--mono);font-weight:700;font-size:18px;letter-spacing:.02em;
+    text-transform:uppercase;text-decoration:none;margin-right:auto;white-space:nowrap;
+  }
+  .brand::after{content:" ■";font-size:10px;vertical-align:2px}
+  nav{display:flex;gap:24px;flex-wrap:wrap;align-items:baseline}
+  nav a{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
+    text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;
+  }
+  nav a:hover{border-bottom-color:#000;text-decoration:underline;text-underline-offset:5px}
+  nav a:active{background:#000;color:#fff;text-decoration:none}
+  /* Header CTA deliberately NOT boxed — plain underlined text link in the row */
+  .head-cta{
+    font-family:var(--mono)!important;font-weight:700;text-decoration:underline!important;
+    text-underline-offset:5px;text-decoration-thickness:2px;
+  }
+  .head-cta:hover{background:#000;color:#fff;text-decoration-color:#fff}
+  .head-cta:active{background:#fff;color:#000}
+
+  /* ---- Hero: full-width headline, magazine folio line ---- */
+  .hero{padding:38px 0 0}
+  .folio{
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    border-top:2px solid #000;border-bottom:1px solid #000;padding:8px 0;color:#000;
+  }
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.22em;
+    text-transform:uppercase;margin:34px 0 14px;
+  }
+  .eyebrow::before{content:"— "}
+  h1{
+    font-family:var(--sans);font-weight:900;letter-spacing:-.035em;line-height:.98;
+    font-size:clamp(44px,8.2vw,104px);margin:0 0 22px;max-width:none;text-transform:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:36px;align-items:start;padding-bottom:34px}
+  .hero-copy p{font-size:19px;line-height:1.5;margin:0 0 26px;max-width:34ch}
+  .actions{display:flex;gap:14px;flex-wrap:wrap}
+
+  /* ---- Buttons: sharp-cornered rectangles, uppercase ---- */
+  .btn{
+    font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    display:inline-block;padding:15px 24px;border:2px solid #000;background:#fff;color:#000;
+    text-decoration:none;cursor:pointer;text-align:center;line-height:1;min-height:48px;
+  }
+  .btn-primary{background:#000;color:#fff}
+  .btn-primary:hover{background:#fff;color:#000}
+  .btn-primary:active{background:#404040;color:#fff;border-color:#404040}
+  .btn-secondary{background:#fff;color:#000}
+  .btn-secondary:hover{background:#000;color:#fff}
+  .btn-secondary:active{background:#404040;color:#fff;border-color:#404040}
+  .btn:disabled,.btn[disabled]{background:#e6e6e6!important;color:#595959!important;border-color:#595959!important;cursor:not-allowed;text-decoration:none}
+  .btn-primary:disabled{background:#e6e6e6;color:#595959}
+
+  figure{margin:0}
+  .hero-photo{border:2px solid #000}
+  .hero-photo img{width:100%;height:340px;object-fit:cover}
+  figcaption{
+    font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    padding:9px 2px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+  figcaption .cap-no{background:#000;color:#fff;padding:1px 7px;letter-spacing:.12em}
+
+  /* ---- Section headings: newspaper rule + mono label ---- */
+  section{padding:44px 0}
+  .sec-head{display:flex;align-items:baseline;gap:18px;border-top:4px solid #000;padding-top:16px;margin-bottom:28px}
+  .sec-no{font-family:var(--mono);font-size:12px;font-weight:700;background:#000;color:#fff;padding:3px 8px;letter-spacing:.14em}
+  h2{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+  .sec-note{margin-left:auto;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+
+  /* ---- Features: magazine multi-column, NOT boxed cards ---- */
+  .features{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+    border-top:3px solid #000;border-bottom:3px solid #000;
+  }
+  .feature{padding:24px 24px 28px}
+  .feature + .feature{border-left:1px solid #000}
+  .feature:first-child{padding-left:0}
+  .feature:last-child{padding-right:0}
+  .feature .num{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.18em;display:block;margin-bottom:14px}
+  .feature .num::after{content:"";display:block;width:44px;height:4px;background:#000;margin-top:10px}
+  .feature h3{font-size:21px;font-weight:800;letter-spacing:-.01em;margin:0 0 10px;line-height:1.15;text-transform:uppercase}
+  .feature p{margin:0;color:#1a1a1a;font-size:16px}
+  /* Running photo strip under the columns */
+  .strip{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;margin-top:28px;align-items:start}
+  .strip-photo{border:2px solid #000}
+  .strip-photo img{width:100%;height:230px;object-fit:cover}
+  .strip-aside{border-left:4px solid #000;padding-left:20px}
+  .strip-aside p{margin:0 0 10px;font-size:16px}
+  .strip-aside .rule{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+
+  /* ---- Pricing: ruled ledger rows, middle inverted ---- */
+  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid #000}
+  .price{padding:26px 24px 28px;background:#fff;color:#000;display:flex;flex-direction:column}
+  .price + .price{border-left:2px solid #000}
+  .price.featured{background:#000;color:#fff}
+  .price .tier{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin:0 0 12px}
+  .price .amount{font-size:42px;font-weight:900;letter-spacing:-.03em;line-height:1;margin:0 0 12px}
+  .price p{margin:0;color:inherit;font-size:15.5px}
+  .price .amt-note{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-top:18px;opacity:.85}
+
+  /* ---- Form + Table split (adaptive two-column, stacks on mobile) ---- */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  form{border-top:3px solid #000;padding-top:22px}
+  .field{margin-bottom:20px}
+  label{
+    display:block;font-family:var(--mono);font-size:11.5px;font-weight:700;
+    letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px;
+  }
+  input[type="text"],input[type="email"],select{
+    width:100%;font-family:var(--sans);font-size:16px;color:#000;background:#fff;
+    border:2px solid #000;padding:13px 12px;min-height:48px;appearance:none;
+  }
+  select{background-image:none;padding-right:38px;
+    /* square chevron drawn with borders on a wrapper-free pseudo fallback: keep native arrow visible by not removing fully in some engines */
+  }
+  .select-wrap{position:relative}
+  .select-wrap::after{
+    content:"";position:absolute;right:16px;top:50%;width:9px;height:9px;pointer-events:none;
+    border-right:2px solid #000;border-bottom:2px solid #000;transform:translateY(-70%) rotate(45deg);
+  }
+  input::placeholder{color:#595959}
+  input:hover,select:hover{background:var(--wash)}
+  input:disabled,select:disabled{background:#e6e6e6;color:#595959;border-color:#595959;cursor:not-allowed}
+  .check{display:flex;gap:13px;align-items:flex-start;margin:4px 0 24px;cursor:pointer}
+  .check input{
+    appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:0 0 22px;margin:1px 0 0;
+    border:2px solid #000;background:#fff;cursor:pointer;position:relative;
+  }
+  .check input:checked{background:#000}
+  .check input:checked::after{
+    content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;
+    border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg);
+  }
+  .check span{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;line-height:1.5;padding-top:2px}
+  .check:hover input{background:var(--wash2)}
+  .check input:checked:hover{background:#000}
+  form .btn{width:100%}
+  .form-note{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);margin-top:14px;line-height:1.6}
+
+  .table-wrap{border:2px solid #000;overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:420px}
+  caption{text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:12px 14px;border-bottom:2px solid #000;background:#fff}
+  th{
+    font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-align:left;
+    background:#000;color:#fff;padding:12px 14px;font-weight:700;
+  }
+  td{padding:14px;border-top:1px solid #000;vertical-align:top}
+  tbody tr:nth-child(even){background:var(--wash)}
+  tbody tr:hover{background:var(--wash2)}
+  .proj{font-weight:700}
+  .status{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;white-space:nowrap}
+  .status::before{content:"■ "}
+  .table-photo{border:2px solid #000;margin-top:24px}
+  .table-photo img{width:100%;height:190px;object-fit:cover}
+
+  /* ---- Footer: inverted folio block ---- */
+  footer{background:#000;color:#fff;margin-top:10px}
+  .foot-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:30px 0 34px;align-items:baseline}
+  footer .f-brand{font-family:var(--mono);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:16px;margin:0 0 8px}
+  footer p{margin:0;font-size:14.5px;color:#fff}
+  footer .f-hours{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;text-align:right}
+  footer a{color:#fff}
+  .foot-rule{border-top:1px solid #fff;padding-top:14px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
+
+  /* ============ SHOWCASE MOTION LAYER — E-INK PAGE-FLIP ============
+     Single instant-step fade between two opacity states, like an
+     e-ink refresh. No gradients, no smooth motion, no transform.
+     Delay step 110ms, staggered in reading order. Total entrance
+     660ms (last delay 550ms + 110ms step), ending at opacity 1 —
+     exactly the original static layout. Hover/active/focus states
+     above already invert instantly; no easing is added. */
+  @keyframes einkFadeLongIn{
+    0%{opacity:0}
+    100%{opacity:1}
+  }
+  .hero .folio{animation:einkFadeLongIn 110ms steps(1) 0ms both}
+  .hero .eyebrow{animation:einkFadeLongIn 110ms steps(1) 110ms both}
+  .hero h1{animation:einkFadeLongIn 110ms steps(1) 220ms both}
+  .hero .hero-copy>p{animation:einkFadeLongIn 110ms steps(1) 330ms both}
+  .hero .actions{animation:einkFadeLongIn 110ms steps(1) 440ms both}
+  .hero figure{animation:einkFadeLongIn 110ms steps(1) 550ms both}
+  .hero-photo{will-change:opacity}
+  /* Scroll reveals reuse the same page-flip character. Gated on .js
+     (added by the inline observer script) so content is fully
+     visible with JavaScript disabled. */
+  .js .reveal{opacity:0}
+  .js .reveal.is-visible{opacity:1;animation:einkFadeLongIn 110ms steps(1) 0ms both}
+  /* Instant press feedback, no easing, no layout shift */
+  .btn:active{outline:2px solid currentColor;outline-offset:2px}
+
+  /* ---- Responsive ---- */
+  @media (max-width:820px){
+    .hero-grid,.split,.strip{grid-template-columns:1fr}
+    .features,.pricing{grid-template-columns:1fr}
+    .feature{padding:22px 0;border-left:0!important}
+    .feature + .feature{border-top:1px solid #000}
+    .price + .price{border-left:0;border-top:2px solid #000}
+    .strip-aside{border-left:0;border-top:4px solid #000;padding:18px 0 0}
+    .sec-note{display:none}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 18px}
+    body{font-size:16px}
+    .head-row{gap:14px;padding:16px 0 12px}
+    .brand{margin-right:0;width:100%}
+    nav{gap:16px 18px}
+    nav a{font-size:12px}
+    h1{font-size:46px}
+    .hero-photo img{height:230px}
+    .actions .btn{flex:1 1 100%}
+    .price .amount{font-size:36px}
+    footer .f-hours{text-align:left}
+    .folio{font-size:10px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition:none!important;animation:none!important}
+    .hero .folio,.hero .eyebrow,.hero h1,.hero .hero-copy>p,.hero .actions,.hero figure{opacity:1!important}
+    .reveal,.js .reveal,.js .reveal.is-visible{opacity:1!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap head-row">
+    <a class="brand" href="#">Hearthlight Studio</a>
+    <nav aria-label="Primary">
+      <a href="#">Home</a>
+      <a href="#">Work</a>
+      <a href="#">Services</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+      <a class="head-cta" href="#enquiry">Book a consult</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="folio"><span>Vol. I — Interiors</span><span>Ada, Oklahoma</span><span>Est. for calm homes</span></div>
+    <p class="eyebrow">Interior design studio</p>
+    <h1>Rooms that feel like morning light.</h1>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p>We design calm, practical homes for busy families, from first sketch to final shelf.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#enquiry">Start a project</a>
+          <a class="btn btn-secondary" href="#work">See our work</a>
+        </div>
+      </div>
+      <figure>
+        <div class="hero-photo">
+          <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&amp;w=1600&amp;auto=format&amp;fit=crop" alt="Calm monochrome living room with an armchair, side table and tall window light, shown in black and white" width="1600" height="1000" loading="eager">
+        </div>
+        <figcaption><span class="cap-no">Fig. 1</span><span>Reading corner — north light, linen chair</span></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- FEATURES: magazine columns -->
+  <section class="reveal" aria-labelledby="feat-h">
+    <div class="sec-head"><span class="sec-no">01</span><h2 id="feat-h">How we work</h2><span class="sec-note">Three columns — no boxes</span></div>
+    <div class="features">
+      <article class="feature">
+        <span class="num">01 / Plan</span>
+        <h3>Space planning</h3>
+        <p>Layouts that fit how you actually live, not how a catalog imagines it.</p>
+      </article>
+      <article class="feature">
+        <span class="num">02 / Materials</span>
+        <h3>Natural materials</h3>
+        <p>Wood, linen, stone and clay, chosen to age well and clean easily.</p>
+      </article>
+      <article class="feature">
+        <span class="num">03 / Light</span>
+        <h3>Lighting design</h3>
+        <p>Warm, layered light for early mornings and long evenings.</p>
+      </article>
+    </div>
+    <div class="strip">
+      <figure>
+        <div class="strip-photo">
+          <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&amp;w=1600&amp;auto=format&amp;fit=crop" alt="Bright open living room with sofa, rug and large windows photographed in black and white" width="1600" height="1000" loading="lazy">
+        </div>
+        <figcaption><span class="cap-no">Fig. 2</span><span>Shared room — clear sightlines, low furniture</span></figcaption>
+      </figure>
+      <div class="strip-aside">
+        <p class="rule">Read this first</p>
+        <p>Every plan starts on paper, in pencil, at full scale. Walls move only when the lines earn it. Shelves, doors and daylight are drawn before anything is bought.</p>
+        <p>No showroom shortcuts. No trend chasing. Just a room that works on a Tuesday morning and a Sunday evening alike.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="reveal" aria-labelledby="price-h">
+    <div class="sec-head"><span class="sec-no">02</span><h2 id="price-h">Fees, in plain figures</h2><span class="sec-note">Fixed — no hourly meter</span></div>
+    <div class="pricing">
+      <article class="price">
+        <p class="tier">Refresh</p>
+        <p class="amount">$450</p>
+        <p>One room, paint, textiles and a new layout.</p>
+        <p class="amt-note">Per room</p>
+      </article>
+      <article class="price featured">
+        <p class="tier">Whole home</p>
+        <p class="amount">$2,400</p>
+        <p>Every room, start to finish, one calm plan.</p>
+        <p class="amt-note">Most chosen</p>
+      </article>
+      <article class="price">
+        <p class="tier">Consult</p>
+        <p class="amount">$95</p>
+        <p>One hour, your questions, a written action list.</p>
+        <p class="amt-note">Per hour</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- FORM + TABLE -->
+  <section class="reveal" aria-labelledby="enq-h" style="padding-top:8px">
+    <div class="split">
+      <div>
+        <div class="sec-head" style="margin-bottom:22px"><span class="sec-no">03</span><h2 id="enq-h">Tell us about your project</h2></div>
+        <form id="enquiry" action="#" method="post">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" placeholder="Your name">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="type">Project type</label>
+            <div class="select-wrap">
+              <select id="type" name="type">
+                <option>One room</option>
+                <option>Whole home</option>
+                <option>Consult</option>
+              </select>
+            </div>
+          </div>
+          <label class="check" for="flex">
+            <input type="checkbox" id="flex" name="flex">
+            <span>I have a flexible timeline</span>
+          </label>
+          <button class="btn btn-primary" type="submit">Send enquiry</button>
+          <p class="form-note">We reply within two working days.<br>No newsletter, no obligation.</p>
+        </form>
+      </div>
+
+      <div id="work">
+        <div class="sec-head" style="margin-bottom:22px"><span class="sec-no">04</span><h2>Recent projects</h2></div>
+        <div class="table-wrap">
+          <table>
+            <caption>Recent projects — Hearthlight Studio</caption>
+            <thead>
+              <tr><th scope="col">Project</th><th scope="col">Lead</th><th scope="col">Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="proj">Maple Street Kitchen</td><td>Ada</td><td><span class="status">Complete</span></td></tr>
+              <tr><td class="proj">Hillcrest Reading Nook</td><td>Ada</td><td><span class="status">In progress</span></td></tr>
+              <tr><td class="proj">Sunrise Porch</td><td>Norman</td><td><span class="status">Complete</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure>
+          <div class="table-photo">
+            <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&amp;w=1600&amp;auto=format&amp;fit=crop" alt="Wooden dining table with chairs in a simply furnished room, photographed in black and white" width="1600" height="1000" loading="lazy">
+          </div>
+          <figcaption><span class="cap-no">Fig. 3</span><span>Dining room — oak table, two doors of light</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div>
+        <p class="f-brand">Hearthlight Studio, Ada, Oklahoma</p>
+        <p>Rooms that feel like morning light.</p>
+      </div>
+      <p class="f-hours">Open Monday to Friday, 9 to 5.</p>
+    </div>
+    <div class="foot-rule"><span>Hearthlight Studio</span><span>Ada, Oklahoma</span><span>Printed in black &amp; white</span></div>
+  </div>
+</footer>
+<script>
+  document.documentElement.classList.add('js');
+  (function(){
+    var els=document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){
+      els.forEach(function(el){el.classList.add('is-visible');});
+      return;
+    }
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){io.observe(el);});
+  })();
+</script>
+</body>
+</html>

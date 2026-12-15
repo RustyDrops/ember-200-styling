@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearthlight Studio — Candy Pop</title>
+<style>
+  :root{
+    --ink:#16001f;
+    --ink-soft:#2e113e;
+    --paper:#fff7fb;
+    --pink:#ff4da6;
+    --pink-band:#ff7ab8;
+    --pink-deep:#e91e7a;
+    --yellow:#ffd11a;
+    --mint:#5eead4;
+    --mint-band:#8ff5e2;
+    --sky:#5ec8ff;
+    --lavender:#c4b5fd;
+    --lavender-band:#d8ccff;
+    --cream:#fff3c4;
+    --black:#000000;
+    --white:#ffffff;
+    --grey:#e7e0ea;
+    --grey-text:#5b4a63;
+    --shadow:8px 8px 0 #000;
+    --shadow-sm:5px 5px 0 #000;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Avenir Next","Century Gothic",Futura,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-weight:400;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  ::selection{background:var(--yellow);color:#000}
+
+  /* ---------- Buttons: squares, hard offset shadow ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+    font-family:inherit;font-size:1rem;font-weight:700;letter-spacing:.02em;
+    text-decoration:none;cursor:pointer;
+    padding:.85rem 1.6rem;
+    border:3px solid #000;border-radius:2px;
+    box-shadow:6px 6px 0 #000;
+    transition:transform .12s ease,box-shadow .12s ease,background .12s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn-primary{background:var(--yellow);color:#000}
+  .btn-primary:hover{background:var(--pink);color:#000;transform:translate(-2px,-2px);box-shadow:9px 9px 0 #000}
+  .btn-secondary{background:#fff;color:#000}
+  .btn-secondary:hover{background:var(--mint);color:#000;transform:translate(-2px,-2px);box-shadow:9px 9px 0 #000}
+  .btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 #000}
+  .btn:disabled,.btn[disabled]{background:var(--grey);color:var(--grey-text);border-color:#8a7a91;box-shadow:none;cursor:not-allowed;transform:none}
+  .btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
+    outline:4px solid #000;outline-offset:3px;
+  }
+  input:focus-visible,select:focus-visible{outline-color:var(--pink-deep);background:#fffbe6}
+
+  /* ---------- Header: black block wordmark, ruled top bar, uppercase links ---------- */
+  header.site-header{
+    background:#fff;
+    border-top:10px solid #000;
+    border-bottom:3px solid #000;
+    position:relative;
+    z-index:10;
+  }
+  header.site-header::after{
+    content:"";position:absolute;left:0;right:0;bottom:-11px;height:3px;background:var(--pink);
+  }
+  .header-inner{
+    max-width:1180px;margin:0 auto;
+    padding:1.1rem 1.5rem 1.25rem;
+    display:flex;align-items:center;gap:2rem;flex-wrap:wrap;
+  }
+  .wordmark{
+    background:#000;color:var(--yellow);
+    font-size:1.28rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    padding:.65rem 1.05rem .6rem;
+    line-height:1;text-decoration:none;
+    border-radius:2px;
+    box-shadow:5px 5px 0 var(--pink);
+    flex:0 0 auto;
+  }
+  .wordmark span{color:#fff;font-weight:300}
+  nav.main-nav{margin-left:auto}
+  nav.main-nav ul{list-style:none;display:flex;gap:1.6rem;flex-wrap:wrap;align-items:center}
+  nav.main-nav a{
+    text-decoration:none;
+    text-transform:uppercase;letter-spacing:.16em;font-size:.8rem;font-weight:700;
+    color:#000;padding:.35rem .1rem;
+    border-bottom:4px solid transparent;
+  }
+  nav.main-nav a:hover{border-bottom-color:var(--pink);color:var(--pink-deep)}
+  nav.main-nav a:focus-visible{outline:4px solid var(--pink-deep);outline-offset:3px}
+  .header-cta{
+    background:#000;color:#fff;border:3px solid #000;border-radius:2px;
+    font-weight:700;font-size:.92rem;padding:.65rem 1.15rem;cursor:pointer;
+    box-shadow:5px 5px 0 var(--yellow);
+    transition:transform .12s ease,box-shadow .12s ease,background .12s ease;
+  }
+  .header-cta:hover{background:var(--pink-deep);color:#fff;transform:translate(-2px,-2px);box-shadow:8px 8px 0 #000}
+  .header-cta:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #000}
+  .header-cta:disabled{background:var(--grey);color:var(--grey-text);box-shadow:none;cursor:not-allowed;transform:none}
+  .header-cta:focus-visible{outline:4px solid var(--pink-deep);outline-offset:3px}
+
+  main{display:block}
+
+  /* ---------- Hero: flat saturated pink tonal band ---------- */
+  .hero{
+    background:var(--pink-band);
+    border-bottom:4px solid #000;
+    position:relative;overflow:hidden;
+  }
+  .hero::before,.hero::after{
+    content:"";position:absolute;border:3px solid #000;background:var(--yellow);
+    border-radius:58% 42% 55% 45% / 52% 58% 42% 48%;
+  }
+  .hero::before{width:210px;height:210px;top:-80px;right:22%;opacity:.95}
+  .hero::after{width:130px;height:130px;bottom:-55px;left:6%;background:var(--mint)}
+  .hero-inner{
+    max-width:1180px;margin:0 auto;position:relative;z-index:1;
+    padding:4.5rem 1.5rem 5rem;
+    display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:center;
+  }
+  .eyebrow{
+    display:inline-block;background:#000;color:var(--mint);
+    text-transform:uppercase;letter-spacing:.22em;font-size:.75rem;font-weight:700;
+    padding:.45rem .8rem;margin-bottom:1.4rem;border-radius:999px;
+  }
+  h1{
+    font-size:clamp(2.7rem,6vw,4.9rem);line-height:1.02;font-weight:300;letter-spacing:-.01em;
+    color:#16001f;margin-bottom:1.3rem;max-width:11ch;
+  }
+  h1 strong{font-weight:800}
+  .hero p.lede{font-size:1.22rem;font-weight:400;color:#26002f;max-width:36rem;margin-bottom:2rem}
+  .hero-actions{display:flex;gap:1.1rem;flex-wrap:wrap}
+  .hero-photo{
+    position:relative;
+  }
+  .hero-photo img{
+    width:100%;height:520px;object-fit:cover;
+    border:4px solid #000;
+    border-radius:46% 54% 52% 48% / 42% 46% 54% 58%;
+    box-shadow:12px 12px 0 #000;
+    background:var(--yellow);
+  }
+  .hero-photo figcaption{
+    position:absolute;left:6%;bottom:4%;
+    background:var(--yellow);color:#000;border:3px solid #000;border-radius:2px;
+    box-shadow:5px 5px 0 #000;font-weight:800;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;
+    padding:.5rem .8rem;transform:rotate(-3deg);
+  }
+
+  /* ---------- Shared section rhythm ---------- */
+  section{border-bottom:4px solid #000}
+  .wrap{max-width:1180px;margin:0 auto;padding:4.2rem 1.5rem}
+  h2{
+    font-size:clamp(2rem,4vw,3rem);font-weight:300;letter-spacing:.01em;line-height:1.1;
+    margin-bottom:.8rem;
+  }
+  h2 strong{font-weight:800}
+  .section-intro{font-size:1.08rem;color:var(--ink-soft);max-width:38rem;margin-bottom:2.4rem}
+
+  /* ---------- Features: mint tonal band, bubbly cards ---------- */
+  .features{background:var(--mint-band)}
+  .card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem}
+  .card{
+    border:3px solid #000;background:#fff;
+    border-radius:28px 28px 28px 6px;
+    box-shadow:var(--shadow);
+    overflow:hidden;display:flex;flex-direction:column;
+  }
+  .card:nth-child(2){border-radius:28px 28px 6px 28px;background:var(--cream)}
+  .card:nth-child(3){border-radius:6px 28px 28px 28px;background:#e8f6ff}
+  .card:hover{transform:translate(-2px,-2px);box-shadow:11px 11px 0 #000}
+  .card{transition:transform .15s ease,box-shadow .15s ease}
+  .card img{width:100%;height:190px;object-fit:cover;border-bottom:3px solid #000}
+  .card-body{padding:1.5rem 1.5rem 1.7rem}
+  .card .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:44px;height:44px;border:3px solid #000;background:var(--pink);color:#000;
+    font-weight:900;font-size:1.1rem;margin-bottom:1rem;
+    border-radius:58% 42% 55% 45% / 52% 58% 42% 48%;
+  }
+  .card:nth-child(2) .num{background:var(--yellow)}
+  .card:nth-child(3) .num{background:var(--sky)}
+  .card h3{font-size:1.45rem;font-weight:300;margin-bottom:.55rem}
+  .card h3 strong{font-weight:800}
+  .card p{color:var(--ink-soft);font-size:1rem}
+
+  /* ---------- Pricing: lavender tonal band ---------- */
+  .pricing{background:var(--lavender-band)}
+  .pricing .card{background:#fff;border-radius:4px}
+  .pricing .card img{display:none}
+  .price-card{padding:2rem 1.7rem 2.1rem;text-align:left}
+  .price-card .plan{
+    text-transform:uppercase;letter-spacing:.18em;font-size:.78rem;font-weight:800;
+    display:inline-block;padding:.35rem .7rem;border:2px solid #000;margin-bottom:1.2rem;background:var(--mint);
+  }
+  .price-card.featured{background:#000;color:#fff}
+  .price-card.featured .plan{background:var(--yellow);color:#000}
+  .price-card.featured p{color:#f3eaff}
+  .price{font-size:3.4rem;font-weight:300;line-height:1;margin:.2rem 0 1rem;color:#000}
+  .price-card.featured .price{color:var(--yellow)}
+  .price-card p{color:var(--ink-soft);font-size:1.02rem}
+  .pricing .card:nth-child(1){border-radius:30px 6px 30px 6px}
+  .pricing .card:nth-child(2){border-radius:6px 30px 6px 30px}
+  .pricing .card:nth-child(3){border-radius:30px 30px 6px 30px}
+
+  /* ---------- Form + Table: cream tonal bands, split ---------- */
+  .detail-bands{background:var(--cream)}
+  .enquiry-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+  .form-panel{
+    background:#fff;border:3px solid #000;border-radius:4px;box-shadow:var(--shadow);
+    padding:2rem 1.8rem 2.1rem;
+  }
+  .form-panel h2{font-size:2rem}
+  .field{margin-bottom:1.25rem}
+  label{display:block;font-weight:700;font-size:.92rem;margin-bottom:.45rem}
+  label .req{color:var(--pink-deep)}
+  input[type="text"],input[type="email"],select{
+    width:100%;font-family:inherit;font-size:1rem;color:#000;
+    padding:.8rem .9rem;background:#fff;
+    border:3px solid #000;border-radius:2px;
+    box-shadow:4px 4px 0 rgba(0,0,0,.18);
+  }
+  input[type="text"]:hover,input[type="email"]:hover,select:hover{background:#fffbe6}
+  input::placeholder{color:#6d5a76}
+  .checkbox-row{display:flex;gap:.7rem;align-items:flex-start;margin:1.4rem 0 1.7rem}
+  .checkbox-row input[type="checkbox"]{
+    width:26px;height:26px;flex:0 0 26px;margin-top:.1rem;
+    border:3px solid #000;border-radius:2px;accent-color:var(--pink-deep);
+    cursor:pointer;background:#fff;
+  }
+  .checkbox-row label{margin:0;font-weight:400;cursor:pointer}
+  .submit-btn{width:100%;font-size:1.05rem;padding:1rem 1.6rem}
+  .submit-btn:disabled{background:var(--grey);color:var(--grey-text);box-shadow:none;cursor:not-allowed}
+
+  .table-panel h2{margin-bottom:1.4rem}
+  .table-scroll{overflow-x:auto;border:3px solid #000;background:#fff;box-shadow:var(--shadow);border-radius:4px}
+  table{border-collapse:collapse;width:100%;min-width:460px;font-size:.98rem}
+  caption{text-align:left;padding:0}
+  thead th{
+    background:#000;color:var(--yellow);text-align:left;
+    text-transform:uppercase;letter-spacing:.12em;font-size:.76rem;font-weight:800;
+    padding:.9rem 1rem;border-bottom:3px solid #000;
+  }
+  tbody td{padding:1rem;border-bottom:2px solid #e9d8ff;color:var(--ink)}
+  tbody tr:nth-child(even){background:#fff0f7}
+  tbody tr:hover{background:var(--cream)}
+  tbody tr:last-child td{border-bottom:none}
+  td.project{font-weight:700}
+  td.designer{color:var(--ink-soft)}
+  .status{
+    display:inline-block;padding:.28rem .75rem;border:2px solid #000;border-radius:999px;
+    font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
+  }
+  .status-complete{background:var(--mint);color:#000}
+  .status-progress{background:var(--yellow);color:#000}
+
+  /* ---------- Footer: black band ---------- */
+  footer{
+    background:#000;color:#fff;border-top:10px solid var(--pink);
+  }
+  .footer-inner{
+    max-width:1180px;margin:0 auto;padding:2.8rem 1.5rem 3rem;
+    display:flex;gap:2rem;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;
+  }
+  .footer-brand{
+    background:var(--yellow);color:#000;font-weight:800;text-transform:uppercase;letter-spacing:.06em;
+    padding:.6rem 1rem;border-radius:2px;box-shadow:5px 5px 0 var(--pink);font-size:1.05rem;
+  }
+  footer p{color:#fff;font-size:1rem}
+  footer .hours{color:var(--mint);font-weight:700;margin-top:.35rem}
+  .footer-note{font-size:.82rem;color:#d9c7e8;max-width:16rem}
+
+  /* ---------- Responsive: 390px ---------- */
+  @media (max-width:820px){
+    .hero-inner{grid-template-columns:1fr;padding:3rem 1.25rem 3.5rem;gap:2.2rem}
+    .hero-photo img{height:340px}
+    .card-grid{grid-template-columns:1fr}
+    .enquiry-grid{grid-template-columns:1fr;gap:2.2rem}
+    .header-inner{gap:1rem;padding:1rem 1.25rem 1.15rem}
+    nav.main-nav{margin-left:0;width:100%}
+    nav.main-nav ul{gap:.9rem 1.2rem}
+    .header-cta{margin-left:auto}
+    .wrap{padding:3.2rem 1.25rem}
+    h1{max-width:none}
+  }
+  @media (max-width:460px){
+    .wordmark{font-size:1.05rem}
+    .header-cta{margin-left:0}
+    nav.main-nav a{font-size:.72rem;letter-spacing:.12em}
+    .hero-actions .btn{flex:1 1 100%}
+    .hero-photo img{height:280px;border-radius:36px;box-shadow:8px 8px 0 #000}
+    .price{font-size:2.8rem}
+    .form-panel{padding:1.6rem 1.2rem 1.7rem}
+    table{min-width:420px}
+    .footer-inner{flex-direction:column}
+  }
+
+  /* ---------- SHOWCASE MOTION LAYER: Candy Pop (v2) ---------- */
+  /* Primary entrance: roll in from the left with a 3deg tilt, settle to rest exactly. */
+  @keyframes candypopRollInIn{
+    0%{opacity:0;transform:translateX(-44px) rotate(3deg)}
+    58%{opacity:1;transform:translateX(10px) rotate(-1.4deg)}
+    78%{opacity:1;transform:translateX(-4px) rotate(.7deg)}
+    100%{opacity:1;transform:translateX(0) rotate(0deg)}
+  }
+  /* Signature ambient (exactly one): the round yellow hero blob rolls back and forth 10px. */
+  @keyframes candypopRollAmbient{
+    0%,100%{transform:translateX(0) rotate(0deg)}
+    50%{transform:translateX(10px) rotate(16deg)}
+  }
+  /* Reverse section/DOM order: the photo rolls first, the eyebrow last. 372ms + 543ms = 915ms total. */
+  .hero-photo{
+    animation:candypopRollInIn 543ms cubic-bezier(.25,.8,.35,1) backwards;
+    animation-delay:0ms;
+  }
+  .hero-photo img{will-change:transform}
+  .hero-actions{
+    animation:candypopRollInIn 543ms cubic-bezier(.25,.8,.35,1) backwards;
+    animation-delay:93ms;
+  }
+  .hero p.lede{
+    animation:candypopRollInIn 543ms cubic-bezier(.25,.8,.35,1) backwards;
+    animation-delay:186ms;
+  }
+  .hero h1{
+    animation:candypopRollInIn 543ms cubic-bezier(.25,.8,.35,1) backwards;
+    animation-delay:279ms;
+  }
+  .eyebrow{
+    animation:candypopRollInIn 543ms cubic-bezier(.25,.8,.35,1) backwards;
+    animation-delay:372ms;
+  }
+  .hero::before{
+    will-change:transform;
+    animation:candypopRollAmbient 10s ease-in-out infinite;
+  }
+  /* Scroll reveals below the fold: hidden state only exists once JS adds .bp-js to <html>,
+     so content is fully visible with JavaScript disabled. Same roll-in character on reveal. */
+  .bp-js .bp-reveal{
+    opacity:0;
+    transform:translateX(-36px) rotate(3deg);
+  }
+  .bp-js .bp-reveal.is-in{
+    opacity:1;
+    animation:candypopRollInIn 543ms cubic-bezier(.25,.8,.35,1) backwards;
+  }
+  /* Reverse stagger within each card row: third card first, then second, then first (93ms steps). */
+  .bp-js .card-grid .bp-reveal.is-in{animation-delay:186ms}
+  .bp-js .card-grid .bp-reveal:nth-child(3).is-in{animation-delay:0ms}
+  .bp-js .card-grid .bp-reveal:nth-child(2).is-in{animation-delay:93ms}
+  .bp-js .card-grid .bp-reveal:nth-child(1).is-in{animation-delay:186ms}
+  .bp-js .enquiry-grid .bp-reveal.is-in{animation-delay:93ms}
+  .bp-js .enquiry-grid .bp-reveal:first-child.is-in{animation-delay:186ms}
+  .bp-js .enquiry-grid .bp-reveal:last-child.is-in{animation-delay:0ms}
+  /* Hover / micro-interactions: cards slide 4px; circular accents roll a full turn on hover/press (M019 continuous spin, E088 360 roll). */
+  .card:hover{transform:translateX(-4px) translateY(-2px)}
+  .card .num{
+    transition:transform .55s cubic-bezier(.25,.8,.35,1);
+  }
+  .card:hover .num,.card .num:hover{
+    transform:rotate(360deg) translateX(4px);
+  }
+  .status{
+    transition:transform .55s cubic-bezier(.25,.8,.35,1);
+  }
+  .status:hover{
+    transform:rotate(360deg);
+  }
+  .eyebrow{
+    transition:transform .55s cubic-bezier(.25,.8,.35,1);
+  }
+  .eyebrow:hover{
+    transform:rotate(360deg);
+  }
+  /* Buttons already have :active press states; reinforce the press on the header CTA too. */
+  .btn:active,.header-cta:active{transform:translate(4px,4px)}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+      animation:none !important;
+      transition:none !important;
+      scroll-behavior:auto !important;
+    }
+    .bp-js .bp-reveal,.bp-js .bp-reveal.is-in,
+    .hero-photo,.hero-actions,.hero p.lede,.hero h1,.eyebrow{
+      opacity:1 !important;
+      transform:none !important;
+    }
+    .hero-photo figcaption{transform:rotate(-3deg) !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="wordmark" href="#">Hearthlight <span>Studio</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="header-cta" type="button">Book a consult</button>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">Interior design studio</span>
+        <h1>Rooms that feel like <strong>morning light.</strong></h1>
+        <p class="lede">We design calm, practical homes for busy families, from first sketch to final shelf.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Start a project</a>
+          <a class="btn btn-secondary" href="#work">See our work</a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=1600&auto=format&fit=crop" alt="A bright, colourful living room with a woven chair, cushions and warm morning light" loading="eager">
+        <figcaption>Now booking spring homes</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Feature cards -->
+  <section class="features" id="services">
+    <div class="wrap">
+      <h2 id="about" class="bp-reveal">Made for <strong>how you live</strong></h2>
+      <p class="section-intro bp-reveal">Three things we bring to every home, in every colour of the morning.</p>
+      <div class="card-grid">
+        <article class="card bp-reveal">
+          <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1200&auto=format&fit=crop" alt="A cheerful open-plan living room with a sofa arranged around a bright rug" loading="lazy">
+          <div class="card-body">
+            <span class="num" aria-hidden="true">1</span>
+            <h3>Space <strong>planning</strong></h3>
+            <p>Layouts that fit how you actually live, not how a catalog imagines it.</p>
+          </div>
+        </article>
+        <article class="card bp-reveal">
+          <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1200&auto=format&fit=crop" alt="A modern living room with a fabric sofa, wooden side table and leafy plant" loading="lazy">
+          <div class="card-body">
+            <span class="num" aria-hidden="true">2</span>
+            <h3>Natural <strong>materials</strong></h3>
+            <p>Wood, linen, stone and clay, chosen to age well and clean easily.</p>
+          </div>
+        </article>
+        <article class="card bp-reveal">
+          <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?q=80&w=1200&auto=format&fit=crop" alt="A cosy armchair beside a glowing lamp in warm layered evening light" loading="lazy">
+          <div class="card-body">
+            <span class="num" aria-hidden="true">3</span>
+            <h3>Lighting <strong>design</strong></h3>
+            <p>Warm, layered light for early mornings and long evenings.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing">
+    <div class="wrap">
+      <h2 class="bp-reveal">Simple, <strong>honest pricing</strong></h2>
+      <p class="section-intro bp-reveal">Pick the size of the job. We will handle the colour, the clutter and the calm.</p>
+      <div class="card-grid">
+        <article class="card price-card bp-reveal">
+          <span class="plan">Refresh</span>
+          <div class="price">$450</div>
+          <p>One room, paint, textiles and a new layout.</p>
+        </article>
+        <article class="card price-card featured bp-reveal">
+          <span class="plan">Whole home</span>
+          <div class="price">$2,400</div>
+          <p>Every room, start to finish, one calm plan.</p>
+        </article>
+        <article class="card price-card bp-reveal">
+          <span class="plan">Consult</span>
+          <div class="price">$95</div>
+          <p>One hour, your questions, a written action list.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form + Table -->
+  <section class="detail-bands" id="contact">
+    <div class="wrap">
+      <div class="enquiry-grid">
+        <div class="form-panel bp-reveal">
+          <h2>Tell us about your <strong>project</strong></h2>
+          <form action="#" method="post">
+            <div class="field">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="project-type">Project type</label>
+              <select id="project-type" name="project-type">
+                <option>One room</option>
+                <option>Whole home</option>
+                <option>Consult</option>
+              </select>
+            </div>
+            <div class="checkbox-row">
+              <input type="checkbox" id="flexible" name="flexible">
+              <label for="flexible">I have a flexible timeline</label>
+            </div>
+            <button class="btn btn-primary submit-btn" type="submit">Send enquiry</button>
+          </form>
+        </div>
+
+        <div class="table-panel bp-reveal" id="work">
+          <h2>Recent <strong>projects</strong></h2>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Project</th>
+                  <th scope="col">Designer</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="project">Maple Street Kitchen</td>
+                  <td class="designer">Ada</td>
+                  <td><span class="status status-complete">Complete</span></td>
+                </tr>
+                <tr>
+                  <td class="project">Hillcrest Reading Nook</td>
+                  <td class="designer">Ada</td>
+                  <td><span class="status status-progress">In progress</span></td>
+                </tr>
+                <tr>
+                  <td class="project">Sunrise Porch</td>
+                  <td class="designer">Norman</td>
+                  <td><span class="status status-complete">Complete</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner bp-reveal">
+    <div>
+      <span class="footer-brand">Hearthlight Studio</span>
+      <p style="margin-top:1.1rem">Hearthlight Studio, Ada, Oklahoma</p>
+      <p class="hours">Open Monday to Friday, 9 to 5.</p>
+    </div>
+    <p class="footer-note">Calm, practical homes — in pink, mint, lemon and sky.</p>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('bp-js');
+(function(){
+  var els=document.querySelectorAll('.bp-reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('is-in')});return}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){entry.target.classList.add('is-in');io.unobserve(entry.target)}
+    });
+  },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
+
+
+
+
