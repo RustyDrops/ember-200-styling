@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearthlight Studio — Artisan Marketplace</title>
+<style>
+  :root{
+    --ink:#171310;
+    --ink-soft:#3b332a;
+    --cream:#f7efe0;
+    --paper:#fffaf0;
+    --kraft:#e9dcc2;
+    --kraft-deep:#d8c49c;
+    --clay:#8f3d1a;
+    --clay-bright:#b85c38;
+    --olive:#4a5130;
+    --ochre:#a66a12;
+    --line:#171310;
+    --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:Verdana,Geneva,"Trebuchet MS",Tahoma,sans-serif;
+    background-color:var(--cream);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(23,19,16,.055) 1px, transparent 0),
+      repeating-linear-gradient(0deg, transparent 0 26px, rgba(143,61,26,.028) 26px 27px);
+    background-size:22px 22px,100% 27px;
+    color:var(--ink-soft);
+    font-size:16px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--clay);outline-offset:3px;border-radius:6px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  ::selection{background:var(--clay-bright);color:#fff}
+
+  /* ---------- Ruled top bar + black block wordmark ---------- */
+  .topbar{
+    position:relative;
+    display:flex;align-items:center;gap:26px;flex-wrap:wrap;
+    padding:16px clamp(18px,4vw,44px) 14px;
+    background:var(--paper);
+    border-top:7px solid var(--ink);
+    border-bottom:3px solid var(--ink);
+    box-shadow:0 4px 0 var(--kraft-deep);
+  }
+  .topbar::after{
+    content:"";position:absolute;left:0;right:0;bottom:-9px;height:0;
+    border-bottom:2px dashed var(--clay-bright);
+  }
+  .wordmark{
+    background:var(--ink);color:#fff8ec;text-decoration:none;
+    font-weight:700;font-size:1.02rem;letter-spacing:.01em;
+    padding:12px 18px 11px;border-radius:5px 16px 5px 16px;
+    transform:rotate(-1.2deg);
+    box-shadow:inset 0 0 0 2px var(--ink), inset 0 0 0 4px rgba(247,239,224,.35), 4px 4px 0 var(--clay-bright);
+    transition:transform .18s ease, box-shadow .18s ease;
+    white-space:nowrap;
+  }
+  .wordmark:hover{transform:rotate(0deg) scale(1.03);box-shadow:inset 0 0 0 2px var(--ink), inset 0 0 0 4px rgba(247,239,224,.35), 6px 6px 0 var(--clay-bright)}
+  .wordmark:active{transform:scale(.97)}
+  nav.main{margin-left:auto}
+  nav.main ul{list-style:none;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  nav.main a{
+    text-decoration:none;text-transform:uppercase;
+    font-size:.72rem;font-weight:700;letter-spacing:.16em;color:var(--ink);
+    padding:9px 10px;border-radius:999px;
+    transition:background .15s ease,color .15s ease,transform .15s ease;
+  }
+  nav.main a:hover{text-decoration:underline wavy var(--clay-bright) 2px;text-underline-offset:5px;transform:translateY(-1px)}
+  nav.main a:active{transform:scale(.95)}
+
+  /* ---------- Buttons: pill + circle mix, playful scale ---------- */
+  .btn{
+    font-family:inherit;font-weight:700;cursor:pointer;text-decoration:none;
+    display:inline-flex;align-items:center;justify-content:center;text-align:center;
+    transition:transform .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease;
+  }
+  .btn-book{
+    background:var(--paper);color:var(--ink);
+    border:2.5px solid var(--ink);border-radius:999px;
+    padding:9px 18px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;
+    box-shadow:3px 3px 0 var(--ink);white-space:nowrap;
+  }
+  .btn-book:hover{background:var(--kraft);transform:scale(1.06) rotate(-1deg);box-shadow:4px 5px 0 var(--ink)}
+  .btn-book:active{transform:scale(.96);box-shadow:1px 1px 0 var(--ink)}
+  .btn-primary{
+    background:var(--clay);color:#fff;border:2.5px solid var(--ink);
+    border-radius:999px;padding:16px 32px;font-size:1rem;
+    box-shadow:5px 5px 0 var(--ink);
+  }
+  .btn-primary:hover{background:var(--clay-bright);transform:scale(1.06) rotate(-1deg);box-shadow:6px 7px 0 var(--ink)}
+  .btn-primary:active{transform:scale(.96) rotate(0deg);box-shadow:2px 2px 0 var(--ink)}
+  .btn-circle{
+    width:124px;height:124px;flex:0 0 auto;border-radius:50%;
+    background:var(--kraft);color:var(--ink);
+    border:2.5px dashed var(--ink);outline:5px solid var(--paper);outline-offset:-9px;
+    font-size:.92rem;line-height:1.3;padding:14px;
+    box-shadow:4px 5px 0 var(--clay);
+  }
+  .btn-circle:hover{background:var(--paper);transform:scale(1.09) rotate(2deg);box-shadow:5px 6px 0 var(--clay)}
+  .btn-circle:active{transform:scale(.94);box-shadow:2px 2px 0 var(--clay)}
+  .btn:disabled,.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);
+    align-items:center;
+    padding:clamp(34px,6vw,72px) clamp(18px,5vw,56px) 118px;
+    max-width:1240px;margin:0 auto;
+  }
+  .eyebrow{
+    display:inline-block;text-transform:uppercase;letter-spacing:.22em;
+    font-size:.7rem;font-weight:700;color:var(--clay);
+    border:2px solid var(--clay);border-radius:999px;padding:6px 14px;
+    transform:rotate(-1.5deg);background:rgba(255,250,240,.7);
+  }
+  h1,h2,h3{font-family:Verdana,Geneva,Tahoma,sans-serif;color:var(--ink);line-height:1.18;letter-spacing:-.015em;font-weight:700}
+  h1{font-size:clamp(2.1rem,5.2vw,3.55rem);margin:20px 0 18px;max-width:12ch}
+  h1::after{content:"";display:block;width:88px;height:6px;margin-top:18px;border-radius:99px;background:repeating-linear-gradient(90deg,var(--clay) 0 14px,var(--ochre) 14px 28px)}
+  .lead{font-size:clamp(1rem,1.6vw,1.16rem);max-width:44ch;color:var(--ink-soft)}
+  .hero-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:30px}
+  .hero-photo{position:relative}
+  .hero-photo .tape{position:absolute;width:104px;height:30px;background:rgba(216,196,156,.85);border-left:2px dashed rgba(23,19,16,.35);border-right:2px dashed rgba(23,19,16,.35);z-index:3}
+  .hero-photo .tape-l{top:-13px;left:34px;transform:rotate(-6deg)}
+  .hero-photo .tape-r{top:-11px;right:38px;transform:rotate(5deg)}
+  .hero-main{
+    width:100%;height:clamp(300px,44vw,480px);object-fit:cover;
+    border:3px solid var(--ink);border-radius:30px 8px 30px 8px;
+    box-shadow:12px 12px 0 var(--clay-bright), 22px 22px 0 var(--kraft-deep);
+  }
+  .hero-inset{
+    position:absolute;left:-26px;bottom:-34px;width:168px;height:168px;object-fit:cover;
+    border-radius:50%;border:4px solid var(--paper);
+    box-shadow:0 0 0 2.5px var(--ink), 5px 6px 0 rgba(23,19,16,.35);
+    transform:rotate(-4deg);z-index:2;
+  }
+
+  /* ---------- Feature cards overlapping the hero photo ---------- */
+  .features{
+    position:relative;z-index:4;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+    max-width:1240px;margin:-86px auto 0;
+    padding:0 clamp(18px,5vw,56px);
+  }
+  .card{
+    position:relative;background:var(--paper);
+    border:2.5px solid var(--ink);border-radius:24px 7px 24px 7px;
+    padding:30px 26px 26px;
+    box-shadow:6px 7px 0 rgba(23,19,16,.9);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .card::before{
+    content:"";position:absolute;inset:8px;border:2px dashed rgba(143,61,26,.45);
+    border-radius:17px 5px 17px 5px;pointer-events:none;
+  }
+  .card:nth-child(1){transform:rotate(-1.1deg)}
+  .card:nth-child(2){transform:rotate(.8deg) translateY(6px)}
+  .card:nth-child(3){transform:rotate(-.7deg)}
+  .card:hover{transform:rotate(0deg) translateY(-4px) scale(1.015);box-shadow:8px 11px 0 rgba(23,19,16,.9)}
+  .card .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:44px;height:44px;border-radius:50% 46% 52% 48%;
+    background:var(--clay);color:#fff;border:2px solid var(--ink);
+    font-weight:700;font-size:.95rem;margin-bottom:16px;transform:rotate(-5deg);
+  }
+  .card:nth-child(2) .num{background:var(--olive);border-radius:46% 52% 48% 50%;transform:rotate(4deg)}
+  .card:nth-child(3) .num{background:var(--ochre);border-radius:52% 48% 50% 46%}
+  .card h2{font-size:1.22rem;margin-bottom:9px}
+  .card p{font-size:.95rem}
+
+  /* ---------- Pricing: hand-cut tickets ---------- */
+  .pricing{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch;
+    max-width:1240px;margin:0 auto;padding:64px clamp(18px,5vw,56px) 8px;
+  }
+  .ticket{
+    background:var(--paper);border:2.5px solid var(--ink);
+    border-radius:26px 26px 26px 6px;padding:0 0 26px;overflow:hidden;
+    display:flex;flex-direction:column;
+    box-shadow:5px 6px 0 var(--kraft-deep);
+    transition:transform .18s ease;
+  }
+  .ticket:hover{transform:translateY(-4px) rotate(-.4deg)}
+  .ticket.featured{box-shadow:7px 8px 0 var(--clay-bright);border-radius:26px 6px 26px 26px}
+  .ticket img{width:100%;height:118px;object-fit:cover;border-bottom:2.5px solid var(--ink);filter:sepia(.18) saturate(.92)}
+  .ticket-body{padding:20px 24px 0;display:flex;flex-direction:column;gap:7px}
+  .ticket h3{font-size:1.05rem;text-transform:uppercase;letter-spacing:.08em}
+  .price{font-size:2rem;font-weight:700;color:var(--clay);line-height:1.1}
+  .ticket p{font-size:.92rem}
+  .ticket .rule{border:0;border-top:2px dashed var(--clay-bright);margin:6px 24px 0}
+
+  /* ---------- Form ---------- */
+  .contact{
+    max-width:1240px;margin:0 auto;padding:58px clamp(18px,5vw,56px) 10px;
+    display:grid;grid-template-columns:.85fr 1.15fr;gap:30px;align-items:start;
+  }
+  .contact-photo{
+    width:100%;height:100%;min-height:340px;object-fit:cover;
+    border:3px solid var(--ink);border-radius:8px 30px 8px 30px;
+    box-shadow:-9px 9px 0 var(--kraft-deep);transform:rotate(-1deg);
+  }
+  .form-card{
+    background:var(--paper);border:2.5px solid var(--ink);border-radius:28px 8px 28px 8px;
+    padding:clamp(24px,3.5vw,38px);box-shadow:7px 8px 0 var(--ink);position:relative;
+  }
+  .form-card::before{content:"";position:absolute;inset:8px;border:2px dashed rgba(143,61,26,.4);border-radius:21px 5px 21px 5px;pointer-events:none}
+  .form-card h2{font-size:clamp(1.45rem,2.6vw,1.9rem);margin-bottom:22px}
+  form{display:grid;gap:18px;position:relative}
+  .field label{display:block;font-size:.74rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);margin-bottom:7px}
+  .field input[type="text"],.field input[type="email"],.field select{
+    width:100%;font-family:inherit;font-size:1rem;color:var(--ink);
+    background:var(--cream);border:2px solid var(--kraft-deep);border-radius:14px 5px 14px 5px;
+    padding:13px 15px;transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .field select{appearance:none;-webkit-appearance:none;cursor:pointer;
+    background-image:linear-gradient(45deg,transparent 49%,var(--clay) 50%),linear-gradient(135deg,var(--clay) 50%,transparent 49%);
+    background-position:calc(100% - 22px) 55%,calc(100% - 15px) 55%;background-size:7px 7px;background-repeat:no-repeat;padding-right:42px}
+  .field input:hover,.field select:hover{border-color:var(--clay-bright)}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--ink);background:#fff;box-shadow:3px 3px 0 var(--clay-bright)}
+  .field input:focus-visible,.field select:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+  .check{display:flex;align-items:center;gap:12px;font-size:.95rem;color:var(--ink-soft);cursor:pointer;padding:4px 0}
+  .check input{
+    appearance:none;-webkit-appearance:none;flex:0 0 auto;width:28px;height:28px;border-radius:50%;
+    border:2.5px solid var(--ink);background:var(--cream);cursor:pointer;position:relative;
+    transition:background .15s ease, transform .15s ease;
+  }
+  .check input:hover{transform:scale(1.12)}
+  .check input:checked{background:var(--clay);box-shadow:inset 0 0 0 5px var(--cream)}
+  .check input:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+  .btn-submit{
+    justify-self:start;background:var(--ink);color:#fff8ec;border:2.5px solid var(--ink);
+    border-radius:999px;padding:14px 34px;font-size:1rem;box-shadow:4px 4px 0 var(--clay-bright);
+  }
+  .btn-submit:hover{background:var(--clay);transform:scale(1.05) rotate(-1deg);box-shadow:5px 6px 0 var(--ink)}
+  .btn-submit:active{transform:scale(.96);box-shadow:2px 2px 0 var(--ink)}
+
+  /* ---------- Table: artisan ledger ---------- */
+  .ledger{max-width:1240px;margin:0 auto;padding:56px clamp(18px,5vw,56px) 70px}
+  .ledger h2{font-size:clamp(1.45rem,2.6vw,1.9rem);margin-bottom:20px;display:flex;align-items:center;gap:14px}
+  .ledger h2::after{content:"";flex:1;border-top:3px dashed var(--clay-bright)}
+  .table-wrap{overflow-x:auto;border:2.5px solid var(--ink);border-radius:20px 6px 20px 6px;background:var(--paper);box-shadow:6px 7px 0 var(--kraft-deep)}
+  table{width:100%;border-collapse:collapse;min-width:520px;font-size:.96rem}
+  th{
+    text-align:left;text-transform:uppercase;letter-spacing:.13em;font-size:.72rem;color:#fff8ec;
+    background:var(--ink);padding:14px 20px;border-bottom:3px solid var(--clay-bright);
+  }
+  td{padding:16px 20px;color:var(--ink-soft);border-bottom:2px dashed var(--kraft-deep);vertical-align:middle}
+  tbody tr:nth-child(even){background:rgba(233,220,194,.55)}
+  tbody tr:hover{background:rgba(184,92,56,.12)}
+  tbody tr:last-child td{border-bottom:0}
+  td:first-child{font-weight:700;color:var(--ink)}
+  .status{display:inline-block;padding:5px 14px;border-radius:999px;font-size:.78rem;font-weight:700;border:2px solid var(--ink);white-space:nowrap}
+  .status.done{background:var(--olive);color:#fff}
+  .status.prog{background:#f3d9a4;color:var(--ink);border-radius:999px 999px 999px 6px}
+
+  /* ---------- Footer: black block system ---------- */
+  footer{
+    background:var(--ink);color:var(--cream);
+    border-top:6px dashed var(--clay-bright);
+    padding:38px clamp(18px,5vw,56px) 42px;
+    display:flex;flex-wrap:wrap;gap:18px 34px;align-items:center;justify-content:space-between;
+  }
+  footer .foot-brand{
+    background:var(--cream);color:var(--ink);font-weight:700;
+    padding:10px 18px;border-radius:5px 15px 5px 15px;transform:rotate(-1deg);
+    box-shadow:4px 4px 0 var(--clay-bright);
+  }
+  footer p{font-size:.92rem}
+  footer .hours{letter-spacing:.04em}
+
+  /* ---------- Showcase motion layer (v2) ---------- */
+  html,body{overflow-x:hidden}
+  @keyframes artisanmarketplaceRightDriftIn{
+    from{opacity:0;transform:translateX(33px) rotate(var(--drift-rot,0deg)) translateY(var(--drift-y,0px))}
+    to{opacity:1;transform:translateX(0) rotate(var(--drift-rot,0deg)) translateY(var(--drift-y,0px))}
+  }
+  @keyframes artisanSideGradientDrift{
+    from{transform:translateX(0)}
+    to{transform:translateX(6px)}
+  }
+  body::after{
+    content:"";position:fixed;top:0;right:0;width:8px;height:100%;
+    background:linear-gradient(180deg,var(--clay-bright) 0%,var(--ochre) 48%,var(--kraft-deep) 100%);
+    opacity:.55;pointer-events:none;z-index:20;
+    animation:artisanSideGradientDrift 8s ease-in-out infinite alternate;
+    will-change:transform;
+  }
+  .topbar,.hero-photo,.hero-actions,.hero-copy .lead,.hero-copy h1,.eyebrow{
+    animation:artisanmarketplaceRightDriftIn 723ms cubic-bezier(0.34,1.3,0.64,1) backwards;
+  }
+  .hero-photo{animation-delay:0ms;will-change:transform}
+  .hero-actions{animation-delay:53ms}
+  .hero-copy .lead{animation-delay:106ms}
+  .hero-copy h1{animation-delay:159ms}
+  .eyebrow{--drift-rot:-1.5deg;animation-delay:212ms}
+  .topbar{animation-delay:265ms}
+  .drift-ready{opacity:0}
+  .drift-ready.drift-in{
+    opacity:1;
+    animation:artisanmarketplaceRightDriftIn 723ms cubic-bezier(0.34,1.3,0.64,1) backwards;
+  }
+  .card{--drift-rot:0deg;--drift-y:0px;z-index:0;isolation:isolate}
+  .card:nth-child(1){--drift-rot:-1.1deg}
+  .card:nth-child(2){--drift-rot:.8deg;--drift-y:6px}
+  .card:nth-child(3){--drift-rot:-.7deg}
+  .features .card.drift-in:nth-child(3){animation-delay:0ms}
+  .features .card.drift-in:nth-child(2){animation-delay:53ms}
+  .features .card.drift-in:nth-child(1){animation-delay:106ms}
+  .pricing .ticket.drift-in:nth-child(4){animation-delay:0ms}
+  .pricing .ticket.drift-in:nth-child(3){animation-delay:53ms}
+  .pricing .ticket.drift-in:nth-child(2){animation-delay:106ms}
+  .contact .form-card.drift-in{animation-delay:0ms}
+  .contact .contact-photo.drift-in{--drift-rot:-1deg;animation-delay:53ms}
+  .card::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+    box-shadow:10px 11px 0 rgba(23,19,16,.9);
+    opacity:0;transform:translateX(14px);
+    transition:transform .28s cubic-bezier(0.34,1.3,0.64,1),opacity .28s ease;
+  }
+  .card:hover::after{opacity:1;transform:translateX(0)}
+  .btn-primary::after,.btn-submit::after,.btn-book::after{
+    content:"\2192";display:inline-block;margin-left:10px;
+    transform:translateX(-2px);
+    transition:transform .18s cubic-bezier(0.34,1.3,0.64,1);
+  }
+  .btn-primary:hover::after,.btn-submit:hover::after,.btn-book:hover::after{transform:translateX(4px)}
+  .btn-primary:active::after,.btn-submit:active::after,.btn-book:active::after{transform:translateX(2px)}
+  .btn-primary:active,.btn-submit:active,.btn-book:active,.btn-circle:active{transition:transform .08s ease,background .18s ease,color .18s ease,box-shadow .08s ease}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .drift-ready{opacity:1!important}
+    .drift-ready.drift-in{opacity:1!important}
+  }
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;padding-bottom:26px}
+    .hero-photo{max-width:560px}
+    .features{grid-template-columns:1fr;margin-top:26px}
+    .pricing{grid-template-columns:1fr}
+    .contact{grid-template-columns:1fr}
+    .contact-photo{min-height:220px;max-height:300px}
+    nav.main{margin-left:0}
+  }
+  @media (max-width:560px){
+    .topbar{gap:14px;padding:14px 16px 12px}
+    .wordmark{font-size:.92rem}
+    nav.main ul{gap:2px}
+    nav.main a{font-size:.66rem;padding:8px 7px;letter-spacing:.11em}
+    .btn-book{margin-left:auto}
+    h1{font-size:2.05rem}
+    .hero-actions{gap:16px}
+    .btn-circle{width:110px;height:110px;font-size:.85rem}
+    .hero-inset{width:118px;height:118px;left:-6px;bottom:-22px;position:absolute}
+    .hero-main{box-shadow:7px 7px 0 var(--clay-bright),13px 13px 0 var(--kraft-deep)}
+    .card:nth-child(2){transform:rotate(.8deg);--drift-y:0px}
+    footer{justify-content:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="wordmark" href="#">Hearthlight Studio</a>
+  <nav class="main" aria-label="Primary">
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="btn btn-book" href="#contact">Book a consult</a>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Interior design studio</p>
+      <h1>Rooms that feel like morning light.</h1>
+      <p class="lead">We design calm, practical homes for busy families, from first sketch to final shelf.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact">Start a project</a>
+        <a class="btn btn-circle" href="#work">See our work</a>
+      </div>
+    </div>
+    <figure class="hero-photo">
+      <span class="tape tape-l" aria-hidden="true"></span>
+      <span class="tape tape-r" aria-hidden="true"></span>
+      <img class="hero-main" src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?q=80&amp;w=1600&amp;auto=format&amp;fit=crop" alt="Sunlit living room with a handmade armchair, woven textiles and warm morning light through a window" width="1600" height="1067">
+      <img class="hero-inset" src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?q=80&amp;w=800&amp;auto=format&amp;fit=crop" alt="Hands shaping wet clay on a pottery wheel in an artisan workshop" width="800" height="800">
+    </figure>
+  </section>
+
+  <section class="features" id="services" aria-label="Services">
+    <article class="card" data-drift>
+      <span class="num" aria-hidden="true">01</span>
+      <h2>Space planning</h2>
+      <p>Layouts that fit how you actually live, not how a catalog imagines it.</p>
+    </article>
+    <article class="card" data-drift>
+      <span class="num" aria-hidden="true">02</span>
+      <h2>Natural materials</h2>
+      <p>Wood, linen, stone and clay, chosen to age well and clean easily.</p>
+    </article>
+    <article class="card" data-drift>
+      <span class="num" aria-hidden="true">03</span>
+      <h2>Lighting design</h2>
+      <p>Warm, layered light for early mornings and long evenings.</p>
+    </article>
+  </section>
+
+  <section class="pricing" id="about" aria-label="Pricing">
+    <h2 class="sr-only">Pricing</h2>
+    <article class="ticket" data-drift>
+      <div class="ticket-body">
+        <h3>Refresh</h3>
+        <p class="price">$450</p>
+        <p>One room, paint, textiles and a new layout.</p>
+      </div>
+      <hr class="rule">
+    </article>
+    <article class="ticket featured" data-drift>
+      <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Handmade wooden dining table set with ceramic bowls in a warm, calm dining room" width="1200" height="800">
+      <div class="ticket-body">
+        <h3>Whole home</h3>
+        <p class="price">$2,400</p>
+        <p>Every room, start to finish, one calm plan.</p>
+      </div>
+      <hr class="rule">
+    </article>
+    <article class="ticket" data-drift>
+      <div class="ticket-body">
+        <h3>Consult</h3>
+        <p class="price">$95</p>
+        <p>One hour, your questions, a written action list.</p>
+      </div>
+      <hr class="rule">
+    </article>
+  </section>
+
+  <section class="contact" id="contact">
+    <img class="contact-photo" data-drift src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Handmade wooden dining table set with ceramic bowls in a warm, calm dining room" width="1200" height="800">
+    <div class="form-card" data-drift>
+      <h2>Tell us about your project</h2>
+      <form action="#" method="post">
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="type">Project type</label>
+          <select id="type" name="type">
+            <option>One room</option>
+            <option>Whole home</option>
+            <option>Consult</option>
+          </select>
+        </div>
+        <label class="check">
+          <input type="checkbox" name="flexible">
+          <span>I have a flexible timeline</span>
+        </label>
+        <button class="btn btn-submit" type="submit">Send enquiry</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="ledger" id="work">
+    <h2 data-drift>Recent projects</h2>
+    <div class="table-wrap" data-drift>
+      <table>
+        <thead>
+          <tr><th scope="col">Project</th><th scope="col">Designer</th><th scope="col">Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Maple Street Kitchen</td><td>Ada</td><td><span class="status done">Complete</span></td></tr>
+          <tr><td>Hillcrest Reading Nook</td><td>Ada</td><td><span class="status prog">In progress</span></td></tr>
+          <tr><td>Sunrise Porch</td><td>Norman</td><td><span class="status done">Complete</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer data-drift>
+  <p class="foot-brand">Hearthlight Studio, Ada, Oklahoma</p>
+  <p class="hours">Open Monday to Friday, 9 to 5.</p>
+</footer>
+<script>
+(function(){var els=document.querySelectorAll('[data-drift]');els.forEach(function(el){el.classList.add('drift-ready')});if(!('IntersectionObserver'in window)){els.forEach(function(el){el.classList.add('drift-in')});return}var io=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('drift-in');io.unobserve(entry.target)}})},{threshold:.12,rootMargin:'0px 0px -8% 0px'});els.forEach(function(el){io.observe(el)})})();
+</script>
+</body>
+</html>

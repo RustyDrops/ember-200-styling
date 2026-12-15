@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearthlight Studio — Technical Documentation</title>
+<style>
+:root{
+  --paper:#f7f6f1;
+  --sheet:#fffefa;
+  --ink:#13222e;
+  --ink-2:#2d4353;
+  --muted:#43586a;
+  --line:#aebfca;
+  --line-soft:#cfdade;
+  --tonal:#dbe7ed;
+  --tonal-dark:#17384a;
+  --tonal-dark-hover:#0f2b3a;
+  --amber:#8a5200;
+  --amber-bright:#c47b12;
+  --focus:#8a5200;
+  --radius-btn:999px;
+  --sans:"Helvetica Neue",Arial,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --condensed:"Arial Narrow","Helvetica Neue Condensed",Arial,sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    linear-gradient(to right,rgba(19,34,46,.055) 1px,transparent 1px) 0 0/25% 100%,
+    var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:17px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--tonal);color:var(--ink)}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.sheet{
+  max-width:1180px;
+  margin:0 auto;
+  background:var(--sheet);
+  border-left:1.5px solid var(--line);
+  border-right:1.5px solid var(--line);
+  box-shadow:0 0 0 1px rgba(19,34,46,.04);
+}
+/* ---------- shared technical labels ---------- */
+.kicker{
+  font-family:var(--condensed);
+  font-size:.82rem;
+  font-weight:700;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--amber);
+}
+.sec-head{
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+  padding:14px 0 12px;
+  border-bottom:1.5px solid var(--ink);
+  margin-bottom:26px;
+}
+.sec-no{
+  font-family:var(--mono);
+  font-size:.8rem;
+  font-weight:700;
+  color:var(--sheet);
+  background:var(--ink);
+  padding:3px 8px;
+  letter-spacing:.06em;
+}
+.sec-head .kicker{color:var(--ink-2)}
+.sec-head .sec-note{
+  margin-left:auto;
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.025em;line-height:1.02;color:var(--ink)}
+h2{font-size:clamp(1.65rem,3vw,2.3rem);margin:0}
+h3{font-size:1.12rem;line-height:1.2;margin:0 0 8px}
+p{margin:0}
+section{padding:38px 40px 46px;border-bottom:1.5px solid var(--line)}
+/* ---------- header : split bar ---------- */
+.site-header{
+  position:relative;
+  display:flex;
+  align-items:stretch;
+  justify-content:space-between;
+  gap:20px;
+  border-bottom:2.5px solid var(--ink);
+  background:var(--sheet);
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:16px 20px 16px 40px;
+  text-decoration:none;
+  min-width:0;
+}
+.brand-mark{
+  flex:0 0 auto;
+  width:38px;height:38px;
+  border:1.5px solid var(--ink);
+  background:var(--tonal);
+  display:grid;place-items:center;
+  font-family:var(--mono);font-weight:700;font-size:1rem;color:var(--ink);
+  border-radius:10px;
+}
+.brand-name{font-weight:800;letter-spacing:-.02em;font-size:1.08rem;line-height:1.1;white-space:nowrap}
+.brand-sub{
+  display:block;
+  font-family:var(--condensed);font-size:.66rem;font-weight:700;
+  letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:2px;
+}
+.header-right{display:flex;align-items:stretch}
+.main-nav{display:flex;align-items:center}
+.main-nav a{
+  padding:0 16px;height:100%;
+  display:flex;align-items:center;
+  text-decoration:none;
+  font-family:var(--condensed);
+  font-size:.86rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-2);
+  border-left:1px solid var(--line-soft);
+}
+.main-nav a:hover{background:var(--tonal);color:var(--ink)}
+.main-nav a:active{background:var(--line-soft)}
+.header-cta{
+  display:flex;align-items:center;padding:12px 20px 12px 8px;
+}
+/* ---------- buttons : tonal filled, large radius ---------- */
+.btn{
+  appearance:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:var(--sans);font-size:.98rem;font-weight:700;letter-spacing:.01em;
+  line-height:1;
+  padding:15px 26px;
+  border-radius:var(--radius-btn);
+  border:1.5px solid var(--tonal-dark);
+  cursor:pointer;
+  text-decoration:none;
+  transition:background-color .16s ease,color .16s ease,border-color .16s ease,transform .08s ease;
+  white-space:nowrap;
+}
+.btn-primary{background:var(--tonal-dark);color:#fff}
+.btn-primary:hover{background:var(--tonal-dark-hover);border-color:var(--tonal-dark-hover)}
+.btn-primary:active{background:#081c28;border-color:#081c28;transform:translateY(1px)}
+.btn-secondary{background:var(--tonal);color:var(--ink);border-color:#7e9cae}
+.btn-secondary:hover{background:#c6dbe6;border-color:#5f859c}
+.btn-secondary:active{background:#aecddc;transform:translateY(1px)}
+.btn:disabled,.btn[disabled]{background:#e4e7e3;color:#66727a;border-color:#b9c2c2;cursor:not-allowed;transform:none;opacity:.75}
+.btn:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.header-cta .btn{padding:12px 20px;font-size:.92rem}
+/* ---------- hero ---------- */
+.hero{padding:0;border-bottom:1.5px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr}
+.hero-copy{
+  padding:46px 40px 44px;
+  border-right:1.5px solid var(--line);
+  display:flex;flex-direction:column;align-items:flex-start;gap:20px;
+  background:
+    linear-gradient(to bottom,rgba(19,34,46,.05) 1px,transparent 1px) 0 0/100% 56px,
+    var(--sheet);
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--condensed);font-size:.84rem;font-weight:700;
+  letter-spacing:.24em;text-transform:uppercase;color:var(--amber);
+}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--amber-bright)}
+.hero h1{font-size:clamp(2.5rem,5.2vw,3.9rem);margin:0;max-width:11ch;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--tonal-dark);box-shadow:inset 0 -.32em 0 var(--tonal)}
+.hero .lead{font-size:1.2rem;line-height:1.55;color:var(--ink-2);max-width:34rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.hero-meta{
+  margin-top:auto;padding-top:18px;width:100%;
+  border-top:1px dashed var(--line);
+  font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+  display:flex;flex-wrap:wrap;gap:8px 22px;
+}
+.hero-figure{margin:0;display:flex;flex-direction:column;background:var(--sheet);min-width:0}
+.hero-figure img{width:100%;height:100%;min-height:340px;object-fit:cover;flex:1}
+figcaption{
+  display:flex;justify-content:space-between;gap:12px;
+  padding:10px 16px;border-top:1.5px solid var(--ink);
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);
+  background:var(--tonal);
+}
+figcaption strong{color:var(--amber)}
+/* ---------- figure plates ---------- */
+.plates{padding-top:0;padding-bottom:0}
+.plates-grid{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line);margin-bottom:38px}
+.plates figure{margin:0;min-width:0;background:var(--sheet)}
+.plates figure:first-child{border-right:1.5px solid var(--line)}
+.plates img{width:100%;height:260px;object-fit:cover}
+/* ---------- cards ---------- */
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--ink);background:var(--sheet)}
+.card{padding:24px 24px 28px;min-width:0}
+.card + .card{border-left:1.5px solid var(--line)}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+.card-top .idx{font-weight:700;color:#fff;background:var(--ink);padding:3px 8px}
+.card p{color:var(--ink-2);font-size:.99rem}
+.card .rule{width:100%;height:1px;background:var(--line-soft);margin-top:20px;position:relative}
+.card .rule::after{content:"";position:absolute;left:0;top:-1px;width:42px;height:3px;background:var(--amber-bright)}
+/* ---------- pricing ---------- */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--ink)}
+.price-card{padding:26px 24px 28px;background:var(--sheet);display:flex;flex-direction:column;gap:10px;min-width:0}
+.price-card + .price-card{border-left:1.5px solid var(--line)}
+.price-card.featured{background:var(--tonal-dark);color:#fff}
+.price-card.featured h3,.price-card.featured .amount{color:#fff}
+.price-card.featured p,.price-card.featured .price-label{color:#dbe7ed}
+.price-label{font-family:var(--condensed);font-size:.8rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--amber)}
+.price-card.featured .price-label{color:#f2c078}
+.amount{font-size:2.35rem;font-weight:800;letter-spacing:-.03em;line-height:1;margin:4px 0 2px}
+.amount span{font-size:1rem;font-weight:600;letter-spacing:0;color:var(--muted)}
+.price-card.featured .amount span{color:#dbe7ed}
+.price-card p{color:var(--ink-2);font-size:.99rem}
+/* ---------- form ---------- */
+.form-layout{display:grid;grid-template-columns:.85fr 1.15fr;border:1.5px solid var(--ink)}
+.form-intro{padding:28px;background:var(--tonal);border-right:1.5px solid var(--line);min-width:0}
+.form-intro p{color:var(--ink-2);margin-top:12px;max-width:28ch}
+.form-intro .spec{
+  margin-top:24px;border-top:1px dashed #7e9cae;padding-top:14px;
+  font-family:var(--mono);font-size:.74rem;line-height:1.9;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);
+}
+form{padding:28px;display:grid;gap:18px;background:var(--sheet);min-width:0}
+.field{display:grid;gap:7px}
+.field label{
+  font-family:var(--condensed);font-size:.8rem;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--ink);
+}
+.field label .req{color:var(--amber)}
+input[type="text"],input[type="email"],select{
+  width:100%;min-width:0;
+  font:inherit;font-size:1rem;color:var(--ink);
+  background:#fff;
+  border:1.5px solid #7e9cae;
+  border-radius:12px;
+  padding:13px 15px;
+}
+input::placeholder{color:#647887}
+input:hover,select:hover{border-color:var(--ink-2)}
+input:focus,select:focus{border-color:var(--ink);outline:3px solid var(--tonal);outline-offset:1px}
+input:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 22px) 55%,calc(100% - 15px) 55%;background-size:7px 7px;background-repeat:no-repeat;padding-right:42px}
+.check{display:flex;align-items:flex-start;gap:11px;cursor:pointer;font-size:.99rem;color:var(--ink-2);padding:4px 0}
+.check input{
+  flex:0 0 auto;width:22px;height:22px;margin:1px 0 0;
+  accent-color:var(--tonal-dark);cursor:pointer;border-radius:6px;
+}
+.form-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:2px}
+.form-note{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+/* ---------- table ---------- */
+.table-wrap{border:1.5px solid var(--ink);overflow-x:auto;background:var(--sheet)}
+table{width:100%;border-collapse:collapse;min-width:520px;font-size:.99rem}
+caption{text-align:left;padding:0}
+thead th{
+  background:var(--ink);color:#fff;text-align:left;
+  font-family:var(--condensed);font-size:.8rem;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;
+  padding:13px 18px;border-right:1px solid #3a5265;
+}
+thead th:last-child{border-right:0}
+tbody td{padding:15px 18px;border-top:1px solid var(--line-soft);border-right:1px solid var(--line-soft);color:var(--ink-2);vertical-align:top}
+tbody td:last-child{border-right:0}
+tbody tr:nth-child(even){background:#f0f4f6}
+tbody tr:hover{background:var(--tonal)}
+tbody td:first-child{font-weight:700;color:var(--ink)}
+td .row-no{font-family:var(--mono);font-size:.74rem;color:var(--amber);font-weight:700;margin-right:10px}
+.pill{
+  display:inline-block;padding:4px 12px;border-radius:var(--radius-btn);
+  font-family:var(--condensed);font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  border:1.5px solid var(--tonal-dark);white-space:nowrap;
+}
+.pill-done{background:var(--tonal-dark);color:#fff}
+.pill-progress{background:#fff;color:var(--ink);border-color:var(--amber);color:var(--amber)}
+/* ---------- footer ---------- */
+.site-footer{background:var(--ink);color:#eef3f6;border-top:3px solid var(--amber-bright)}
+.footer-grid{
+  display:grid;grid-template-columns:1.2fr 1fr 1fr;
+}
+.footer-grid > div{padding:26px 28px;min-width:0}
+.footer-grid > div + div{border-left:1px solid #354d5f}
+.site-footer .brand-name{color:#fff}
+.site-footer .brand-sub{color:#b9cdd9}
+.site-footer p{color:#dbe7ed;font-size:.98rem}
+.footer-label{font-family:var(--condensed);font-size:.74rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#f2c078;margin-bottom:8px}
+.footer-base{
+  border-top:1px solid #354d5f;padding:13px 28px;
+  display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:#b9cdd9;
+}
+/* ---------- responsive ---------- */
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-copy{border-right:0;border-bottom:1.5px solid var(--line)}
+  .hero-figure img{min-height:0;height:320px}
+  .card-grid,.price-grid{grid-template-columns:1fr}
+  .card + .card,.price-card + .price-card{border-left:0;border-top:1.5px solid var(--line)}
+  .form-layout{grid-template-columns:1fr}
+  .form-intro{border-right:0;border-bottom:1.5px solid var(--line)}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-grid > div + div{border-left:0;border-top:1px solid #354d5f}
+  .plates-grid{grid-template-columns:1fr}
+  .plates figure:first-child{border-right:0;border-bottom:1.5px solid var(--line)}
+}
+@media (max-width:640px){
+  section{padding:30px 20px 36px}
+  .site-header{flex-direction:column;gap:0}
+  .brand{padding:16px 20px 12px}
+  .header-right{flex-direction:column;align-items:stretch;border-top:1px solid var(--line-soft)}
+  .main-nav{flex-wrap:wrap}
+  .main-nav a{flex:1 1 auto;justify-content:center;padding:13px 8px;border-left:0;border-top:1px solid var(--line-soft);font-size:.78rem}
+  .main-nav a + a{border-left:1px solid var(--line-soft)}
+  .header-cta{padding:12px 16px 16px}
+  .header-cta .btn{width:100%}
+  .hero-copy{padding:32px 20px 30px}
+  .hero h1{font-size:2.45rem}
+  .hero-actions .btn{width:100%}
+  .sec-head{flex-wrap:wrap}
+  .sec-head .sec-note{margin-left:0;width:100%}
+  form{padding:22px 18px}
+  .form-intro{padding:22px 18px}
+  .footer-grid > div{padding:22px 20px}
+  .footer-base{padding:13px 20px}
+  figcaption{flex-direction:column;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn{transition:none}
+}
+/* ---------- SHOWCASE MOTION LAYER ---------- */
+@keyframes technicaldocumentationWaveRiseIn{
+  from{opacity:0;transform:translateY(19px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes technicaldocumentationAccentBob{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-3px)}
+}
+/* Hero entrance: middle element first, neighbours delayed outward, 137ms step.
+   Max delay 274ms + 617ms = 891ms total, ending exactly at the static layout. */
+.hero .lead{animation:technicaldocumentationWaveRiseIn 617ms ease-out both;animation-delay:0ms}
+.hero h1,.hero-actions{animation:technicaldocumentationWaveRiseIn 617ms ease-out both;animation-delay:137ms}
+.eyebrow,.hero-meta,.hero-figure{animation:technicaldocumentationWaveRiseIn 617ms ease-out both;animation-delay:274ms}
+.hero-figure img{will-change:transform}
+/* Buttons / interactive focus + press (press states above are preserved and reinforced) */
+.btn:active{transform:translateY(1px)}
+.btn-primary:active,.btn-secondary:active{transform:translateY(1px)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,.check:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.main-nav a{transition:background-color .16s ease,color .16s ease,transform .08s ease}
+.main-nav a:active{transform:translateY(1px)}
+/* Scroll reveals: only present when the observer script adds .reveal (JS-off stays visible).
+   Reuses the same 19px / 617ms ease-out wave character, middle first. */
+.reveal{opacity:0;transform:translateY(19px)}
+.reveal.is-revealed{opacity:1;transform:translateY(0);transition:opacity 617ms ease-out,transform 617ms ease-out}
+/* Feature cards (services): middle first, neighbours at 137ms */
+.card-grid .card:nth-child(2){transition-delay:0ms}
+.card-grid .card:nth-child(1),.card-grid .card:nth-child(3){transition-delay:137ms}
+/* Pricing row after features: same wave, offset by one extra 137ms step */
+.price-grid .price-card:nth-child(2){transition-delay:274ms}
+.price-grid .price-card:nth-child(1),.price-grid .price-card:nth-child(3){transition-delay:411ms}
+.plates-grid figure:nth-child(1){transition-delay:0ms}
+.plates-grid figure:nth-child(2){transition-delay:137ms}
+.sec-head.reveal,.form-layout.reveal,.table-wrap.reveal{transition-delay:0ms}
+/* Group hover wave-lift: chips/cards lift sequentially outward from the middle via the delays above */
+.card,.price-card,.plates figure{transition:transform .35s ease-out,opacity 617ms ease-out}
+.card-grid:hover .card{transform:translateY(-4px)}
+.price-grid:hover .price-card{transform:translateY(-4px)}
+.plates-grid:hover figure{transform:translateY(-4px)}
+.pill{transition:transform .35s ease-out}
+tbody tr:nth-child(2) .pill{transition-delay:0ms}
+tbody tr:nth-child(1) .pill,tbody tr:nth-child(3) .pill{transition-delay:137ms}
+tbody:hover .pill{transform:translateY(-2px)}
+.card:active,.price-card:active{transform:translateY(-2px)}
+/* Signature ambient (exactly one): the hero-meta accent row bobs in staggered phases, 6s */
+.hero-meta span{display:inline-block;will-change:transform;animation:technicaldocumentationAccentBob 6s ease-in-out infinite}
+.hero-meta span:nth-child(1){animation-delay:0s}
+.hero-meta span:nth-child(2){animation-delay:-2s}
+.hero-meta span:nth-child(3){animation-delay:-4s}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero .lead,.hero h1,.hero-actions,.eyebrow,.hero-meta,.hero-figure,.hero-meta span{animation:none!important}
+  .reveal,.reveal.is-revealed{opacity:1!important;transform:none!important}
+  .card-grid:hover .card,.price-grid:hover .price-card,.plates-grid:hover figure,tbody:hover .pill{transform:none!important}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Hearthlight Studio home">
+      <span class="brand-mark" aria-hidden="true">H/</span>
+      <span>
+        <span class="brand-name">Hearthlight Studio</span>
+        <span class="brand-sub">Interior design · Ada, OK</span>
+      </span>
+    </a>
+    <div class="header-right">
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#">Home</a>
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-primary" href="#contact">Book a consult</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01 / Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Interior design studio</span>
+          <h1 id="hero-title">Rooms that feel like <em>morning light.</em></h1>
+          <p class="lead">We design calm, practical homes for busy families, from first sketch to final shelf.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Start a project</a>
+            <a class="btn btn-secondary" href="#work">See our work</a>
+          </div>
+          <div class="hero-meta" aria-hidden="true">
+            <span>Doc. HL-01</span>
+            <span>Rev. 2026</span>
+            <span>Scale — lived-in</span>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&amp;w=1600&amp;auto=format&amp;fit=crop" width="1200" height="900" alt="Sunlit living room with a modern armchair, side table and plants beside a large window" fetchpriority="high">
+          <figcaption><span><strong>Fig. 01</strong> — North-facing living room, morning</span><span>HL-01 / 001</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Figure plates -->
+    <section class="plates" aria-label="Project photographs">
+      <div class="plates-grid">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&amp;w=1400&amp;auto=format&amp;fit=crop" width="1000" height="700" loading="lazy" alt="Calm living room with a sofa, cushions and wood furniture arranged for family use">
+          <figcaption><span><strong>Fig. 02</strong> — Whole-home layout</span><span>HL-02 / 002</span></figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&amp;w=1400&amp;auto=format&amp;fit=crop" width="1000" height="700" loading="lazy" alt="Bright interior seating area with layered warm lighting and neutral textiles">
+          <figcaption><span><strong>Fig. 03</strong> — Lighting study</span><span>HL-03 / 003</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 02 / Services -->
+    <section id="services" aria-labelledby="services-title">
+      <div class="sec-head">
+        <span class="sec-no">02</span>
+        <span class="kicker">Services</span>
+        <span class="sec-note">Capabilities · 3 items</span>
+      </div>
+      <h2 id="services-title" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">Services</h2>
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-top"><span class="idx">2.1</span><span>PLAN</span></div>
+          <h3>Space planning</h3>
+          <p>Layouts that fit how you actually live, not how a catalog imagines it.</p>
+          <div class="rule" aria-hidden="true"></div>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="idx">2.2</span><span>MATERIAL</span></div>
+          <h3>Natural materials</h3>
+          <p>Wood, linen, stone and clay, chosen to age well and clean easily.</p>
+          <div class="rule" aria-hidden="true"></div>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="idx">2.3</span><span>LIGHT</span></div>
+          <h3>Lighting design</h3>
+          <p>Warm, layered light for early mornings and long evenings.</p>
+          <div class="rule" aria-hidden="true"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 / Pricing -->
+    <section id="about" aria-labelledby="pricing-title">
+      <div class="sec-head">
+        <span class="sec-no">03</span>
+        <span class="kicker">Pricing</span>
+        <span class="sec-note">Fixed scope · No surprises</span>
+      </div>
+      <h2 id="pricing-title" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">Pricing</h2>
+      <div class="price-grid">
+        <article class="price-card">
+          <span class="price-label">Refresh</span>
+          <div class="amount">$450</div>
+          <p>One room, paint, textiles and a new layout.</p>
+        </article>
+        <article class="price-card featured">
+          <span class="price-label">Whole home</span>
+          <div class="amount">$2,400</div>
+          <p>Every room, start to finish, one calm plan.</p>
+        </article>
+        <article class="price-card">
+          <span class="price-label">Consult</span>
+          <div class="amount">$95</div>
+          <p>One hour, your questions, a written action list.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 / Form -->
+    <section id="contact" aria-labelledby="form-title">
+      <div class="sec-head">
+        <span class="sec-no">04</span>
+        <span class="kicker">Enquiry</span>
+        <span class="sec-note">Response within 2 working days</span>
+      </div>
+      <div class="form-layout">
+        <div class="form-intro">
+          <h2 id="form-title">Tell us about your project</h2>
+          <p>Send the basics. We reply with next steps and a time to talk through the details.</p>
+          <div class="spec">
+            Form HL-04<br>
+            Fields — 04<br>
+            Timeline — flexible ok
+          </div>
+        </div>
+        <form action="#" method="post">
+          <div class="field">
+            <label for="name">Name <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="name" name="name" autocomplete="name" placeholder="Your name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+          <div class="field">
+            <label for="project-type">Project type</label>
+            <select id="project-type" name="project-type">
+              <option>One room</option>
+              <option>Whole home</option>
+              <option>Consult</option>
+            </select>
+          </div>
+          <label class="check" for="flexible">
+            <input type="checkbox" id="flexible" name="flexible">
+            <span>I have a flexible timeline</span>
+          </label>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Send enquiry</button>
+            <span class="form-note">HL-04 · Submit</span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 05 / Table -->
+    <section id="work" aria-labelledby="table-title">
+      <div class="sec-head">
+        <span class="sec-no">05</span>
+        <span class="kicker">Recent projects</span>
+        <span class="sec-note">Register · 3 entries</span>
+      </div>
+      <h2 id="table-title" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">Recent projects</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Project</th><th scope="col">Lead</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="row-no">5.1</span>Maple Street Kitchen</td>
+              <td>Ada</td>
+              <td><span class="pill pill-done">Complete</span></td>
+            </tr>
+            <tr>
+              <td><span class="row-no">5.2</span>Hillcrest Reading Nook</td>
+              <td>Ada</td>
+              <td><span class="pill pill-progress">In progress</span></td>
+            </tr>
+            <tr>
+              <td><span class="row-no">5.3</span>Sunrise Porch</td>
+              <td>Norman</td>
+              <td><span class="pill pill-done">Complete</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-label">Studio</div>
+        <span class="brand-name">Hearthlight Studio</span>
+        <span class="brand-sub">Interior design · Ada, OK</span>
+      </div>
+      <div>
+        <div class="footer-label">Find us</div>
+        <p>Hearthlight Studio, Ada, Oklahoma</p>
+      </div>
+      <div>
+        <div class="footer-label">Hours</div>
+        <p>Open Monday to Friday, 9 to 5.</p>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>HL-2026 · Technical documentation style</span>
+      <span>End of document</span>
+    </div>
+  </footer>
+
+</div>
+<script>
+(function(){
+  var targets=document.querySelectorAll('.sec-head,.plates-grid figure,.card-grid .card,.price-grid .price-card,.form-layout,.table-wrap');
+  targets.forEach(function(el){el.classList.add('reveal');});
+  if(!('IntersectionObserver' in window)){targets.forEach(function(el){el.classList.add('is-revealed');});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-revealed');io.unobserve(e.target);}});
+  },{threshold:0.15,rootMargin:'0px 0px -8% 0px'});
+  targets.forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>

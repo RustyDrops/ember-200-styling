@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearthlight Studio — Adventure Journal</title>
+<style>
+  :root{
+    --ink:#2b2118;
+    --ink-soft:#5a4a38;
+    --paper:#fff8ea;
+    --parchment:#f3e8cd;
+    --parchment-2:#eadfc2;
+    --olive:#33452e;
+    --olive-dark:#24331f;
+    --amber:#d97a1e;
+    --amber-dark:#b85f0e;
+    --rust:#a64b2a;
+    --gold:#e9b44c;
+    --line:#c9b48a;
+    --line-dark:#8a714d;
+    --cream:#fffdf6;
+    --shadow-soft:0 18px 35px rgba(43,33,24,.18);
+    --shadow-btn:0 8px 18px rgba(43,33,24,.28), inset 0 2px 0 rgba(255,255,255,.35);
+    --radius-pill:999px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background-color:var(--parchment);
+    background-image:
+      radial-gradient(ellipse 900px 500px at 12% -5%, rgba(233,180,76,.35), transparent 60%),
+      radial-gradient(circle at 88% 18%, rgba(51,69,46,.14), transparent 42%),
+      repeating-radial-gradient(circle at 18% 22%, transparent 0 46px, rgba(138,113,77,.10) 46px 47px, transparent 47px 96px),
+      repeating-radial-gradient(circle at 92% 74%, transparent 0 58px, rgba(138,113,77,.09) 58px 59px, transparent 59px 118px),
+      linear-gradient(180deg,#f6ecd2 0%,#f3e8cd 55%,#efe1c0 100%);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%}
+  a{text-decoration:none;color:inherit}
+  ::selection{background:var(--gold);color:var(--ink)}
+
+  .mono{
+    font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+  }
+
+  /* ---------- Buttons: fully rounded chunky pills, soft shadow ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+    font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    padding:1rem 1.9rem;border-radius:var(--radius-pill);
+    border:2px solid var(--ink);
+    cursor:pointer;white-space:nowrap;
+    box-shadow:var(--shadow-btn);
+    transition:transform .16s ease, box-shadow .16s ease, background-color .16s ease, color .16s ease;
+  }
+  .btn-primary{background:var(--olive);color:#fffdf4}
+  .btn-primary:hover{background:var(--olive-dark);transform:translateY(-2px);box-shadow:0 12px 24px rgba(43,33,24,.30), inset 0 2px 0 rgba(255,255,255,.3)}
+  .btn-primary:active{transform:translateY(2px);box-shadow:0 3px 8px rgba(43,33,24,.28), inset 0 2px 0 rgba(255,255,255,.2)}
+  .btn-secondary{background:var(--paper);color:var(--ink)}
+  .btn-secondary:hover{background:#fff;border-color:var(--ink);transform:translateY(-2px)}
+  .btn-secondary:active{transform:translateY(2px);box-shadow:0 3px 8px rgba(43,33,24,.22)}
+  .btn-amber{background:var(--amber);color:#fffaf0;border-color:#7a3f06}
+  .btn-amber:hover{background:var(--amber-dark);transform:translateY(-2px)}
+  .btn-amber:active{transform:translateY(2px)}
+  .btn:disabled,.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 2px 6px rgba(43,33,24,.18)}
+  .btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
+    outline:3px solid var(--amber);outline-offset:3px;
+  }
+
+  /* ---------- Header: split bar, logo left, links right, one block CTA ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    background:var(--ink);
+    border-bottom:4px solid var(--gold);
+    box-shadow:0 10px 26px rgba(43,33,24,.28);
+  }
+  .header-inner{
+    max-width:1180px;margin:0 auto;
+    display:flex;align-items:stretch;justify-content:space-between;gap:0;
+    padding:0 1.25rem;
+  }
+  .brand{
+    display:flex;align-items:center;gap:.8rem;
+    padding:.9rem 0;color:#fff8ea;flex-shrink:0;
+  }
+  .brand-mark{
+    width:44px;height:44px;flex-shrink:0;border-radius:50%;
+    background:var(--paper);color:var(--olive-dark);
+    border:2px solid var(--gold);
+    display:grid;place-items:center;
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:1.05rem;
+    box-shadow:inset 0 0 0 4px var(--paper), inset 0 0 0 5px var(--line-dark);
+    transform:rotate(-3deg);
+  }
+  .brand-text{line-height:1.15}
+  .brand-name{font-weight:800;font-size:1.06rem;letter-spacing:.01em;display:block}
+  .brand-sub{
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.62rem;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:block;margin-top:.15rem;
+  }
+  .nav-area{
+    display:flex;align-items:center;gap:1.6rem;
+    background:rgba(255,248,234,.06);
+    border-left:2px dashed rgba(233,180,76,.55);
+    padding:.7rem 0 .7rem 1.6rem;margin-left:1rem;
+  }
+  .main-nav{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+  .main-nav a{
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:#f3e8cd;padding:.4rem .1rem;position:relative;
+  }
+  .main-nav a::after{
+    content:"";position:absolute;left:0;right:100%;bottom:0;height:3px;
+    background:var(--gold);border-radius:99px;transition:right .2s ease;
+  }
+  .main-nav a:hover{color:#fff}
+  .main-nav a:hover::after{right:0}
+  .header-cta{padding:.72rem 1.45rem;font-size:.78rem}
+
+  /* ---------- Hero photo + journal panel ---------- */
+  .hero{position:relative;overflow:hidden;background:#2b2118}
+  .hero-photo{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;
+  }
+  .hero-shade{
+    position:absolute;inset:0;
+    background:
+      linear-gradient(90deg, rgba(36,51,31,.72) 0%, rgba(36,51,31,.38) 46%, rgba(43,33,24,.08) 72%),
+      linear-gradient(0deg, rgba(43,33,24,.45), transparent 42%);
+  }
+  .hero-inner{
+    position:relative;z-index:2;max-width:1180px;margin:0 auto;
+    padding:4.5rem 1.25rem 11rem;
+  }
+  .hero-panel{
+    max-width:620px;
+    background:rgba(255,248,234,.97);
+    border:2px solid var(--ink);
+    border-radius:18px;
+    padding:2.4rem 2.4rem 2.2rem;
+    box-shadow:10px 12px 0 rgba(36,51,31,.85), var(--shadow-soft);
+    position:relative;transform:rotate(-.4deg);
+  }
+  .hero-panel::before{
+    content:"EXPEDITION LOG · NO. 01";
+    position:absolute;top:-14px;right:22px;
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.66rem;font-weight:700;letter-spacing:.18em;
+    background:var(--gold);color:var(--ink);
+    border:2px solid var(--ink);border-radius:var(--radius-pill);
+    padding:.35rem .85rem;transform:rotate(2deg);
+    box-shadow:0 5px 12px rgba(43,33,24,.25);
+  }
+  .eyebrow{
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:.74rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--rust);display:flex;align-items:center;gap:.7rem;margin-bottom:1rem;
+  }
+  .eyebrow::before{content:"";width:34px;height:3px;background:var(--rust);border-radius:99px;flex-shrink:0}
+  .hero h1{
+    font-size:clamp(2.3rem,5.2vw,3.7rem);line-height:1.04;font-weight:900;letter-spacing:-.02em;
+    color:var(--ink);margin-bottom:1.05rem;
+  }
+  .hero h1 em{font-style:normal;color:var(--olive);box-shadow:inset 0 -10px 0 rgba(233,180,76,.65)}
+  .hero p{font-size:1.13rem;color:var(--ink-soft);max-width:34rem;margin-bottom:1.8rem}
+  .hero-actions{display:flex;gap:.9rem;flex-wrap:wrap;margin-bottom:1.5rem}
+  .hero-meta{
+    display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-soft);border-top:2px dashed var(--line);padding-top:1rem;
+  }
+  .hero-meta span::before{content:"✦ ";color:var(--amber)}
+
+  /* ---------- Feature cards overlapping the hero photo ---------- */
+  .features-wrap{max-width:1180px;margin:0 auto;padding:0 1.25rem;position:relative;z-index:5}
+  .feature-cards{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;
+    margin-top:-7.5rem;
+  }
+  .feature-card{
+    background:var(--cream);
+    border:2px solid var(--ink);border-radius:16px;overflow:hidden;
+    box-shadow:0 16px 30px rgba(43,33,24,.22);
+    display:flex;flex-direction:column;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .feature-card:hover{transform:translateY(-6px) rotate(-.3deg);box-shadow:0 24px 40px rgba(43,33,24,.26)}
+  .feature-card:nth-child(2){transform:rotate(.5deg)}
+  .feature-card:nth-child(2):hover{transform:translateY(-6px) rotate(.2deg)}
+  .feature-card:nth-child(3){transform:rotate(-.4deg)}
+  .feature-card:nth-child(3):hover{transform:translateY(-6px) rotate(-.1deg)}
+  .feature-card img{width:100%;height:168px;object-fit:cover;border-bottom:2px solid var(--ink)}
+  .feature-body{padding:1.5rem 1.5rem 1.7rem;position:relative;flex:1}
+  .feature-body::before{
+    content:"";position:absolute;top:0;left:1.5rem;right:1.5rem;height:0;
+    border-top:2px dashed var(--line);
+  }
+  .card-stamp{
+    display:inline-block;
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.68rem;font-weight:700;letter-spacing:.18em;
+    color:#fffdf4;background:var(--olive);
+    border:2px solid var(--ink);border-radius:var(--radius-pill);
+    padding:.3rem .8rem;margin-bottom:.85rem;transform:rotate(-1.5deg);
+  }
+  .feature-card:nth-child(2) .card-stamp{background:var(--rust)}
+  .feature-card:nth-child(3) .card-stamp{background:var(--amber);color:#fffaf0}
+  .feature-card h3{font-size:1.28rem;font-weight:800;line-height:1.25;margin-bottom:.5rem}
+  .feature-card p{color:var(--ink-soft);font-size:.99rem}
+
+  /* ---------- Sections ---------- */
+  .section{max-width:1180px;margin:0 auto;padding:4.5rem 1.25rem 0}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;margin-bottom:2rem}
+  .section-eyebrow{
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.72rem;font-weight:700;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--rust);margin-bottom:.5rem;display:block;
+  }
+  .section h2{font-size:clamp(1.8rem,3.4vw,2.5rem);font-weight:900;letter-spacing:-.015em;line-height:1.12}
+  .section-note{
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-soft);border:2px dashed var(--line-dark);border-radius:var(--radius-pill);
+    padding:.55rem 1.1rem;background:rgba(255,248,234,.7);
+  }
+
+  /* ---------- Pricing: expedition kit tiers ---------- */
+  .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;align-items:stretch}
+  .price-card{
+    background:var(--paper);border:2px solid var(--ink);border-radius:18px;
+    padding:2rem 1.7rem;box-shadow:7px 8px 0 rgba(138,113,77,.55);
+    display:flex;flex-direction:column;position:relative;
+  }
+  .price-card.featured{
+    background:var(--olive-dark);color:#f6ecd2;border-color:var(--ink);
+    box-shadow:7px 8px 0 var(--gold);transform:translateY(-10px);
+  }
+  .price-card.featured p{color:#e6d9b8}
+  .price-flag{
+    position:absolute;top:-15px;left:22px;
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.66rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    background:var(--amber);color:#fffaf0;border:2px solid var(--ink);border-radius:var(--radius-pill);
+    padding:.32rem .85rem;transform:rotate(-2deg);
+  }
+  .price-name{
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;font-weight:700;
+    letter-spacing:.2em;text-transform:uppercase;margin-bottom:.7rem;
+  }
+  .price-card:not(.featured) .price-name{color:var(--rust)}
+  .price-value{font-size:2.6rem;font-weight:900;line-height:1;letter-spacing:-.02em;margin-bottom:.8rem}
+  .price-card p{color:var(--ink-soft);font-size:1rem;flex:1;padding-bottom:1.4rem}
+  .price-card .btn{width:100%}
+
+  /* ---------- Form: field-log / permit form ---------- */
+  .form-shell{
+    display:grid;grid-template-columns:1fr 1.35fr;gap:2.5rem;align-items:start;
+    background:var(--cream);border:2px solid var(--ink);border-radius:20px;
+    padding:2.4rem;box-shadow:10px 10px 0 rgba(51,69,46,.85);
+    background-image:repeating-linear-gradient(0deg, transparent 0 31px, rgba(138,113,77,.12) 31px 32px);
+  }
+  .form-intro p{color:var(--ink-soft);margin-top:.8rem;max-width:22rem}
+  .form-intro img{
+    width:100%;height:210px;object-fit:cover;border-radius:12px;
+    border:2px solid var(--ink);margin-top:1.6rem;transform:rotate(-1deg);
+    box-shadow:0 12px 24px rgba(43,33,24,.2);
+  }
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}
+  .field{margin-bottom:1.35rem}
+  .field label,.check-label,.form-legend{
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);
+    display:block;margin-bottom:.5rem;
+  }
+  .field input[type="text"],.field input[type="email"],.field select{
+    width:100%;font:inherit;font-size:1rem;color:var(--ink);
+    background:#fffdf6;border:2px solid var(--line-dark);border-radius:12px;
+    padding:.9rem 1rem;box-shadow:inset 0 2px 5px rgba(43,33,24,.07);
+    transition:border-color .15s ease, box-shadow .15s ease;
+    appearance:none;-webkit-appearance:none;
+  }
+  .field select{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%232b2118' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.8rem;cursor:pointer;
+  }
+  .field input::placeholder{color:#9a8563}
+  .field input:hover,.field select:hover{border-color:var(--ink)}
+  .field input:focus,.field select:focus{border-color:var(--olive);box-shadow:0 0 0 4px rgba(217,122,30,.35);outline:none}
+  .check-field{
+    display:flex;align-items:center;gap:.85rem;
+    background:var(--parchment);border:2px dashed var(--line-dark);border-radius:var(--radius-pill);
+    padding:.85rem 1.2rem;margin-bottom:1.6rem;cursor:pointer;
+  }
+  .check-field input[type="checkbox"]{
+    width:24px;height:24px;flex-shrink:0;accent-color:var(--olive);cursor:pointer;
+    border-radius:6px;
+  }
+  .check-field .check-label{margin:0;cursor:pointer}
+  .form-actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+  .form-hint{
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.7rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--ink-soft);
+  }
+
+  /* ---------- Table: expedition logbook ---------- */
+  .table-shell{
+    border:2px solid var(--ink);border-radius:18px;overflow:hidden;
+    box-shadow:8px 8px 0 rgba(138,113,77,.55);background:var(--cream);
+  }
+  .table-scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;min-width:560px}
+  thead th{
+    background:var(--olive-dark);color:#f6ecd2;text-align:left;
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.74rem;font-weight:700;
+    letter-spacing:.18em;text-transform:uppercase;padding:1.05rem 1.4rem;
+    border-bottom:3px solid var(--gold);
+  }
+  tbody td{padding:1.1rem 1.4rem;border-bottom:2px dashed var(--line);color:var(--ink-soft);font-size:1rem;vertical-align:middle}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr{transition:background-color .15s ease}
+  tbody tr:hover{background:rgba(233,180,76,.16)}
+  tbody td:first-child{font-weight:800;color:var(--ink);font-size:1.05rem}
+  .status{
+    display:inline-flex;align-items:center;gap:.4rem;
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.7rem;font-weight:700;
+    letter-spacing:.12em;text-transform:uppercase;
+    border:2px solid var(--ink);border-radius:var(--radius-pill);padding:.35rem .9rem;white-space:nowrap;
+  }
+  .status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex-shrink:0}
+  .status-complete{background:#e7efdd;color:var(--olive-dark)}
+  .status-progress{background:#fdeeda;color:#7a3f06}
+
+  /* ---------- Footer: trailhead sign-off ---------- */
+  footer{
+    margin-top:5rem;background:var(--ink);color:#f3e8cd;
+    border-top:5px solid var(--gold);
+    background-image:repeating-radial-gradient(circle at 85% 0%, transparent 0 52px, rgba(233,180,76,.08) 52px 53px, transparent 53px 104px);
+  }
+  .footer-inner{
+    max-width:1180px;margin:0 auto;padding:3rem 1.25rem 2.2rem;
+    display:flex;justify-content:space-between;align-items:flex-start;gap:2rem;flex-wrap:wrap;
+  }
+  .footer-brand{font-weight:900;font-size:1.3rem;color:#fff8ea;letter-spacing:-.01em}
+  .footer-brand span{
+    display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.68rem;font-weight:700;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-top:.35rem;
+  }
+  .footer-meta{
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;letter-spacing:.1em;
+    text-transform:uppercase;color:#d9c99e;line-height:2;text-align:right;
+  }
+  .footer-meta strong{color:#fff8ea}
+  .footer-base{
+    max-width:1180px;margin:0 auto;padding:1.2rem 1.25rem 1.8rem;
+    border-top:2px dashed rgba(233,180,76,.45);
+    display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#b7a67e;
+  }
+
+  /* ---------- Showcase motion layer: pendulum drop-in ---------- */
+  body{overflow-x:clip}
+  @keyframes adventurejournalPendulumDropIn{
+    0%{opacity:0;transform:translateY(-35px) rotate(-6deg)}
+    55%{opacity:1;transform:translateY(0) rotate(6deg)}
+    75%{opacity:1;transform:translateY(0) rotate(-3deg)}
+    88%{opacity:1;transform:translateY(0) rotate(1deg)}
+    100%{opacity:1;transform:var(--aj-rest,none)}
+  }
+  @keyframes adventurejournalBadgeSwing{
+    0%{transform:rotate(0deg)}
+    25%{transform:rotate(2deg)}
+    50%{transform:rotate(4deg)}
+    75%{transform:rotate(2deg)}
+    100%{transform:rotate(0deg)}
+  }
+  .hero-panel{
+    --aj-rest:rotate(-.4deg);
+    transform-origin:top center;
+    animation:adventurejournalPendulumDropIn 620ms cubic-bezier(0.25,0.8,0.35,1) backwards;
+  }
+  .hero-panel::before{
+    transform-origin:top center;
+    will-change:transform;
+    animation:adventurejournalBadgeSwing 13s ease-in-out infinite;
+  }
+  .feature-card{
+    transform-origin:top center;
+    animation:adventurejournalPendulumDropIn 620ms cubic-bezier(0.25,0.8,0.35,1) backwards;
+  }
+  .feature-card:nth-child(1){--aj-rest:none;animation-delay:97ms}
+  .feature-card:nth-child(2){--aj-rest:rotate(.5deg);animation-delay:194ms}
+  .feature-card:nth-child(3){--aj-rest:rotate(-.4deg);animation-delay:291ms}
+  .btn:active{transform:translateY(2px)}
+  .btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,.check-field:focus-within{
+    outline:3px solid var(--amber);outline-offset:3px;
+  }
+  .card-stamp{transform-origin:top center;transition:transform .28s cubic-bezier(0.25,0.8,0.35,1)}
+  .feature-card:hover .card-stamp{transform:rotate(-1.5deg) rotate(3deg)}
+  .price-flag{transform-origin:top center;transition:transform .28s cubic-bezier(0.25,0.8,0.35,1)}
+  .price-card:hover .price-flag{transform:rotate(3deg)}
+  .brand-mark{transform-origin:top center;transition:transform .28s cubic-bezier(0.25,0.8,0.35,1)}
+  .brand:hover .brand-mark{transform:rotate(3deg)}
+  .motion-ready .reveal{
+    opacity:0;
+    transform:translateY(-35px) rotate(-6deg);
+    transform-origin:top center;
+  }
+  .motion-ready .reveal.is-visible{
+    opacity:1;
+    transform:var(--aj-rest,none);
+    animation:adventurejournalPendulumDropIn 620ms cubic-bezier(0.25,0.8,0.35,1) backwards;
+    animation-delay:var(--aj-delay,0ms);
+  }
+  .pricing-grid .reveal:nth-child(1){--aj-delay:0ms;--aj-rest:none}
+  .pricing-grid .reveal:nth-child(2){--aj-delay:97ms;--aj-rest:translateY(-10px)}
+  .pricing-grid .reveal:nth-child(3){--aj-delay:194ms;--aj-rest:none}
+  .section-head.reveal,.form-shell.reveal,.table-shell.reveal{--aj-rest:none}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:920px){
+    .feature-cards{grid-template-columns:1fr;margin-top:-6rem}
+    .feature-card img{height:190px}
+    .pricing-grid{grid-template-columns:1fr}
+    .price-card.featured{transform:none}
+    .pricing-grid .reveal:nth-child(2){--aj-rest:none}
+    .form-shell{grid-template-columns:1fr}
+    .form-intro img{height:170px}
+  }
+  @media (max-width:680px){
+    .header-inner{flex-wrap:wrap;padding:.4rem 1rem .9rem}
+    .brand{padding:.7rem 0 .4rem}
+    .nav-area{
+      width:100%;margin-left:0;padding:.9rem 0 0;border-left:none;border-top:2px dashed rgba(233,180,76,.55);
+      flex-wrap:wrap;gap:1rem;justify-content:space-between;
+    }
+    .main-nav{gap:1.1rem}
+    .header-cta{padding:.65rem 1.2rem}
+    .hero-inner{padding:3rem 1rem 9rem}
+    .hero-panel{padding:2rem 1.4rem 1.8rem;box-shadow:6px 8px 0 rgba(36,51,31,.85)}
+    .hero-panel::before{right:14px}
+    .hero-actions .btn{flex:1 1 100%}
+    .feature-cards{margin-top:-5rem}
+    .section{padding:3.2rem 1rem 0}
+    .form-shell{padding:1.6rem 1.2rem;box-shadow:6px 7px 0 rgba(51,69,46,.85)}
+    .field-row{grid-template-columns:1fr}
+    .footer-meta{text-align:left}
+    .footer-inner,.footer-base{padding-left:1rem;padding-right:1rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    html{scroll-behavior:auto}
+    .motion-ready .reveal,.motion-ready .reveal.is-visible,.reveal{
+      opacity:1 !important;
+      transform:var(--aj-rest,none) !important;
+      animation:none !important;
+    }
+    .hero-panel,.feature-card{opacity:1 !important;transform:var(--aj-rest,none) !important}
+    .hero-panel{transform:rotate(-.4deg) !important}
+    .feature-card:nth-child(1){transform:none !important}
+    .feature-card:nth-child(2){transform:rotate(.5deg) !important}
+    .feature-card:nth-child(3){transform:rotate(-.4deg) !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#home" aria-label="Hearthlight Studio home">
+      <span class="brand-mark" aria-hidden="true">H</span>
+      <span class="brand-text">
+        <span class="brand-name">Hearthlight Studio</span>
+        <span class="brand-sub">Interior Expedition Co.</span>
+      </span>
+    </a>
+    <div class="nav-area">
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#home">Home</a>
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-amber header-cta" href="#contact">Book a consult</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <img class="hero-photo" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&amp;w=2000&amp;auto=format&amp;fit=crop" alt="Explorer standing on a rocky mountain ridge above layered peaks at golden hour, tripod and pack beside him">
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-panel">
+        <p class="eyebrow">Interior design studio</p>
+        <h1>Rooms that feel like <em>morning light.</em></h1>
+        <p>We design calm, practical homes for busy families, from first sketch to final shelf.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Start a project</a>
+          <a class="btn btn-secondary" href="#work">See our work</a>
+        </div>
+        <div class="hero-meta" aria-label="Studio notes">
+          <span>Est. Ada, Oklahoma</span>
+          <span>35.14&deg; N / 96.68&deg; W</span>
+          <span>Now charting new rooms</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature cards overlapping hero -->
+  <div class="features-wrap" id="services">
+    <div class="feature-cards">
+      <article class="feature-card">
+        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Hands planning a route on a paper map with a compass on a wooden table">
+        <div class="feature-body">
+          <span class="card-stamp">Basecamp 01</span>
+          <h3>Space planning</h3>
+          <p>Layouts that fit how you actually live, not how a catalog imagines it.</p>
+        </div>
+      </article>
+      <article class="feature-card">
+        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Calm living corner with a linen-upholstered chair, wooden side table and warm natural light">
+        <div class="feature-body">
+          <span class="card-stamp">Basecamp 02</span>
+          <h3>Natural materials</h3>
+          <p>Wood, linen, stone and clay, chosen to age well and clean easily.</p>
+        </div>
+      </article>
+      <article class="feature-card">
+        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Sunlit living room with a sofa, cushions and layered warm lighting in natural tones">
+        <div class="feature-body">
+          <span class="card-stamp">Basecamp 03</span>
+          <h3>Lighting design</h3>
+          <p>Warm, layered light for early mornings and long evenings.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- Pricing -->
+  <section class="section" id="about" aria-labelledby="pricing-heading">
+    <div class="section-head reveal">
+      <div>
+        <span class="section-eyebrow">Expedition kits</span>
+        <h2 id="pricing-heading">Pick your route</h2>
+      </div>
+      <span class="section-note">No wrong turns &middot; Pause anytime</span>
+    </div>
+    <div class="pricing-grid">
+      <article class="price-card reveal">
+        <h3 class="price-name">Refresh</h3>
+        <p class="price-value">$450</p>
+        <p>One room, paint, textiles and a new layout.</p>
+        <a class="btn btn-secondary" href="#contact">Start a project</a>
+      </article>
+      <article class="price-card featured reveal">
+        <span class="price-flag">Most charted</span>
+        <h3 class="price-name">Whole home</h3>
+        <p class="price-value">$2,400</p>
+        <p>Every room, start to finish, one calm plan.</p>
+        <a class="btn btn-amber" href="#contact">Start a project</a>
+      </article>
+      <article class="price-card reveal">
+        <h3 class="price-name">Consult</h3>
+        <p class="price-value">$95</p>
+        <p>One hour, your questions, a written action list.</p>
+        <a class="btn btn-secondary" href="#contact">Start a project</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- Form -->
+  <section class="section" id="contact" aria-labelledby="form-heading">
+    <div class="form-shell reveal">
+      <div class="form-intro">
+        <span class="section-eyebrow">Field report</span>
+        <h2 id="form-heading">Tell us about your project</h2>
+        <p>Give us the lay of the land — rooms, timelines, and the way you want to live in them. We reply within two working days.</p>
+        <img src="https://images.unsplash.com/photo-1503220317375-aaad61436b1b?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Traveller with a backpack looking out over a valley of layered hills in morning light">
+      </div>
+      <form action="#" method="post">
+        <div class="field-row">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="e.g. June Alvarez" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="project-type">Project type</label>
+          <select id="project-type" name="project-type" required>
+            <option value="one-room">One room</option>
+            <option value="whole-home">Whole home</option>
+            <option value="consult">Consult</option>
+          </select>
+        </div>
+        <label class="check-field" for="timeline">
+          <input type="checkbox" id="timeline" name="timeline">
+          <span class="check-label">I have a flexible timeline</span>
+        </label>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Send enquiry</button>
+          <span class="form-hint">Trailhead &rarr; inbox, usually 2 days</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Table -->
+  <section class="section" id="work" aria-labelledby="table-heading">
+    <div class="section-head reveal">
+      <div>
+        <span class="section-eyebrow">Trail log</span>
+        <h2 id="table-heading">Recent projects</h2>
+      </div>
+      <span class="section-note">Stamped &amp; filed</span>
+    </div>
+    <div class="table-shell reveal">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">Project</th><th scope="col">Lead</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Maple Street Kitchen</td>
+              <td>Ada</td>
+              <td><span class="status status-complete">Complete</span></td>
+            </tr>
+            <tr>
+              <td>Hillcrest Reading Nook</td>
+              <td>Ada</td>
+              <td><span class="status status-progress">In progress</span></td>
+            </tr>
+            <tr>
+              <td>Sunrise Porch</td>
+              <td>Norman</td>
+              <td><span class="status status-complete">Complete</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <p class="footer-brand">Hearthlight Studio<span>Home, charted calmly</span></p>
+    </div>
+    <p class="footer-meta">
+      <strong>Hearthlight Studio, Ada, Oklahoma</strong><br>
+      Open Monday to Friday, 9 to 5.
+    </p>
+  </div>
+  <div class="footer-base">
+    <span>Surveyed with care &middot; Est. Ada, Oklahoma</span>
+    <span>Back to basecamp &uarr;</span>
+  </div>
+</footer>
+<script>
+document.documentElement.classList.add("motion-ready");
+var observer=new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){
+    if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}
+  });
+},{threshold:0.12,rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".reveal").forEach(function(el){observer.observe(el);});
+</script>
+</body>
+</html>

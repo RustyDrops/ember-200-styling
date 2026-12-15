@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearthlight Studio — Outdoor Equipment</title>
+<style>
+:root{
+  --forest:#1e3527; --forest2:#274434; --bark:#3b2a1c; --rust:#9c3f0e; --rust2:#c05a1e;
+  --amber:#e9a13b; --sand:#efe6d2; --canvas:#f7f1e3; --stone:#d8c9a8; --ink:#211a12;
+  --cream:#fffaf0; --line:#3b2a1c;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI","Trebuchet MS",Verdana,Geneva,sans-serif;
+  background:
+    repeating-linear-gradient(0deg,rgba(59,42,28,.045) 0 1px,transparent 1px 28px),
+    repeating-linear-gradient(90deg,rgba(59,42,28,.04) 0 1px,transparent 1px 28px),
+    var(--sand);
+  color:var(--ink); line-height:1.55; font-size:17px;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;box-shadow:0 0 0 6px var(--forest)}
+.wrap{width:min(1180px,92%);margin:0 auto}
+.eyebrow{
+  display:inline-block;background:var(--rust2);color:#fff;font-weight:800;letter-spacing:.16em;
+  text-transform:uppercase;font-size:.72rem;padding:.45rem .9rem;border:2px solid var(--bark);
+  border-radius:999px;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--bark);
+}
+/* HEADER — split bar: brand block / link block / block CTA */
+header.site{
+  display:flex;align-items:stretch;flex-wrap:wrap;position:sticky;top:0;z-index:20;
+  border-bottom:4px solid var(--bark);background:var(--bark);box-shadow:0 4px 0 rgba(30,53,39,.25);
+}
+.brand{
+  display:flex;align-items:center;gap:.7rem;background:var(--forest);color:var(--cream);
+  padding:.75rem 1.1rem .75rem 1.25rem;text-decoration:none;font-weight:800;font-size:1.05rem;letter-spacing:.01em;
+  border-right:3px dashed rgba(247,241,227,.55);
+}
+.brand-mark{
+  width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:var(--amber);border:2px solid #fff3d6;
+  display:grid;place-items:center;box-shadow:inset 0 0 0 3px rgba(59,42,28,.18);
+}
+.brand-mark svg{width:26px;height:26px}
+nav.main{margin-left:auto;display:flex;align-items:center}
+nav.main ul{display:flex;align-items:center;list-style:none;flex-wrap:wrap}
+nav.main a{
+  display:block;color:var(--cream);text-decoration:none;font-weight:700;font-size:.95rem;
+  padding:.65rem .95rem;border-radius:999px;margin:.25rem .1rem;border:2px solid transparent;
+  transition:transform .15s ease,background .15s ease,border-color .15s ease;
+}
+nav.main a:hover{background:var(--canvas);color:var(--forest);border-color:var(--amber);transform:scale(1.06) rotate(-1deg)}
+nav.main a:active{transform:scale(.96)}
+.cta-block{
+  display:flex;align-items:center;background:var(--rust);color:#fff;text-decoration:none;font-weight:800;
+  padding:.8rem 1.35rem;border-left:3px solid var(--bark);letter-spacing:.02em;text-transform:uppercase;font-size:.9rem;
+  transition:background .15s ease,transform .15s ease;
+}
+.cta-block:hover{background:var(--rust2);transform:scale(1.03)}
+.cta-block:active{transform:scale(.97)}
+/* BUTTONS — pill + circular-badge mix, playful scale */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.6rem;cursor:pointer;
+  font:inherit;font-weight:800;text-decoration:none;border:3px solid var(--bark);
+  padding:.85rem 1.7rem;border-radius:999px;box-shadow:5px 5px 0 var(--bark);
+  transition:transform .16s ease,box-shadow .16s ease,background .16s ease,color .16s ease;
+}
+.btn:hover{transform:scale(1.06) rotate(-1deg);box-shadow:7px 7px 0 var(--bark)}
+.btn:active{transform:scale(.95);box-shadow:2px 2px 0 var(--bark)}
+.btn:disabled,.btn.disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:3px 3px 0 var(--bark);border-style:dashed}
+.btn-primary{background:var(--rust);color:#fff;font-size:1.05rem}
+.btn-primary:hover{background:var(--rust2)}
+.btn-secondary{background:var(--cream);color:var(--forest);font-size:1rem}
+.btn-secondary:hover{background:var(--amber);color:var(--bark)}
+.btn .dot{
+  width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:var(--forest);color:var(--cream);
+  display:grid;place-items:center;font-size:1rem;border:2px solid var(--bark);line-height:1;
+}
+.btn-secondary:hover .dot{background:var(--rust);color:#fff}
+/* HERO — split screen, contrasting halves */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;border-bottom:5px solid var(--bark);background:var(--forest)}
+.hero-copy{
+  position:relative;color:var(--cream);padding:clamp(2.2rem,6vw,4.5rem) clamp(1.4rem,5vw,4rem);
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1.15rem;
+}
+.hero-copy::after{
+  content:"";position:absolute;inset:14px;border:2px dashed rgba(247,241,227,.45);border-radius:18px;pointer-events:none;
+}
+.hero h1{
+  font-family:"Trebuchet MS","Segoe UI",Verdana,sans-serif;font-size:clamp(2.4rem,5.2vw,4.2rem);
+  line-height:1.04;letter-spacing:-.015em;font-weight:900;max-width:11ch;
+}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero p{font-size:clamp(1.02rem,1.6vw,1.22rem);max-width:42ch;color:#f3e9d2}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;position:relative;z-index:1}
+.hero-media{position:relative;min-height:340px;border-left:5px solid var(--bark)}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.08) contrast(1.05)}
+.hero-media::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 55%,rgba(20,32,23,.55));pointer-events:none;
+}
+.patch{
+  position:absolute;z-index:2;right:1.2rem;bottom:1.2rem;width:104px;height:104px;border-radius:50%;
+  background:var(--rust2);color:#fff;border:3px solid var(--bark);box-shadow:5px 5px 0 var(--bark);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  font-weight:900;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:.8rem;transform:rotate(6deg);
+  outline:2px dashed rgba(255,255,255,.7);outline-offset:-9px;
+}
+.patch b{font-size:1.35rem;letter-spacing:0;text-transform:none}
+/* generic section patch heading */
+section{padding:clamp(2.6rem,6vw,4.5rem) 0}
+.sec-head{display:flex;align-items:center;gap:1rem;margin-bottom:1.8rem;flex-wrap:wrap}
+.sec-head h2{font-family:"Trebuchet MS","Segoe UI",sans-serif;font-size:clamp(1.7rem,3vw,2.4rem);color:var(--forest);line-height:1.1}
+.sec-head .rule{flex:1;min-width:60px;border-top:4px dashed var(--rust2)}
+/* FEATURE CARDS — canvas packs with straps + rivets */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.card{
+  background:var(--canvas);border:3px solid var(--bark);border-radius:20px;overflow:hidden;
+  box-shadow:8px 8px 0 var(--forest);display:flex;flex-direction:column;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.card:hover{transform:translateY(-6px) rotate(-.6deg) scale(1.02);box-shadow:11px 12px 0 var(--rust)}
+.card figure{position:relative;height:170px;overflow:hidden;border-bottom:3px solid var(--bark)}
+.card figure img{width:100%;height:100%;object-fit:cover;filter:saturate(1.05)}
+.card figure::after{
+  content:"";position:absolute;left:0;right:0;top:0;height:22px;
+  background:radial-gradient(circle at 22px 11px,#e9a13b 4px,var(--bark) 5px,transparent 6px),
+             radial-gradient(circle at calc(100% - 22px) 11px,#e9a13b 4px,var(--bark) 5px,transparent 6px),var(--rust);
+  border-bottom:2px solid var(--bark);
+}
+.card-body{padding:1.4rem 1.4rem 1.6rem;position:relative}
+.card-body::before{
+  content:"";position:absolute;top:0;left:1.4rem;right:1.4rem;border-top:2px dashed var(--stone);
+}
+.card h3{font-family:"Trebuchet MS","Segoe UI",sans-serif;font-size:1.3rem;color:var(--forest);margin-bottom:.5rem}
+.card p{color:#3d2f1e}
+.card .tag{
+  align-self:flex-start;margin-top:1rem;background:var(--forest);color:var(--cream);font-size:.72rem;font-weight:800;
+  letter-spacing:.14em;text-transform:uppercase;padding:.35rem .75rem;border-radius:999px;border:2px solid var(--bark);
+}
+/* PRICING — luggage-tag tickets */
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;align-items:stretch}
+.ticket{
+  position:relative;background:var(--canvas);border:3px solid var(--bark);border-radius:18px;
+  padding:1.6rem 1.5rem 1.7rem;box-shadow:8px 8px 0 var(--bark);display:flex;flex-direction:column;gap:.6rem;
+  transition:transform .18s ease;
+}
+.ticket:hover{transform:scale(1.03) rotate(.5deg)}
+.ticket::before{
+  content:"";position:absolute;left:0;top:14px;bottom:14px;border-left:3px dashed var(--rust2);opacity:.75;
+}
+.ticket.featured{background:var(--forest);color:var(--cream);box-shadow:8px 8px 0 var(--rust);transform:rotate(-1deg)}
+.ticket.featured:hover{transform:scale(1.04) rotate(0deg)}
+.ticket h3{font-family:"Trebuchet MS","Segoe UI",sans-serif;font-size:1.25rem;text-transform:uppercase;letter-spacing:.06em}
+.ticket.featured h3{color:var(--amber)}
+.price-badge{
+  width:108px;height:108px;border-radius:50%;background:var(--amber);color:var(--bark);border:3px solid var(--bark);
+  box-shadow:4px 4px 0 var(--bark);display:grid;place-items:center;font-weight:900;font-size:1.5rem;
+  transform:rotate(-6deg);margin:.3rem 0;outline:2px dashed rgba(59,42,28,.5);outline-offset:-9px;
+}
+.ticket.featured .price-badge{background:var(--rust2);color:#fff;transform:rotate(5deg)}
+.ticket p{color:inherit;opacity:.92}
+/* FORM — hard-wearing canvas panel */
+.form-panel{
+  background:var(--canvas);border:4px solid var(--bark);border-radius:24px;box-shadow:10px 10px 0 var(--forest);
+  padding:clamp(1.5rem,4vw,2.6rem);position:relative;
+}
+.form-panel::before{
+  content:"";position:absolute;top:12px;left:12px;right:12px;border-top:3px dashed var(--rust2);opacity:.6;pointer-events:none;
+}
+.form-panel h2{font-family:"Trebuchet MS","Segoe UI",sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);color:var(--forest);margin-bottom:1.4rem}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.field{display:flex;flex-direction:column;gap:.45rem}
+.field.full{grid-column:1/-1}
+label{font-weight:800;font-size:.82rem;letter-spacing:.13em;text-transform:uppercase;color:var(--bark)}
+input[type="text"],input[type="email"],select{
+  font:inherit;color:var(--ink);background:var(--sand);border:3px solid var(--bark);border-radius:12px;
+  padding:.85rem 1rem;min-height:52px;width:100%;box-shadow:inset 0 3px 0 rgba(59,42,28,.15);
+  transition:border-color .15s ease,background .15s ease,transform .15s ease;
+}
+select{font-weight:700;cursor:pointer}
+input:hover,select:hover{border-color:var(--rust)}
+input:focus,select:focus{border-color:var(--rust);background:#fffaf0;transform:scale(1.01)}
+input:disabled,select:disabled{opacity:.55;cursor:not-allowed;border-style:dashed}
+.check{
+  grid-column:1/-1;display:flex;align-items:center;gap:.85rem;background:var(--sand);
+  border:3px solid var(--bark);border-radius:999px;padding:.7rem 1.1rem .7rem .8rem;cursor:pointer;font-weight:700;
+}
+.check input{
+  appearance:none;width:30px;height:30px;flex:0 0 30px;border-radius:50%;border:3px solid var(--bark);
+  background:var(--cream);display:grid;place-items:center;cursor:pointer;margin:0;transition:transform .15s ease,background .15s ease;
+}
+.check input:hover{transform:scale(1.12)}
+.check input:checked{background:var(--rust2)}
+.check input:checked::after{content:"✓";color:#fff;font-weight:900;font-size:1rem;line-height:1}
+.check input:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.check span{text-transform:none;letter-spacing:0;font-size:1rem;color:var(--ink)}
+form .submit-row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+/* TABLE — stitched ledger */
+.table-wrap{overflow-x:auto;border:4px solid var(--bark);border-radius:20px;box-shadow:8px 8px 0 var(--forest);background:var(--canvas)}
+table{width:100%;border-collapse:collapse;min-width:520px;font-size:1rem}
+thead th{
+  background:var(--forest);color:var(--cream);text-align:left;font-size:.8rem;letter-spacing:.14em;
+  text-transform:uppercase;padding:1rem 1.2rem;border-bottom:4px solid var(--rust2);
+}
+tbody td{padding:1rem 1.2rem;border-bottom:2px dashed var(--stone);color:#33261a}
+tbody tr:nth-child(even){background:rgba(216,201,168,.35)}
+tbody tr:hover{background:rgba(233,161,59,.25)}
+tbody tr:last-child td{border-bottom:none}
+td.project{font-weight:800;color:var(--forest)}
+.status{
+  display:inline-block;padding:.32rem .85rem;border-radius:999px;border:2px solid var(--bark);
+  font-weight:800;font-size:.82rem;letter-spacing:.05em;white-space:nowrap;
+}
+.status.done{background:var(--forest);color:var(--cream)}
+.status.doing{background:var(--amber);color:var(--bark)}
+/* FOOTER — split block under rust stitching */
+footer{background:var(--forest);color:var(--cream);border-top:6px solid var(--rust2);margin-top:1rem;position:relative}
+footer::before{content:"";position:absolute;top:10px;left:0;right:0;border-top:2px dashed rgba(247,241,227,.5)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;padding:2.2rem 0 2rem}
+footer .f-brand{font-weight:900;font-size:1.15rem;display:flex;align-items:center;gap:.7rem}
+footer .f-brand .brand-mark{width:36px;height:36px;flex-basis:36px}
+footer p{color:#f0e6cf}
+footer .hours{background:var(--bark);border:2px dashed rgba(247,241,227,.55);border-radius:999px;padding:.6rem 1.2rem;font-weight:700}
+/* RESPONSIVE */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-media{border-left:none;border-top:5px solid var(--bark);min-height:320px}
+  .cards,.pricing{grid-template-columns:1fr 1fr}
+  .ticket.featured{transform:none}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  header.site{flex-direction:column}
+  .brand{justify-content:center;border-right:none;border-bottom:3px dashed rgba(247,241,227,.55)}
+  nav.main{margin:0 auto;width:100%}
+  nav.main ul{justify-content:center;width:100%}
+  nav.main a{padding:.55rem .7rem;font-size:.9rem}
+  .cta-block{justify-content:center;width:100%;border-left:none;border-top:3px solid var(--bark);padding:1rem}
+  .hero h1{max-width:none}
+  .hero-actions{flex-direction:column;width:100%}
+  .hero-actions .btn{width:100%}
+  .cards,.pricing{grid-template-columns:1fr}
+  form{grid-template-columns:1fr}
+  .field,.check,form .submit-row{grid-column:1/-1}
+  form .btn{width:100%}
+  .patch{width:88px;height:88px;font-size:.62rem}
+  .footer-inner{flex-direction:column;text-align:center;justify-content:center}
+  footer .f-brand{justify-content:center}
+}
+/* === SHOWCASE MOTION LAYER — rugged roll-in === */
+body{overflow-x:clip}
+.hero{overflow:hidden}
+@keyframes outdoorequipmentRollInIn{
+  0%{opacity:0;transform:translateX(-48px) rotate(6deg)}
+  62%{opacity:1;transform:translateX(6px) rotate(-1.5deg)}
+  100%{opacity:1;transform:translateX(0) rotate(0deg)}
+}
+@keyframes outdoorequipmentRollBackForth{
+  0%,100%{transform:translateX(0) rotate(6deg)}
+  50%{transform:translateX(10px) rotate(17deg)}
+}
+.hero-copy h1,.hero-copy p,.hero-actions,.hero-media img{
+  animation:outdoorequipmentRollInIn 527ms cubic-bezier(0.25,0.8,0.35,1) both;
+  transform-origin:left center;
+}
+.hero-copy h1{animation-delay:0ms}
+.hero-copy p{animation-delay:47ms}
+.hero-actions{animation-delay:94ms}
+.hero-media img{animation-delay:141ms;will-change:transform}
+.patch{animation:outdoorequipmentRollBackForth 7s ease-in-out infinite;will-change:transform}
+.patch:hover{animation-play-state:paused}
+.motion-ready .rv{opacity:0}
+.motion-ready .rv.in{
+  opacity:1;transform-origin:left center;
+  animation:outdoorequipmentRollInIn 527ms cubic-bezier(0.25,0.8,0.35,1) backwards;
+}
+.motion-ready .cards .card.in{animation-delay:0ms}
+.motion-ready .cards .card:nth-child(2).in{animation-delay:47ms}
+.motion-ready .cards .card:nth-child(3).in{animation-delay:94ms}
+.motion-ready .pricing .ticket.in{animation-delay:0ms}
+.motion-ready .pricing .ticket:nth-child(2).in{animation-delay:47ms}
+.motion-ready .pricing .ticket:nth-child(3).in{animation-delay:94ms}
+.card:hover{transform:translateY(-4px) rotate(-.6deg) scale(1.02)}
+.ticket:hover{transform:translateY(-4px) scale(1.03) rotate(.5deg)}
+.ticket.featured:hover{transform:translateY(-4px) scale(1.04) rotate(0deg)}
+.brand-mark{transition:transform .45s cubic-bezier(0.25,0.8,0.35,1)}
+.brand:hover .brand-mark{transform:rotate(360deg)}
+.btn .dot{transition:transform .4s cubic-bezier(0.25,0.8,0.35,1),background .16s ease,color .16s ease}
+.btn:hover .dot{transform:rotate(360deg)}
+.price-badge{transition:transform .45s cubic-bezier(0.25,0.8,0.35,1)}
+.ticket:hover .price-badge{transform:rotate(354deg)}
+.ticket.featured:hover .price-badge{transform:rotate(365deg)}
+.check input:hover{transform:rotate(360deg) scale(1.12)}
+.btn:active{transform:scale(.95) translateY(2px)}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .motion-ready .rv,.motion-ready .rv.in{opacity:1!important}
+  .motion-ready .rv.in{animation:none!important}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="#home" aria-label="Hearthlight Studio home">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 18 L9 7 L13 13 L16 9 L21 18 Z" fill="#1e3527"/><circle cx="17.5" cy="6" r="2.4" fill="#9c3f0e"/></svg></span>
+    Hearthlight Studio
+  </a>
+  <nav class="main" aria-label="Main navigation">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="cta-block" href="#contact">Book a consult</a>
+</header>
+
+<main>
+  <section class="hero" id="home" style="padding:0">
+    <div class="hero-copy">
+      <span class="eyebrow">Interior design studio</span>
+      <h1>Rooms that feel like <em>morning light.</em></h1>
+      <p>We design calm, practical homes for busy families, from first sketch to final shelf.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact">Start a project</a>
+        <a class="btn btn-secondary" href="#work"><span class="dot" aria-hidden="true">→</span> See our work</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=1600&auto=format&fit=crop" alt="Canvas tent pitched under a starry sky at a rugged mountain campsite with camping gear" width="1600" height="1067">
+      <div class="patch" aria-hidden="true">Field<b>Tested</b></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="eyebrow">Services</span><h2>Built for everyday living</h2><span class="rule" aria-hidden="true"></span></div>
+      <div class="cards">
+        <article class="card rv">
+          <figure><img src="https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=1200&auto=format&fit=crop" alt="Hikers with large backpacks trekking across a rugged mountain trail carrying outdoor equipment" loading="lazy" width="1200" height="800"></figure>
+          <div class="card-body">
+            <h3>Space planning</h3>
+            <p>Layouts that fit how you actually live, not how a catalog imagines it.</p>
+            <span class="tag">Pack light</span>
+          </div>
+        </article>
+        <article class="card rv">
+          <figure><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=1200&auto=format&fit=crop" alt="Snow-capped mountain peak rising above a rocky alpine valley in clear daylight" loading="lazy" width="1200" height="800"></figure>
+          <div class="card-body">
+            <h3>Natural materials</h3>
+            <p>Wood, linen, stone and clay, chosen to age well and clean easily.</p>
+            <span class="tag">Built to last</span>
+          </div>
+        </article>
+        <article class="card rv">
+          <figure><img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=1200&auto=format&fit=crop" alt="Morning fog rolling over forested mountain ridges lit by soft early light" loading="lazy" width="1200" height="800"></figure>
+          <div class="card-body">
+            <h3>Lighting design</h3>
+            <p>Warm, layered light for early mornings and long evenings.</p>
+            <span class="tag">Golden hour</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="eyebrow">Pricing</span><h2>Pick your trip</h2><span class="rule" aria-hidden="true"></span></div>
+      <div class="pricing">
+        <article class="ticket rv">
+          <h3>Refresh</h3>
+          <div class="price-badge">$450</div>
+          <p>One room, paint, textiles and a new layout.</p>
+        </article>
+        <article class="ticket featured rv">
+          <h3>Whole home</h3>
+          <div class="price-badge">$2,400</div>
+          <p>Every room, start to finish, one calm plan.</p>
+        </article>
+        <article class="ticket rv">
+          <h3>Consult</h3>
+          <div class="price-badge">$95</div>
+          <p>One hour, your questions, a written action list.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="form-panel rv">
+        <h2>Tell us about your project</h2>
+        <form action="#" method="post">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+          <div class="field full">
+            <label for="type">Project type</label>
+            <select id="type" name="type">
+              <option>One room</option>
+              <option>Whole home</option>
+              <option>Consult</option>
+            </select>
+          </div>
+          <label class="check" for="flexible">
+            <input type="checkbox" id="flexible" name="flexible">
+            <span>I have a flexible timeline</span>
+          </label>
+          <div class="submit-row">
+            <button class="btn btn-primary" type="submit">Send enquiry</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="eyebrow">Recent projects</span><h2>Recent projects</h2><span class="rule" aria-hidden="true"></span></div>
+      <div class="table-wrap rv">
+        <table>
+          <thead>
+            <tr><th scope="col">Project</th><th scope="col">Lead</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="project">Maple Street Kitchen</td><td>Ada</td><td><span class="status done">Complete</span></td></tr>
+            <tr><td class="project">Hillcrest Reading Nook</td><td>Ada</td><td><span class="status doing">In progress</span></td></tr>
+            <tr><td class="project">Sunrise Porch</td><td>Norman</td><td><span class="status done">Complete</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="f-brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 18 L9 7 L13 13 L16 9 L21 18 Z" fill="#1e3527"/><circle cx="17.5" cy="6" r="2.4" fill="#9c3f0e"/></svg></span>
+      <p>Hearthlight Studio, Ada, Oklahoma</p>
+    </div>
+    <p class="hours">Open Monday to Friday, 9 to 5.</p>
+  </div>
+</footer>
+<script>
+(function(){var r=document.documentElement;r.classList.add('motion-ready');var t=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){t.forEach(function(e){e.classList.add('in')});return;}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target);}})},{threshold:0.12,rootMargin:'0px 0px -6% 0px'});t.forEach(function(e){o.observe(e)});})();
+</script>
+</body>
+</html>

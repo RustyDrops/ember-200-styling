@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearthlight Studio — Interior Design Studio, Ada, Oklahoma</title>
+<style>
+  :root{
+    --paper:#fcfcfa;
+    --ink:#141414;
+    --ink-soft:#2b2b2b;
+    --muted:#404040;
+    --hairline:#141414;
+    --hairline-soft:#b8b8b0;
+    --serif-name:Georgia,"Times New Roman",serif;
+    --sans:Futura,"Century Gothic","Avenir Next",Avenir,"Segoe UI",Helvetica,Arial,sans-serif;
+    --column:680px;
+    --wide:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-weight:300;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  ::selection{background:var(--ink);color:var(--paper)}
+
+  /* ---------- Newspaper masthead ---------- */
+  .masthead{max-width:var(--wide);margin:0 auto;padding:0 24px}
+  .mast-top-rule{border-top:6px solid var(--ink);margin-top:10px}
+  .mast-top{
+    display:flex;justify-content:space-between;align-items:center;gap:16px;
+    padding:10px 0 8px;
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
+    border-bottom:1px solid var(--ink);
+  }
+  .mast-top .mast-meta{flex:1}
+  .mast-top .mast-issue{flex:1;text-align:center}
+  .mast-top .mast-action{flex:1;text-align:right}
+  .wordmark{
+    text-align:center;
+    font-family:var(--sans);
+    font-weight:300;
+    font-size:clamp(2.55rem,8.5vw,6.2rem);
+    line-height:1.02;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    padding:26px 0 18px;
+    white-space:nowrap;
+  }
+  .wordmark span{font-weight:400}
+  .mast-nav{
+    border-top:3px double var(--ink);
+    border-bottom:1px solid var(--ink);
+  }
+  .mast-nav ul{
+    list-style:none;display:flex;justify-content:center;flex-wrap:wrap;
+  }
+  .mast-nav li{display:flex;align-items:center}
+  .mast-nav li+li::before{content:"·";color:var(--muted);margin:0 4px;font-size:15px}
+  .mast-nav a{
+    display:inline-block;padding:13px 14px;text-decoration:none;
+    font-size:13px;font-weight:400;letter-spacing:.26em;text-transform:uppercase;color:var(--ink);
+    border-bottom:2px solid transparent;
+  }
+  .mast-nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+  .mast-nav a:active{color:#000;text-decoration-thickness:2px}
+
+  /* ---------- Buttons: underlined text only, no fills ---------- */
+  .btn{
+    display:inline-block;background:none;border:none;cursor:pointer;
+    font-family:var(--sans);font-weight:400;color:var(--ink);
+    text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px;
+    padding:4px 2px;font-size:14px;letter-spacing:.24em;text-transform:uppercase;
+    transition:letter-spacing .25s ease,text-decoration-thickness .15s ease,color .15s ease;
+  }
+  .btn:hover{text-decoration-thickness:2px;text-underline-offset:10px;letter-spacing:.3em;color:#000}
+  .btn:active{color:var(--muted);text-decoration-thickness:1px;transform:translateY(1px)}
+  .btn:disabled,.btn.disabled{color:#8a8a84;text-decoration-color:#c9c9c2;cursor:not-allowed;letter-spacing:.24em;transform:none}
+  .btn-primary{font-size:16px;text-decoration-thickness:2px}
+  .btn-primary:hover{text-decoration-thickness:3px}
+  .btn-small{font-size:11px;letter-spacing:.22em;text-underline-offset:5px}
+  .btn-small:hover{letter-spacing:.28em;text-underline-offset:8px}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
+    outline:2px solid var(--ink);outline-offset:4px;
+  }
+  .btn:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
+
+  /* ---------- Narrow reading column ---------- */
+  .column{max-width:var(--column);margin:0 auto;padding:0 24px}
+  .eyebrow{
+    text-align:center;font-size:12px;font-weight:400;
+    letter-spacing:.38em;text-transform:uppercase;color:var(--muted);
+  }
+  .eyebrow::before,.eyebrow::after{content:" — ";color:var(--hairline-soft)}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:64px 0 0;text-align:center}
+  .hero h1{
+    font-weight:300;
+    font-size:clamp(2.7rem,7.2vw,5.4rem);
+    line-height:1.08;letter-spacing:.01em;
+    margin:22px auto 24px;max-width:15ch;
+  }
+  .hero h1 em{font-style:normal;border-bottom:1px solid var(--ink);padding-bottom:4px}
+  .hero p.lede{
+    font-size:19px;line-height:1.7;color:var(--ink-soft);
+    max-width:52ch;margin:0 auto 34px;
+  }
+  .hero-actions{display:flex;gap:38px;justify-content:center;flex-wrap:wrap;align-items:baseline}
+  .hero-actions .btn-primary::after{content:"  →"}
+
+  /* ---------- Full-bleed photographs ---------- */
+  .photo-bleed{width:100vw;position:relative;left:50%;right:50%;margin-left:-50vw;margin-right:-50vw}
+  .photo-bleed figure{width:100%}
+  .photo-bleed img{display:block;width:100%;height:auto;object-fit:cover}
+  .hero-photo{margin-top:58px}
+  .hero-photo img{height:min(62vh,560px)}
+  figcaption{
+    max-width:var(--wide);margin:0 auto;padding:10px 24px 0;
+    display:flex;justify-content:space-between;gap:16px;
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+    border-top:1px solid var(--paper);
+  }
+  .mid-photos{display:grid;grid-template-columns:1fr 1fr;width:100vw;position:relative;left:50%;right:50%;margin-left:-50vw;margin-right:-50vw}
+  .mid-photos img{display:block;width:100%;height:100%;min-height:340px;object-fit:cover}
+  .photo-note{padding:44px 0 0}
+
+  /* ---------- Section headings (newspaper style) ---------- */
+  section{padding:76px 0 0}
+  .section-head{text-align:center;margin-bottom:42px}
+  .section-head .kicker{font-size:11px;letter-spacing:.36em;text-transform:uppercase;color:var(--muted)}
+  .section-head h2{
+    font-weight:300;font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.15;
+    letter-spacing:.02em;margin-top:12px;
+  }
+  .rule-double{border:none;border-top:3px double var(--ink);max-width:var(--column);margin:0 auto}
+  .rule-single{border:none;border-top:1px solid var(--ink);max-width:var(--column);margin:0 auto}
+
+  /* ---------- Feature cards: ruled columns, no boxes ---------- */
+  .features{
+    max-width:var(--wide);margin:0 auto;padding:0 24px;
+    display:grid;grid-template-columns:repeat(3,1fr);
+  }
+  .feature{padding:6px 32px 6px 0}
+  .feature+.feature{border-left:1px solid var(--hairline-soft);padding-left:32px}
+  .feature:last-child{padding-right:0}
+  .feature .no{
+    display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);
+    border-bottom:1px solid var(--ink);padding-bottom:12px;margin-bottom:20px;
+  }
+  .feature h3{font-weight:400;font-size:21px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+  .feature p{font-size:16px;color:var(--ink-soft);max-width:30ch}
+
+  /* ---------- Pricing row ---------- */
+  .pricing{
+    max-width:var(--wide);margin:0 auto;padding:0 24px;
+    display:grid;grid-template-columns:repeat(3,1fr);
+  }
+  .tier{padding:6px 32px 6px 0;text-align:left}
+  .tier+.tier{border-left:1px solid var(--hairline-soft);padding-left:32px}
+  .tier:last-child{padding-right:0}
+  .tier .tier-name{
+    font-size:13px;font-weight:400;letter-spacing:.3em;text-transform:uppercase;
+    border-bottom:1px solid var(--ink);padding-bottom:12px;
+  }
+  .tier .price{
+    display:block;font-weight:300;font-size:clamp(2.2rem,4vw,3.2rem);
+    line-height:1;margin:22px 0 16px;letter-spacing:.01em;
+  }
+  .tier p{font-size:16px;color:var(--ink-soft);max-width:28ch}
+
+  /* ---------- Form: ruled lines, no filled controls ---------- */
+  form{max-width:var(--column);margin:0 auto;padding:0 24px}
+  .field{margin-bottom:30px}
+  .field label{
+    display:block;font-size:12px;font-weight:400;
+    letter-spacing:.28em;text-transform:uppercase;color:var(--ink);
+    margin-bottom:8px;
+  }
+  .field input[type="text"],
+  .field input[type="email"],
+  .field select{
+    width:100%;background:transparent;border:none;border-radius:0;
+    border-bottom:1px solid var(--ink);
+    font-family:var(--sans);font-weight:300;font-size:18px;color:var(--ink);
+    padding:8px 2px 10px;appearance:none;-webkit-appearance:none;
+  }
+  .field select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 14px) 55%,calc(100% - 8px) 55%;background-size:6px 6px;background-repeat:no-repeat;cursor:pointer}
+  .field input:hover,.field select:hover{border-bottom-width:2px}
+  .field input:focus,.field select:focus{outline:none;border-bottom:2px solid var(--ink);padding-bottom:9px}
+  .field input:focus-visible,.field select:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .check-field{display:flex;align-items:baseline;gap:14px;margin:6px 0 38px}
+  .check-field input[type="checkbox"]{
+    width:19px;height:19px;flex:none;transform:translateY(3px);
+    accent-color:var(--ink);cursor:pointer;border-radius:0;
+  }
+  .check-field label{
+    font-size:15px;letter-spacing:.04em;text-transform:none;color:var(--ink-soft);cursor:pointer;
+  }
+  .form-submit{text-align:center;padding-bottom:8px}
+
+  /* ---------- Table: newspaper ruling ---------- */
+  .table-wrap{max-width:var(--column);margin:0 auto;padding:0 24px}
+  table{width:100%;border-collapse:collapse;font-size:16px}
+  thead th{
+    font-size:11px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;
+    text-align:left;color:var(--muted);
+    border-top:3px double var(--ink);border-bottom:1px solid var(--ink);
+    padding:12px 8px 12px 0;
+  }
+  tbody td{
+    padding:16px 8px 16px 0;color:var(--ink-soft);
+    border-bottom:1px solid var(--hairline-soft);vertical-align:top;
+  }
+  tbody td:first-child{color:var(--ink);font-weight:400}
+  tbody tr:hover td{color:#000;background:#f3f2ec}
+  tbody td:last-child{white-space:nowrap}
+  .status-complete{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+  .status-progress{color:var(--muted)}
+
+  /* ---------- Footer: masthead colophon ---------- */
+  footer{margin-top:90px}
+  .footer-rule{border:none;border-top:6px solid var(--ink);max-width:var(--wide);margin:0 auto}
+  .footer-inner{max-width:var(--column);margin:0 auto;padding:34px 24px 54px;text-align:center}
+  .footer-word{
+    font-size:clamp(1.35rem,4vw,2rem);font-weight:300;
+    letter-spacing:.22em;text-transform:uppercase;line-height:1.3;
+  }
+  .footer-inner .hours{margin-top:14px;font-size:15px;color:var(--muted);letter-spacing:.08em}
+  .footer-nav{margin-top:20px;font-size:12px;letter-spacing:.26em;text-transform:uppercase}
+  .footer-nav a{text-decoration:none;padding:4px 2px}
+  .footer-nav a:hover{text-decoration:underline;text-underline-offset:5px}
+
+  /* ---------- Showcase motion layer (v2 full run) ---------- */
+  /* M027 Shimmer highlight + E041 Product (Cards), adapted to this style:
+     a skewed light band sweeps while content settles underneath. */
+  @keyframes streetwearstoreShimmerWipeIn{
+    0%{opacity:0;transform:translate3d(20px,10px,0) skewX(-3deg)}
+    55%{opacity:.7;transform:translate3d(-4px,2px,0) skewX(-1deg)}
+    100%{opacity:1;transform:translate3d(0,0,0) skewX(0deg)}
+  }
+  @keyframes streetwearstoreHeroShine{
+    0%{opacity:0;transform:translate3d(-130%,0,0) skewX(-14deg)}
+    2%{opacity:1}
+    8%{opacity:1;transform:translate3d(130%,0,0) skewX(-14deg)}
+    10%,100%{opacity:0;transform:translate3d(130%,0,0) skewX(-14deg)}
+  }
+  @keyframes streetwearstoreShineSweep{
+    from{transform:translate3d(-140%,0,0) skewX(-14deg)}
+    to{transform:translate3d(140%,0,0) skewX(-14deg)}
+  }
+  /* Hero entrance: 882ms, stagger step 92ms. Total 368ms + 882ms = 1250ms (<= 1.4s),
+     ending at the exact static layout (identity transform, full opacity). */
+  .hero .eyebrow,.hero h1,.hero p.lede,.hero-actions{
+    animation:streetwearstoreShimmerWipeIn 882ms cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .hero .eyebrow{animation-delay:0ms}
+  .hero h1{animation-delay:92ms}
+  .hero p.lede{animation-delay:184ms}
+  .hero-actions{animation-delay:276ms}
+  .hero-photo{
+    overflow:hidden;
+    will-change:transform,opacity;
+    animation:streetwearstoreShimmerWipeIn 882ms cubic-bezier(0.22,1,0.36,1) both;
+    animation-delay:368ms;
+  }
+  /* Signature ambient (sole ambient): shine band crosses the hero photo once per 11s.
+     Its first sweep (~880ms) doubles as the entrance shimmer. */
+  .hero-photo::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.55) 48%,rgba(255,255,255,.16) 54%,transparent 70%);
+    transform:translate3d(-130%,0,0) skewX(-14deg);
+    animation:streetwearstoreHeroShine 11s linear infinite;
+    will-change:transform,opacity;
+  }
+  /* Buttons: shimmer-sweep on hover (via ::before, leaving the arrow ::after intact),
+     plus a press state. Existing focus-visible outlines above are preserved. */
+  .btn{
+    position:relative;overflow:hidden;
+    transition:letter-spacing .25s ease,text-decoration-thickness .15s ease,color .15s ease,transform .15s ease;
+  }
+  .btn::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(105deg,transparent 30%,rgba(20,20,20,.16) 50%,transparent 70%);
+    transform:translate3d(-140%,0,0) skewX(-16deg);
+  }
+  .btn:hover::before{animation:streetwearstoreShineSweep .6s cubic-bezier(0.22,1,0.36,1)}
+  .btn:active{transform:translateY(1px)}
+  /* Photo / card shine passes on hover (E041 Product cards). */
+  .photo-bleed:not(.hero-photo),.mid-photos{overflow:hidden}
+  .photo-bleed:not(.hero-photo)::after,.mid-photos::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.5) 48%,rgba(255,255,255,.14) 54%,transparent 70%);
+    transform:translate3d(-140%,0,0) skewX(-14deg);
+  }
+  .photo-bleed:not(.hero-photo):hover::after,.mid-photos:hover::after{
+    animation:streetwearstoreShineSweep .9s cubic-bezier(0.22,1,0.36,1);
+  }
+  .feature,.tier{position:relative;overflow:hidden}
+  .feature::after,.tier::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(105deg,transparent 30%,rgba(20,20,20,.08) 50%,transparent 70%);
+    transform:translate3d(-140%,0,0) skewX(-14deg);
+  }
+  .feature:hover::after,.tier:hover::after{
+    animation:streetwearstoreShineSweep .9s cubic-bezier(0.22,1,0.36,1);
+  }
+  /* Scroll reveals (below the fold): same shimmer-wipe character, added by the
+     IntersectionObserver below. The hidden state only applies once JS has added
+     .reveal-init, so content is fully visible with JavaScript disabled.
+     Stagger: right column first, then left, in 92ms steps. */
+  .reveal-init{
+    opacity:0;transform:translate3d(18px,12px,0) skewX(-2deg);
+    transition:opacity 882ms cubic-bezier(0.22,1,0.36,1),transform 882ms cubic-bezier(0.22,1,0.36,1);
+  }
+  .reveal-init.is-revealed{opacity:1;transform:translate3d(0,0,0) skewX(0deg)}
+  .feature:nth-child(1).reveal-init,.tier:nth-child(1).reveal-init{transition-delay:184ms}
+  .feature:nth-child(2).reveal-init,.tier:nth-child(2).reveal-init{transition-delay:92ms}
+  .feature:nth-child(3).reveal-init,.tier:nth-child(3).reveal-init{transition-delay:0ms}
+  .mid-photos img:nth-child(1).reveal-init{transition-delay:92ms}
+  .mid-photos img:nth-child(2).reveal-init{transition-delay:0ms}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:720px){
+    body{font-size:16px}
+    .mast-top .mast-issue{display:none}
+    .wordmark{font-size:clamp(1.7rem,9vw,2.6rem);letter-spacing:.1em;padding:20px 0 14px}
+    .mast-nav a{padding:11px 9px;font-size:12px;letter-spacing:.2em}
+    .hero{padding-top:44px}
+    .hero p.lede{font-size:17px}
+    .hero-photo img{height:300px}
+    .mid-photos{grid-template-columns:1fr}
+    .mid-photos img{min-height:220px;height:240px}
+    section{padding-top:56px}
+    .features,.pricing{grid-template-columns:1fr}
+    .feature,.tier{padding:22px 0}
+    .feature:first-child,.tier:first-child{padding-top:4px}
+    .feature+.feature,.tier+.tier{border-left:none;border-top:1px solid var(--hairline-soft);padding-left:0}
+    .feature p,.tier p{max-width:52ch}
+    figcaption{flex-direction:column;gap:4px}
+    table{font-size:15px}
+    thead th,tbody td{padding-right:6px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .hero .eyebrow,.hero h1,.hero p.lede,.hero-actions,.hero-photo,
+    .reveal-init,.reveal-init.is-revealed{opacity:1 !important;transform:none !important}
+    .btn:active{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="mast-top-rule"></div>
+  <div class="mast-top">
+    <span class="mast-meta">Ada, Oklahoma</span>
+    <span class="mast-issue">Interior Design Studio</span>
+    <span class="mast-action"><a class="btn btn-small" href="#contact">Book a consult</a></span>
+  </div>
+  <p class="wordmark">Hearthlight <span>Studio</span></p>
+  <nav class="mast-nav" aria-label="Primary">
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="column hero">
+    <p class="eyebrow">Interior design studio</p>
+    <h1>Rooms that feel like <em>morning light.</em></h1>
+    <p class="lede">We design calm, practical homes for busy families, from first sketch to final shelf.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#contact">Start a project</a>
+      <a class="btn" href="#work">See our work</a>
+    </div>
+  </div>
+
+  <div class="photo-bleed hero-photo">
+    <figure>
+      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&amp;w=2000&amp;auto=format&amp;fit=crop" alt="Rows of clothing racks inside a bright urban retail clothing store" width="2000" height="1125">
+      <figcaption><span>Inside the studio storefront, Ada</span><span>Photograph — Urban retail interior</span></figcaption>
+    </figure>
+  </div>
+
+  <section id="services" aria-labelledby="services-heading">
+    <div class="column">
+      <hr class="rule-double">
+      <div class="section-head">
+        <p class="kicker">What we do</p>
+        <h2 id="services-heading">Services</h2>
+      </div>
+    </div>
+    <div class="features">
+      <article class="feature">
+        <span class="no">No. 01</span>
+        <h3>Space planning</h3>
+        <p>Layouts that fit how you actually live, not how a catalog imagines it.</p>
+      </article>
+      <article class="feature">
+        <span class="no">No. 02</span>
+        <h3>Natural materials</h3>
+        <p>Wood, linen, stone and clay, chosen to age well and clean easily.</p>
+      </article>
+      <article class="feature">
+        <span class="no">No. 03</span>
+        <h3>Lighting design</h3>
+        <p>Warm, layered light for early mornings and long evenings.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="photo-note column">
+    <p style="text-align:center;font-size:15px;color:var(--muted);letter-spacing:.06em;">Materials, light and layout — studied daily, in person and in print.</p>
+  </div>
+
+  <div class="mid-photos" aria-hidden="false">
+    <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?q=80&amp;w=1600&amp;auto=format&amp;fit=crop" alt="Garments hanging on rails in a minimal urban clothing store interior" width="1600" height="1067">
+    <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&amp;w=1600&amp;auto=format&amp;fit=crop" alt="Folded colorful t-shirts stacked on display shelves in a streetwear shop" width="1600" height="1067">
+  </div>
+
+  <section aria-labelledby="pricing-heading">
+    <div class="column">
+      <hr class="rule-double">
+      <div class="section-head">
+        <p class="kicker">Fees, plainly stated</p>
+        <h2 id="pricing-heading">Working with us</h2>
+      </div>
+    </div>
+    <div class="pricing">
+      <article class="tier">
+        <p class="tier-name">Refresh</p>
+        <span class="price">$450</span>
+        <p>One room, paint, textiles and a new layout.</p>
+      </article>
+      <article class="tier">
+        <p class="tier-name">Whole home</p>
+        <span class="price">$2,400</span>
+        <p>Every room, start to finish, one calm plan.</p>
+      </article>
+      <article class="tier">
+        <p class="tier-name">Consult</p>
+        <span class="price">$95</span>
+        <p>One hour, your questions, a written action list.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="work-heading">
+    <div class="column">
+      <hr class="rule-single">
+      <div class="section-head">
+        <p class="kicker">From the studio ledger</p>
+        <h2 id="work-heading">Recent projects</h2>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Project</th><th scope="col">Designer</th><th scope="col">Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Maple Street Kitchen</td><td>Ada</td><td><span class="status-complete">Complete</span></td></tr>
+          <tr><td>Hillcrest Reading Nook</td><td>Ada</td><td><span class="status-progress">In progress</span></td></tr>
+          <tr><td>Sunrise Porch</td><td>Norman</td><td><span class="status-complete">Complete</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="photo-bleed" style="margin-top:76px;">
+    <figure>
+      <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&amp;w=2000&amp;auto=format&amp;fit=crop" alt="Mannequins and clothing displays in a modern city fashion store window" width="2000" height="1125" style="height:340px;">
+      <figcaption><span>Recent work, in daylight</span><span>Photograph — City retail interior</span></figcaption>
+    </figure>
+  </div>
+
+  <section id="contact" aria-labelledby="form-heading">
+    <div class="column">
+      <hr class="rule-double">
+      <div class="section-head">
+        <p class="kicker">Correspondence</p>
+        <h2 id="form-heading">Tell us about your project</h2>
+      </div>
+    </div>
+    <form action="#" method="post">
+      <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="project-type">Project type</label>
+        <select id="project-type" name="project-type">
+          <option>One room</option>
+          <option>Whole home</option>
+          <option>Consult</option>
+        </select>
+      </div>
+      <div class="check-field">
+        <input type="checkbox" id="flexible" name="flexible">
+        <label for="flexible">I have a flexible timeline</label>
+      </div>
+      <div class="form-submit">
+        <button class="btn btn-primary" type="submit">Send enquiry</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <hr class="footer-rule">
+  <div class="footer-inner">
+    <p class="footer-word">Hearthlight Studio</p>
+    <p style="margin-top:10px;letter-spacing:.14em;font-size:13px;text-transform:uppercase;">Ada, Oklahoma</p>
+    <p class="hours">Hearthlight Studio, Ada, Oklahoma<br>Open Monday to Friday, 9 to 5.</p>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="#">Home</a> · <a href="#work">Work</a> · <a href="#services">Services</a> · <a href="#">About</a> · <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</footer>
+<script>
+(function(){
+  var targets=document.querySelectorAll('.section-head,.feature,.tier,.table-wrap,.mid-photos img,form .field,.form-submit');
+  if(!('IntersectionObserver' in window)||!targets.length){return;}
+  targets.forEach(function(el){el.classList.add('reveal-init');});
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){entry.target.classList.add('is-revealed');io.unobserve(entry.target);}
+    });
+  },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+  targets.forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>
+
+
+
+
