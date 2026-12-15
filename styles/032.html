@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearthlight Studio — Holographic</title>
+<style>
+:root{
+  --bg:#060714; --bg2:#0b0e24; --panel:#0e1230; --panel2:#12172f;
+  --ink:#f2f4ff; --muted:#c6cbe8; --dim:#aab1d6;
+  --cyan:#67e8f9; --violet:#a5b4fc; --pink:#f0abfc; --lilac:#c4b5fd;
+  --grad:linear-gradient(92deg,#67e8f9 0%,#a5b4fc 32%,#f0abfc 62%,#67e8f9 100%);
+  --grad-dark:#07111f;
+  --line:rgba(165,180,252,.42);
+  --radius-pill:999px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); background:
+    radial-gradient(900px 520px at 12% -6%,rgba(103,232,249,.20),transparent 60%),
+    radial-gradient(900px 560px at 92% 8%,rgba(240,171,252,.18),transparent 60%),
+    radial-gradient(700px 600px at 50% 115%,rgba(129,140,248,.16),transparent 60%),
+    linear-gradient(180deg,#070818 0%,#060714 55%,#0a0d22 100%);
+  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:72px 72px; mask-image:linear-gradient(180deg,#000,transparent 78%);}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;box-shadow:0 0 0 6px rgba(103,232,249,.28),0 0 22px rgba(240,171,252,.55)}
+.wrap{width:min(1240px,calc(100% - 40px));margin-inline:auto;position:relative}
+
+/* ---------- floating pill nav ---------- */
+header{position:sticky;top:14px;z-index:20;padding-top:14px}
+.navbar{
+  display:flex;align-items:center;gap:18px;justify-content:space-between;
+  padding:10px 12px 10px 22px;border-radius:var(--radius-pill);
+  background:rgba(10,13,34,.78);backdrop-filter:blur(16px) saturate(150%);
+  border:1px solid transparent;
+  background-clip:padding-box;
+  box-shadow:0 0 0 1px rgba(103,232,249,.35),0 0 24px rgba(129,140,248,.35),0 18px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);
+  position:relative;
+}
+.brand{font-weight:900;letter-spacing:-.03em;text-transform:uppercase;font-size:1.05rem;text-decoration:none;white-space:nowrap}
+.brand em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap;justify-content:center}
+nav a{
+  display:inline-block;padding:9px 16px;border-radius:var(--radius-pill);text-decoration:none;
+  font-weight:700;font-size:.88rem;letter-spacing:.04em;color:var(--muted);border:1px solid transparent;
+}
+nav a:hover{color:#fff;background:rgba(165,180,252,.14)}
+nav a.active{color:var(--grad-dark);background:var(--grad);box-shadow:0 0 16px rgba(103,232,249,.65),0 0 22px rgba(240,171,252,.45);font-weight:900}
+nav a:active{background:rgba(240,171,252,.28)}
+
+/* ---------- buttons: sharp rectangles, uppercase ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;appearance:none;cursor:pointer;
+  font:inherit;font-weight:900;font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
+  padding:15px 26px;border-radius:0;text-decoration:none;border:1px solid transparent;
+  transition:transform .15s ease,box-shadow .15s ease,background .15s ease,color .15s ease;white-space:nowrap;
+}
+.btn-primary{color:#050b18;background:var(--grad);box-shadow:0 0 0 1px rgba(255,255,255,.35) inset,0 0 22px rgba(103,232,249,.55),0 10px 28px rgba(0,0,0,.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 0 34px rgba(240,171,252,.75),0 14px 32px rgba(0,0,0,.45);filter:brightness(1.08)}
+.btn-primary:active{transform:translateY(1px);box-shadow:0 0 14px rgba(103,232,249,.5)}
+.btn-secondary{color:var(--ink);background:rgba(14,18,48,.55);border-color:var(--cyan);box-shadow:0 0 0 1px rgba(240,171,252,.35),0 0 18px rgba(103,232,249,.35),inset 0 0 18px rgba(103,232,249,.08)}
+.btn-secondary:hover{background:rgba(103,232,249,.16);transform:translateY(-2px);box-shadow:0 0 26px rgba(240,171,252,.55)}
+.btn-secondary:active{transform:translateY(1px);background:rgba(240,171,252,.22)}
+.btn:disabled,.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;filter:grayscale(.4);box-shadow:none}
+.btn-nav{padding:11px 18px;font-size:.78rem}
+
+/* ---------- hero: full-width headline, magazine ---------- */
+.hero{padding:56px 0 30px}
+.eyebrow{display:flex;align-items:center;gap:14px;font-weight:900;letter-spacing:.28em;text-transform:uppercase;font-size:.78rem;color:var(--cyan)}
+.eyebrow::before{content:"";width:52px;height:3px;background:var(--grad);box-shadow:0 0 12px rgba(103,232,249,.8)}
+h1,h2,h3{font-weight:900;letter-spacing:-.045em;line-height:.92;text-transform:uppercase;margin:0}
+h1{
+  font-size:clamp(3.2rem,9.2vw,8.2rem);line-height:.88;margin:18px 0 22px;max-width:12ch;
+  background:linear-gradient(94deg,#fff 8%,#a5f3fc 34%,#ddd6fe 58%,#fbcfe8 82%,#fff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 18px rgba(129,140,248,.35));
+}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:34px;align-items:start}
+.hero-copy p{font-size:1.22rem;color:var(--muted);max-width:34rem;margin:0 0 28px}
+.hero-copy p strong{color:#fff}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-meta{display:flex;gap:0;margin-top:30px;border-top:1px solid var(--line);max-width:34rem}
+.hero-meta div{flex:1;padding:12px 14px 0 0}
+.hero-meta b{display:block;font-size:1.35rem;font-weight:900;letter-spacing:-.03em}
+.hero-meta span{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);font-weight:700}
+figure{margin:0;position:relative}
+.hero-fig{border:1px solid rgba(103,232,249,.55);box-shadow:0 0 0 1px rgba(240,171,252,.35),0 0 38px rgba(129,140,248,.45),0 28px 60px rgba(0,0,0,.55)}
+.hero-fig img{width:100%;height:100%;min-height:340px;object-fit:cover;filter:saturate(1.15) hue-rotate(8deg) contrast(1.04)}
+.hero-fig::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(103,232,249,.24),transparent 38%,rgba(240,171,252,.22) 72%,rgba(165,180,252,.18));mix-blend-mode:screen;pointer-events:none}
+figcaption{
+  position:absolute;left:0;bottom:0;z-index:2;padding:10px 16px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;font-size:.72rem;
+  color:#fff;background:rgba(6,8,24,.72);backdrop-filter:blur(8px);border-top:1px solid var(--cyan);border-right:1px solid var(--cyan);
+}
+.corner{position:relative}
+.corner::before,.corner::after{content:"";position:absolute;width:26px;height:26px;z-index:3;pointer-events:none}
+.corner::before{top:-2px;left:-2px;border-top:3px solid var(--pink);border-left:3px solid var(--pink);filter:drop-shadow(0 0 8px rgba(240,171,252,.9))}
+.corner::after{bottom:-2px;right:-2px;border-bottom:3px solid var(--cyan);border-right:3px solid var(--cyan);filter:drop-shadow(0 0 8px rgba(103,232,249,.9))}
+
+/* ---------- magazine features ---------- */
+section{padding:44px 0}
+.kicker{font-weight:900;letter-spacing:.28em;text-transform:uppercase;font-size:.74rem;color:var(--pink);margin:0 0 10px;display:flex;align-items:center;gap:12px}
+.kicker::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--line),transparent)}
+h2{font-size:clamp(2rem,4.6vw,3.4rem);margin-bottom:26px}
+.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{
+  background:linear-gradient(180deg,rgba(20,24,58,.92),rgba(10,12,34,.96));
+  border:1px solid var(--line);border-radius:0;overflow:hidden;position:relative;
+  box-shadow:0 0 18px rgba(129,140,248,.16),0 20px 40px rgba(0,0,0,.35);
+}
+.card:nth-child(2){transform:translateY(22px)}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--grad);box-shadow:0 0 14px rgba(103,232,249,.7)}
+.card img{width:100%;height:168px;object-fit:cover;filter:saturate(1.2)}
+.card .body{padding:22px 22px 26px}
+.num{font-weight:900;font-size:.78rem;letter-spacing:.26em;color:var(--cyan)}
+.card h3{font-size:1.45rem;line-height:.98;margin:8px 0 10px;text-transform:uppercase}
+.card p{margin:0;color:var(--muted)}
+.card:hover{border-color:var(--pink);box-shadow:0 0 28px rgba(240,171,252,.4),0 20px 44px rgba(0,0,0,.45)}
+
+/* ---------- pricing ---------- */
+.pricing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.price-card{background:rgba(11,14,36,.92);border:1px solid var(--line);padding:28px 24px;border-radius:0;position:relative;display:flex;flex-direction:column}
+.price-card.featured{background:linear-gradient(160deg,rgba(103,232,249,.18),rgba(14,18,48,.96) 42%,rgba(240,171,252,.16));border-color:var(--cyan);box-shadow:0 0 0 1px rgba(240,171,252,.4),0 0 34px rgba(103,232,249,.45)}
+.price-card h3{font-size:1.15rem;letter-spacing:.02em}
+.price{font-size:2.7rem;font-weight:900;letter-spacing:-.05em;line-height:1;margin:14px 0 10px}
+.price-card.featured .price{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.price-card p{color:var(--muted);margin:0 0 22px}
+.price-card .btn{margin-top:auto;align-self:flex-start}
+.tag{position:absolute;top:-13px;right:16px;background:var(--grad);color:#050b18;font-weight:900;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;padding:6px 10px;box-shadow:0 0 16px rgba(240,171,252,.65)}
+
+/* ---------- form ---------- */
+.form-panel{
+  border:1px solid var(--line);background:linear-gradient(135deg,rgba(103,232,249,.10),rgba(11,14,36,.96) 45%,rgba(240,171,252,.10));
+  padding:30px;box-shadow:0 0 32px rgba(129,140,248,.28),inset 0 1px 0 rgba(255,255,255,.1);position:relative;
+}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+label{font-weight:900;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#dbeafe}
+input,select{
+  font:inherit;color:var(--ink);background:rgba(5,7,20,.82);border:1px solid rgba(165,180,252,.55);border-radius:0;
+  padding:14px 14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04);
+}
+input::placeholder{color:#9aa3cc}
+input:hover,select:hover{border-color:var(--pink);box-shadow:0 0 14px rgba(240,171,252,.35)}
+input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(103,232,249,.35),0 0 20px rgba(103,232,249,.45);outline:none}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--cyan) 50%),linear-gradient(135deg,var(--cyan) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+.check{flex-direction:row;align-items:center;gap:12px;text-transform:none;letter-spacing:.02em;font-size:1rem;color:var(--muted);font-weight:400}
+.check input{width:22px;height:22px;flex:none;accent-color:#e879f9;border-radius:0;cursor:pointer;box-shadow:none}
+.check input:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+form .btn{justify-self:start}
+
+/* ---------- table ---------- */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);box-shadow:0 0 26px rgba(129,140,248,.25)}
+table{width:100%;border-collapse:collapse;min-width:540px;background:rgba(9,11,30,.94)}
+caption{text-align:left;padding:0}
+thead th{
+  text-align:left;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:#050b18;background:var(--grad);
+  padding:14px 18px;font-weight:900;
+}
+tbody td{padding:16px 18px;border-top:1px solid rgba(165,180,252,.28);color:var(--muted)}
+tbody td:first-child{color:#fff;font-weight:900;letter-spacing:-.01em}
+tbody tr:hover td{background:rgba(103,232,249,.08)}
+.status{display:inline-block;padding:5px 12px;border-radius:var(--radius-pill);font-size:.74rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--cyan);color:#a5f3fc;box-shadow:0 0 12px rgba(103,232,249,.35)}
+.status.done{border-color:var(--pink);color:#fbcfe8;box-shadow:0 0 12px rgba(240,171,252,.4)}
+
+/* ---------- footer ---------- */
+footer{margin-top:26px;padding:34px 0 42px;border-top:1px solid transparent;position:relative}
+footer::before{content:"";position:absolute;top:-1px;left:0;right:0;height:2px;background:var(--grad);box-shadow:0 0 16px rgba(103,232,249,.8)}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.footer-inner strong{font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:1.05rem}
+.footer-inner p{margin:4px 0 0;color:var(--muted)}
+.footer-brand{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .features,.pricing{grid-template-columns:1fr 1fr}
+  .card:nth-child(2){transform:none}
+  .card:nth-child(3){grid-column:1/-1}
+  header{position:static}
+  .navbar{border-radius:22px;flex-wrap:wrap;padding:16px}
+  nav{order:3;width:100%}
+  nav ul{justify-content:flex-start}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 24px)}
+  h1{font-size:clamp(2.7rem,14vw,4rem)}
+  .hero{padding-top:34px}
+  .hero-fig img{min-height:220px;height:240px}
+  .features,.pricing{grid-template-columns:1fr}
+  .card:nth-child(3){grid-column:auto}
+  form{grid-template-columns:1fr}
+  .form-panel{padding:22px 18px}
+  .actions .btn{flex:1 1 100%}
+  .hero-meta{flex-wrap:wrap;gap:14px}
+  .brand{font-size:.95rem}
+  .btn-nav{margin-left:auto}
+  nav a{padding:9px 12px}
+}
+
+/* ---------- SHOWCASE MOTION LAYER: holographic shimmer ---------- */
+@keyframes holographicShimmerWipeIn{
+  from{opacity:0;transform:translateX(-26px) translateY(var(--rv-y,0px)) skewX(-3deg)}
+  to{opacity:1;transform:translateX(0) translateY(var(--rv-y,0px)) skewX(0deg)}
+}
+@keyframes holographicShimmerSweep{
+  0%{opacity:0;transform:translateX(-190%) skewX(-18deg)}
+  18%{opacity:.9}
+  72%{opacity:.9}
+  100%{opacity:0;transform:translateX(360%) skewX(-18deg)}
+}
+@keyframes heroPhotoShine{
+  0%{opacity:0;transform:translateX(-190%) skewX(-18deg)}
+  3%{opacity:.9}
+  12%{opacity:.9}
+  14%{opacity:0;transform:translateX(360%) skewX(-18deg)}
+  15%{opacity:0;transform:translateX(360%) skewX(-18deg)}
+  100%{opacity:0;transform:translateX(360%) skewX(-18deg)}
+}
+/* hero entrance: centre headline first, then outward in 126ms steps; last ends at 504+876=1380ms */
+.hero{position:relative;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;top:-4%;bottom:-4%;left:0;width:36%;z-index:4;pointer-events:none;
+  background:linear-gradient(100deg,transparent 0%,rgba(103,232,249,.34) 34%,rgba(165,180,252,.40) 50%,rgba(240,171,252,.34) 66%,transparent 100%);
+  mix-blend-mode:screen;opacity:0;transform:translateX(-190%) skewX(-18deg);will-change:transform;
+  animation:holographicShimmerSweep 876ms cubic-bezier(0.16,1,0.3,1) 126ms backwards,heroPhotoShine 10s linear 1200ms infinite;
+}
+.hero h1{animation:holographicShimmerWipeIn 876ms cubic-bezier(0.16,1,0.3,1) 0ms backwards}
+.hero .eyebrow{animation:holographicShimmerWipeIn 876ms cubic-bezier(0.16,1,0.3,1) 126ms backwards}
+.hero-fig{animation:holographicShimmerWipeIn 876ms cubic-bezier(0.16,1,0.3,1) 252ms backwards;will-change:transform}
+.hero-copy p{animation:holographicShimmerWipeIn 876ms cubic-bezier(0.16,1,0.3,1) 378ms backwards}
+.hero .actions{animation:holographicShimmerWipeIn 876ms cubic-bezier(0.16,1,0.3,1) 378ms backwards}
+.hero-meta{animation:holographicShimmerWipeIn 876ms cubic-bezier(0.16,1,0.3,1) 504ms backwards}
+/* signature ambient: the hero shine band (second animation above) crosses the hero photo once per 10s */
+/* button shimmer-sweep on hover + press */
+.btn{position:relative;overflow:hidden}
+.btn::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:linear-gradient(105deg,transparent 28%,rgba(255,255,255,.55) 50%,transparent 72%);
+  transform:translateX(-165%) skewX(-20deg);
+  transition:transform .55s cubic-bezier(0.16,1,0.3,1),opacity .3s ease;
+}
+.btn:hover::after{opacity:1;transform:translateX(165%) skewX(-20deg)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+/* card photo shine on hover */
+.card::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
+  background:linear-gradient(105deg,transparent 28%,rgba(103,232,249,.30) 46%,rgba(240,171,252,.32) 55%,transparent 74%);
+  mix-blend-mode:screen;transform:translateX(-135%) skewX(-16deg);
+  transition:transform .65s cubic-bezier(0.16,1,0.3,1),opacity .35s ease;
+}
+.card:hover::after{opacity:1;transform:translateX(135%) skewX(-16deg)}
+/* scroll reveals below the fold: same holographic wipe, classes added by the observer script.
+   --rv-y preserves the second card's resting 22px offset so the end state matches the static layout. */
+.card:nth-child(2){--rv-y:22px}
+.rv{opacity:0}
+.rv.revealed{opacity:1;animation:holographicShimmerWipeIn 876ms cubic-bezier(0.16,1,0.3,1) backwards}
+.features .card:nth-child(2).revealed{animation-delay:126ms}
+.features .card:nth-child(3).revealed{animation-delay:252ms}
+.pricing .price-card:nth-child(2).revealed{animation-delay:126ms}
+.pricing .price-card:nth-child(3).revealed{animation-delay:252ms}
+@media (max-width:900px){
+  .card:nth-child(2){--rv-y:0px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  html{scroll-behavior:auto!important}
+  .rv,.rv.revealed{opacity:1!important}
+  .hero::before,.btn::after,.card::after{opacity:0!important}
+  .hero h1,.hero .eyebrow,.hero-fig,.hero-copy p,.hero .actions,.hero-meta{opacity:1!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="navbar">
+      <a class="brand" href="#">Hearthlight <em>Studio</em></a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#" class="active" aria-current="page">Home</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-primary btn-nav" href="#contact">Book a consult</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero" id="about">
+      <p class="eyebrow">Interior design studio</p>
+      <h1>Rooms that feel like morning light.</h1>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p>We design calm, practical homes for busy families, from first sketch to final shelf.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#contact">Start a project</a>
+            <a class="btn btn-secondary" href="#work">See our work</a>
+          </div>
+          <div class="hero-meta" aria-hidden="true">
+            <div><b>120+</b><span>Homes shaped</span></div>
+            <div><b>09–5</b><span>Mon to Fri</span></div>
+            <div><b>Ada, OK</b><span>Studio base</span></div>
+          </div>
+        </div>
+        <figure class="hero-fig corner">
+          <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&amp;w=1600&amp;auto=format&amp;fit=crop" alt="Bright futuristic living room with a curved sofa, pale wood and soft iridescent daylight reflections" width="1600" height="1000">
+          <figcaption>Morning light / Living space 01</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="services" aria-label="Services">
+      <p class="kicker">What we do</p>
+      <div class="features">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Open-plan futuristic kitchen and living interior with sculptural furniture and cool luminous edges" width="1200" height="800" loading="lazy">
+          <div class="body"><span class="num">01 / Layout</span><h3>Space planning</h3><p>Layouts that fit how you actually live, not how a catalog imagines it.</p></div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Calm living room with natural wood, linen upholstery and a green wall washed in soft daylight" width="1200" height="800" loading="lazy">
+          <div class="body"><span class="num">02 / Material</span><h3>Natural materials</h3><p>Wood, linen, stone and clay, chosen to age well and clean easily.</p></div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Modern interior with layered warm lamps and glowing light against pale walls" width="1200" height="800" loading="lazy">
+          <div class="body"><span class="num">03 / Light</span><h3>Lighting design</h3><p>Warm, layered light for early mornings and long evenings.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-label="Pricing">
+      <p class="kicker">Ways to work together</p>
+      <h2>Simple pricing</h2>
+      <div class="pricing">
+        <article class="price-card">
+          <h3>Refresh</h3>
+          <p class="price">$450</p>
+          <p>One room, paint, textiles and a new layout.</p>
+          <a class="btn btn-secondary" href="#contact">Choose Refresh</a>
+        </article>
+        <article class="price-card featured">
+          <span class="tag">Most chosen</span>
+          <h3>Whole home</h3>
+          <p class="price">$2,400</p>
+          <p>Every room, start to finish, one calm plan.</p>
+          <a class="btn btn-primary" href="#contact">Choose Whole home</a>
+        </article>
+        <article class="price-card">
+          <h3>Consult</h3>
+          <p class="price">$95</p>
+          <p>One hour, your questions, a written action list.</p>
+          <a class="btn btn-secondary" href="#contact">Choose Consult</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="form-heading">
+      <div class="form-panel corner">
+        <h2 id="form-heading">Tell us about your project</h2>
+        <form action="#" method="get">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="type">Project type</label>
+            <select id="type" name="type">
+              <option>One room</option>
+              <option>Whole home</option>
+              <option>Consult</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="check" for="flex"><input id="flex" name="flexible" type="checkbox"> I have a flexible timeline</label>
+          </div>
+          <div class="field full">
+            <button class="btn btn-primary" type="submit">Send enquiry</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="work" aria-labelledby="table-heading">
+      <p class="kicker">Selected work</p>
+      <h2 id="table-heading">Recent projects</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Project</th><th scope="col">Lead</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Maple Street Kitchen</td><td>Ada</td><td><span class="status done">Complete</span></td></tr>
+            <tr><td>Hillcrest Reading Nook</td><td>Ada</td><td><span class="status">In progress</span></td></tr>
+            <tr><td>Sunrise Porch</td><td>Norman</td><td><span class="status done">Complete</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>
+      <strong class="footer-brand">Hearthlight Studio, Ada, Oklahoma</strong>
+      <p>Open Monday to Friday, 9 to 5.</p>
+    </div>
+    <a class="btn btn-secondary" href="#contact">Book a consult</a>
+  </div>
+</footer>
+<script>
+(function(){
+  var sel='#services .kicker, #services .card, section[aria-label="Pricing"] .kicker, section[aria-label="Pricing"] h2, .pricing .price-card, .form-panel, #work .kicker, #work h2, .table-wrap';
+  var els=document.querySelectorAll(sel);
+  els.forEach(function(el){el.classList.add('rv');});
+  if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('revealed');});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('revealed');io.unobserve(en.target);}
+    });
+  },{threshold:0.15,rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>
+
+
+
