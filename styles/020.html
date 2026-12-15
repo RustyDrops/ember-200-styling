@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearthlight Studio — Champagne Elegance</title>
+<style>
+  :root{
+    --cream:#fdf8ee;
+    --cream-deep:#f6ecd7;
+    --paper:#fffdf7;
+    --ink:#2e2114;
+    --ink-soft:#4a3823;
+    --champagne:#8a6d2f;
+    --champagne-bright:#c9a45c;
+    --hairline:#d8c49a;
+    --hairline-dark:#8a6d2f;
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:var(--serif);
+    font-size:18px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    overflow-x:clip;
+  }
+  img{display:block;max-width:100%}
+  a{color:var(--ink)}
+  :focus-visible{
+    outline:3px solid var(--champagne);
+    outline-offset:3px;
+  }
+  ::selection{background:var(--cream-deep);color:var(--ink)}
+
+  /* ---- Header: plain top row, text links, no boxed nav ---- */
+  header.site-header{
+    max-width:1180px;
+    margin:0 auto;
+    padding:26px 28px 20px;
+    display:flex;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:14px 36px;
+    border-bottom:1px solid var(--hairline);
+    position:relative;
+  }
+  header.site-header::after{
+    content:"";
+    position:absolute;left:28px;right:28px;bottom:4px;
+    border-bottom:1px solid var(--hairline);
+  }
+  .brand{
+    font-size:24px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    text-decoration:none;
+    font-weight:400;
+    white-space:nowrap;
+  }
+  .brand em{font-style:italic;text-transform:none;letter-spacing:0;color:var(--champagne)}
+  nav.main-nav{
+    display:flex;flex-wrap:wrap;gap:8px 30px;
+    margin-left:auto;
+    align-items:baseline;
+  }
+  nav.main-nav a{
+    font-family:var(--sans);
+    font-size:13px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    text-decoration:none;
+    padding:4px 2px;
+    border-bottom:1px solid transparent;
+  }
+  nav.main-nav a:hover{
+    font-style:italic;
+    border-bottom-color:var(--champagne);
+    color:var(--champagne);
+  }
+  nav.main-nav a:active{color:var(--ink);border-bottom-color:var(--ink)}
+
+  /* ---- Buttons: thin-outline pills ---- */
+  .btn{
+    display:inline-block;
+    font-family:var(--sans);
+    font-size:13px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    text-decoration:none;
+    padding:13px 30px;
+    border-radius:999px;
+    border:1px solid var(--ink);
+    background:transparent;
+    color:var(--ink);
+    cursor:pointer;
+    transition:background .2s ease,color .2s ease,border-color .2s ease;
+  }
+  .btn:hover{background:var(--cream-deep);border-color:var(--champagne);font-style:italic}
+  .btn:active{background:var(--ink);color:var(--cream)}
+  .btn:disabled,.btn[disabled]{opacity:.45;cursor:not-allowed;pointer-events:none}
+  .btn-primary{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+  .btn-primary:hover{background:var(--champagne);border-color:var(--champagne);color:#fff}
+  .btn-primary:active{background:var(--ink-soft);color:var(--cream)}
+  .btn-small{padding:9px 22px;font-size:12px}
+  .header-cta{margin-left:6px}
+
+  /* ---- Layout: narrow reading column ---- */
+  main{overflow-x:hidden;overflow-x:clip}
+  .reading{
+    max-width:680px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+  .wide{
+    max-width:1020px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---- Hero ---- */
+  .hero{padding:64px 0 0;text-align:left}
+  .eyebrow{
+    font-family:var(--sans);
+    font-size:12px;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--champagne);
+    margin:0 0 18px;
+    display:flex;align-items:center;gap:14px;
+  }
+  .eyebrow::after{content:"";flex:0 0 64px;border-top:1px solid var(--champagne-bright)}
+  h1{
+    font-size:clamp(42px,7vw,68px);
+    line-height:1.05;
+    font-weight:400;
+    letter-spacing:-.01em;
+    margin:0 0 22px;
+    max-width:12ch;
+  }
+  h1 em{font-style:italic;color:var(--champagne)}
+  .hero p.lede{
+    font-size:20px;
+    line-height:1.6;
+    color:var(--ink-soft);
+    max-width:52ch;
+    margin:0 0 34px;
+    font-style:italic;
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:48px}
+
+  /* ---- Full-bleed photographs between sections ---- */
+  figure.full-bleed{
+    margin:0;
+    width:100vw;
+    position:relative;
+    left:50%;
+    right:50%;
+    margin-left:-50vw;
+    margin-right:-50vw;
+  }
+  figure.full-bleed img{
+    width:100%;
+    height:min(58vh,560px);
+    object-fit:cover;
+  }
+  figure.full-bleed figcaption{
+    max-width:680px;
+    margin:0 auto;
+    padding:14px 24px 0;
+    font-style:italic;
+    font-size:15px;
+    color:var(--ink-soft);
+    text-align:center;
+  }
+  .photo-break{margin:64px 0 0}
+  .photo-break.flush{margin-top:0}
+
+  /* ---- Section headings: editorial, not boxed ---- */
+  section{padding:72px 0 0}
+  h2{
+    font-size:clamp(30px,4.5vw,42px);
+    font-weight:400;
+    line-height:1.15;
+    margin:0 0 12px;
+  }
+  h2 em{font-style:italic;color:var(--champagne)}
+  .section-intro{
+    font-style:italic;
+    color:var(--ink-soft);
+    max-width:54ch;
+    margin:0 0 36px;
+  }
+  .rule{
+    border:0;
+    border-top:3px double var(--hairline-dark);
+    margin:0 0 36px;
+  }
+
+  /* ---- Feature cards: hairline ledger, no filled boxes ---- */
+  .features{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:0;
+    border-top:1px solid var(--hairline);
+  }
+  .card{
+    padding:28px 26px 10px 0;
+  }
+  .card + .card{border-left:1px solid var(--hairline);padding-left:26px}
+  .card .numeral{
+    font-style:italic;
+    font-size:28px;
+    color:var(--champagne);
+    display:block;
+    margin-bottom:10px;
+  }
+  .card h3{
+    font-size:23px;font-weight:400;margin:0 0 10px;line-height:1.25;
+  }
+  .card h3::after{
+    content:"";display:block;width:36px;border-top:1px solid var(--champagne-bright);margin-top:12px;
+  }
+  .card p{margin:0;color:var(--ink-soft);font-size:17px}
+
+  /* ---- Pricing row: tall thin-outline panels ---- */
+  .pricing{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    align-items:stretch;
+  }
+  .price-card{
+    border:1px solid var(--hairline-dark);
+    background:var(--paper);
+    padding:32px 26px 30px;
+    text-align:center;
+    display:flex;flex-direction:column;
+  }
+  .price-card.featured{
+    background:var(--ink);
+    color:var(--cream);
+    border-color:var(--ink);
+  }
+  .price-card.featured p{color:#f0e3c8}
+  .price-card .plan{
+    font-family:var(--sans);font-size:12px;letter-spacing:.24em;text-transform:uppercase;
+    margin:0 0 14px;color:var(--champagne);
+  }
+  .price-card.featured .plan{color:var(--champagne-bright)}
+  .price-card .amount{
+    font-size:44px;line-height:1;margin:0 0 14px;font-weight:400;
+  }
+  .price-card .amount em{font-style:italic;font-size:26px;color:var(--champagne)}
+  .price-card.featured .amount em{color:var(--champagne-bright)}
+  .price-card p{margin:0;color:var(--ink-soft);font-style:italic;font-size:16px}
+
+  /* ---- Form: underlined fields on cream ---- */
+  form.enquiry{max-width:680px}
+  .field{margin-bottom:28px}
+  .field label{
+    display:block;
+    font-family:var(--sans);
+    font-size:12px;letter-spacing:.20em;text-transform:uppercase;
+    color:var(--ink);
+    margin-bottom:8px;
+  }
+  .field label em{text-transform:none;letter-spacing:0;font-family:var(--serif);color:var(--champagne)}
+  input[type="text"],input[type="email"],select{
+    width:100%;
+    font-family:var(--serif);
+    font-size:18px;
+    color:var(--ink);
+    background:transparent;
+    border:0;
+    border-bottom:1px solid var(--hairline-dark);
+    border-radius:0;
+    padding:10px 2px 12px;
+    appearance:none;
+    -webkit-appearance:none;
+  }
+  select{
+    background-image:linear-gradient(45deg,transparent 50%,var(--champagne) 50%),linear-gradient(135deg,var(--champagne) 50%,transparent 50%);
+    background-position:calc(100% - 18px) 55%,calc(100% - 12px) 55%;
+    background-size:6px 6px,6px 6px;
+    background-repeat:no-repeat;
+    padding-right:36px;
+    cursor:pointer;
+  }
+  input::placeholder{color:#7a5f33;font-style:italic}
+  input:hover,select:hover{border-bottom-color:var(--ink)}
+  input:focus,select:focus{outline:3px solid var(--champagne);outline-offset:2px;border-bottom-color:var(--ink)}
+  input:disabled,select:disabled{opacity:.5;cursor:not-allowed}
+  .check-field{
+    display:flex;gap:14px;align-items:flex-start;
+    font-family:var(--serif);font-size:17px;font-style:italic;color:var(--ink-soft);
+    cursor:pointer;margin-bottom:34px;
+  }
+  .check-field input[type="checkbox"]{
+    width:20px;height:20px;flex:0 0 20px;margin-top:4px;
+    accent-color:var(--champagne);
+    border:1px solid var(--hairline-dark);
+    cursor:pointer;
+  }
+
+  /* ---- Table: editorial ledger ---- */
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{
+    width:100%;border-collapse:collapse;
+    font-size:17px;min-width:520px;
+  }
+  caption{text-align:left;font-style:italic;color:var(--ink-soft);padding-bottom:12px}
+  thead th{
+    font-family:var(--sans);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    font-weight:400;color:var(--champagne);text-align:left;
+    padding:0 16px 12px 0;
+    border-bottom:3px double var(--hairline-dark);
+  }
+  tbody td{
+    padding:18px 16px 18px 0;
+    border-bottom:1px solid var(--hairline);
+    vertical-align:top;
+  }
+  tbody tr:hover td{background:var(--cream-deep)}
+  td.project{font-size:19px}
+  td.project em{display:block;font-size:14px;color:var(--ink-soft);font-style:italic}
+  .status{
+    font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    border:1px solid var(--hairline-dark);border-radius:999px;
+    padding:5px 13px;white-space:nowrap;display:inline-block;color:var(--ink);
+  }
+  .status.complete{background:var(--paper)}
+  .status.progress{font-style:italic;text-transform:none;letter-spacing:.02em;font-family:var(--serif);font-size:14px;border-style:dashed}
+
+  /* ---- Footer ---- */
+  footer.site-footer{
+    margin-top:84px;
+    border-top:3px double var(--hairline-dark);
+    padding:44px 24px 52px;
+    text-align:center;
+  }
+  footer .footer-brand{
+    font-size:22px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px;
+  }
+  footer .footer-brand em{font-style:italic;text-transform:none;letter-spacing:0;color:var(--champagne)}
+  footer p{margin:4px 0;color:var(--ink-soft);font-style:italic;font-size:16px}
+  footer .ornament{color:var(--champagne);letter-spacing:.5em;margin-bottom:16px;font-size:14px}
+
+  /* ---- Showcase motion layer: champagne stack fan ---- */
+  @keyframes champagneeleganceStackFanIn{
+    from{opacity:0;transform:translate3d(20px,20px,0) rotate(2deg) scale(.985)}
+    to{opacity:1;transform:translate3d(0,0,0) rotate(0deg) scale(1)}
+  }
+  @keyframes champagneeleganceOffsetBreathe{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-2px)}
+  }
+  .site-header,.hero .eyebrow,.hero h1,.hero p.lede,.hero-actions,main>figure.full-bleed:first-of-type{
+    animation:champagneeleganceStackFanIn 860ms cubic-bezier(0.22,1,0.36,1) backwards;
+  }
+  .site-header{animation-delay:0ms}
+  .hero .eyebrow{animation-delay:80ms}
+  .hero h1{animation-delay:160ms}
+  .hero p.lede{animation-delay:240ms}
+  .hero-actions{animation-delay:320ms}
+  main>figure.full-bleed:first-of-type{animation-delay:400ms}
+  main>figure.full-bleed:first-of-type img{will-change:transform}
+  .pricing{will-change:transform;animation:champagneeleganceOffsetBreathe 7s ease-in-out infinite}
+  .features,.pricing{perspective:900px}
+  .card,.price-card{transform-origin:50% 100%;transition:transform .5s cubic-bezier(0.34,1.35,0.64,1),opacity .5s cubic-bezier(0.22,1,0.36,1)}
+  .features:hover .card:nth-child(1){transform:rotate(-1.1deg) translate3d(-4px,2px,0)}
+  .features:hover .card:nth-child(2){transform:translate3d(0,-6px,0)}
+  .features:hover .card:nth-child(3){transform:rotate(1.1deg) translate3d(4px,2px,0)}
+  .card:hover{transform:translate3d(0,-5px,0)}
+  .pricing:hover .price-card:nth-child(1){transform:rotate(-1deg) translate3d(-3px,2px,0)}
+  .pricing:hover .price-card:nth-child(2){transform:translate3d(0,-8px,0) scale(1.02)}
+  .pricing:hover .price-card:nth-child(3){transform:rotate(1deg) translate3d(3px,2px,0)}
+  .price-card:hover{transform:translate3d(0,-6px,0)}
+  .price-card.featured:hover{transform:translate3d(0,-10px,0) scale(1.02)}
+  .btn{transition:background .2s ease,color .2s ease,border-color .2s ease,transform .18s cubic-bezier(0.34,1.4,0.64,1)}
+  .btn:active{transform:translateY(1px) scale(.98)}
+  .btn-primary:active{transform:translateY(1px) scale(.98)}
+  nav.main-nav a{transition:color .2s ease,border-color .2s ease,transform .18s cubic-bezier(0.34,1.4,0.64,1)}
+  nav.main-nav a:active{transform:translateY(1px) scale(.98)}
+  .btn:focus-visible,nav.main-nav a:focus-visible,.brand:focus-visible,input:focus-visible,select:focus-visible,.check-field input[type="checkbox"]:focus-visible{
+    outline:3px solid var(--champagne);outline-offset:3px;
+  }
+  .js-reveal .reveal{opacity:0;transform:translate3d(20px,20px,0) rotate(2deg) scale(.985)}
+  .js-reveal figure.full-bleed.reveal{transform:translate3d(0,20px,0) rotate(.5deg)}
+  .js-reveal .reveal.revealed{
+    opacity:1;transform:none;
+    animation:champagneeleganceStackFanIn 860ms cubic-bezier(0.22,1,0.36,1) backwards;
+  }
+  .features .card.revealed{animation-delay:calc(var(--fan-delay,0ms))}
+  .features .card:nth-child(1){--fan-delay:0ms}
+  .features .card:nth-child(2){--fan-delay:80ms}
+  .features .card:nth-child(3){--fan-delay:160ms}
+  .pricing .price-card:nth-child(1){--fan-delay:0ms}
+  .pricing .price-card:nth-child(2){--fan-delay:80ms}
+  .pricing .price-card:nth-child(3){--fan-delay:160ms}
+  .pricing .price-card.revealed{animation-delay:calc(var(--fan-delay,0ms))}
+
+  /* ---- Responsive: 390px ---- */
+  @media (max-width:720px){
+    body{font-size:17px}
+    header.site-header{padding:22px 18px 16px;gap:10px}
+    header.site-header::after{left:18px;right:18px}
+    nav.main-nav{margin-left:0;width:100%;gap:6px 20px}
+    .header-cta{margin-left:0}
+    .hero{padding-top:44px}
+    h1{max-width:none}
+    .features,.pricing{grid-template-columns:1fr}
+    .card{padding:24px 0 18px}
+    .card + .card{border-left:0;border-top:1px solid var(--hairline);padding-left:0}
+    .pricing{gap:14px}
+    section{padding-top:56px}
+    figure.full-bleed img{height:300px}
+    table{min-width:0;font-size:16px}
+    .table-wrap{overflow-x:visible}
+    thead th,tbody td{padding-right:10px}
+    .features:hover .card:nth-child(1),.features:hover .card:nth-child(3),
+    .pricing:hover .price-card:nth-child(1),.pricing:hover .price-card:nth-child(3){transform:translate3d(0,-3px,0)}
+    .features:hover .card:nth-child(2),.pricing:hover .price-card:nth-child(2){transform:translate3d(0,-5px,0)}
+    .price-card.featured:hover{transform:translate3d(0,-6px,0) scale(1.01)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{
+      animation:none !important;
+      transition:none !important;
+      scroll-behavior:auto !important;
+    }
+    .btn{transition:none}
+    .site-header,.hero .eyebrow,.hero h1,.hero p.lede,.hero-actions,main>figure.full-bleed:first-of-type,
+    .pricing,.card,.price-card,
+    .js-reveal .reveal,.js-reveal .reveal.revealed{
+      opacity:1 !important;
+      transform:none !important;
+      animation:none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="#">Hearthlight <em>Studio</em></a>
+  <nav class="main-nav" aria-label="Main navigation">
+    <a href="#">Home</a>
+    <a href="#">Work</a>
+    <a href="#">Services</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+    <a class="btn btn-small header-cta" href="#enquiry">Book a consult</a>
+  </nav>
+</header>
+
+<main>
+  <!-- Hero -->
+  <div class="reading">
+    <section class="hero" style="padding-top:64px">
+      <p class="eyebrow">Interior design studio</p>
+      <h1>Rooms that feel like <em>morning light.</em></h1>
+      <p class="lede">We design calm, practical homes for busy families, from first sketch to final shelf.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#enquiry">Start a project</a>
+        <a class="btn" href="#work">See our work</a>
+      </div>
+    </section>
+  </div>
+
+  <figure class="full-bleed">
+    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1800&auto=format&fit=crop" alt="Calm, elegant living room in cream and champagne tones with a soft sofa, warm wood and morning light through tall windows" width="1800" height="1000">
+    <figcaption>A quiet sitting room in cream linen and pale oak, dressed for slow mornings.</figcaption>
+  </figure>
+  <!-- Feature cards -->
+  <div class="wide">
+    <section aria-labelledby="features-heading">
+      <hr class="rule reveal">
+      <h2 id="features-heading" class="reveal">Considered, <em>room by room.</em></h2>
+      <p class="section-intro reveal">Three quiet disciplines shape every home we make.</p>
+      <div class="features">
+        <article class="card reveal">
+          <span class="numeral">i.</span>
+          <h3>Space planning</h3>
+          <p>Layouts that fit how you actually live, not how a catalog imagines it.</p>
+        </article>
+        <article class="card reveal">
+          <span class="numeral">ii.</span>
+          <h3>Natural materials</h3>
+          <p>Wood, linen, stone and clay, chosen to age well and clean easily.</p>
+        </article>
+        <article class="card reveal">
+          <span class="numeral">iii.</span>
+          <h3>Lighting design</h3>
+          <p>Warm, layered light for early mornings and long evenings.</p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <figure class="full-bleed photo-break reveal">
+    <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1800&auto=format&fit=crop" alt="Elegant dining and living space with cream upholstered chairs, champagne metallic accents and soft natural light" width="1800" height="1000" loading="lazy">
+    <figcaption>Champagne accents, natural linen and warm layered light for long evenings.</figcaption>
+  </figure>
+
+  <!-- Pricing -->
+  <div class="wide">
+    <section aria-labelledby="pricing-heading">
+      <hr class="rule reveal">
+      <h2 id="pricing-heading" class="reveal">Simple, <em>honest pricing.</em></h2>
+      <p class="section-intro reveal">Choose the depth of help your home needs right now.</p>
+      <div class="pricing">
+        <article class="price-card reveal">
+          <p class="plan">Refresh</p>
+          <p class="amount">$450</p>
+          <p>One room, paint, textiles and a new layout.</p>
+        </article>
+        <article class="price-card featured reveal">
+          <p class="plan">Whole home</p>
+          <p class="amount">$2,400</p>
+          <p>Every room, start to finish, one calm plan.</p>
+        </article>
+        <article class="price-card reveal">
+          <p class="plan">Consult</p>
+          <p class="amount">$95</p>
+          <p>One hour, your questions, a written action list.</p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <figure class="full-bleed photo-break reveal">
+    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=1800&auto=format&fit=crop" alt="Elegant reading chair and side table in warm cream tones beside a window, with wood and woven textures" width="1800" height="1000" loading="lazy">
+    <figcaption>Natural materials — wood, linen, stone and clay — chosen to age well.</figcaption>
+  </figure>
+
+  <!-- Form -->
+  <div class="reading">
+    <section aria-labelledby="form-heading" class="reveal">
+      <hr class="rule">
+      <h2 id="form-heading">Tell us about <em>your project</em></h2>
+      <p class="section-intro">A few lines is plenty. We reply within two working days.</p>
+      <form class="enquiry" id="enquiry" action="#" method="post">
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="project-type">Project type</label>
+          <select id="project-type" name="project-type">
+            <option value="one-room">One room</option>
+            <option value="whole-home">Whole home</option>
+            <option value="consult">Consult</option>
+          </select>
+        </div>
+        <label class="check-field" for="flexible">
+          <input type="checkbox" id="flexible" name="flexible">
+          <span>I have a flexible timeline</span>
+        </label>
+        <button class="btn btn-primary" type="submit">Send enquiry</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- Table -->
+  <div class="wide" id="work">
+    <section aria-labelledby="table-heading" class="reveal">
+      <hr class="rule">
+      <h2 id="table-heading">Recent <em>projects</em></h2>
+      <p class="section-intro">A small selection of homes recently finished, and one still taking shape.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Project</th><th scope="col">Designer</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="project">Maple Street Kitchen</td>
+              <td>Ada</td>
+              <td><span class="status complete">Complete</span></td>
+            </tr>
+            <tr>
+              <td class="project">Hillcrest Reading Nook</td>
+              <td>Ada</td>
+              <td><span class="status progress">In progress</span></td>
+            </tr>
+            <tr>
+              <td class="project">Sunrise Porch</td>
+              <td>Norman</td>
+              <td><span class="status complete">Complete</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer reveal">
+  <p class="ornament" aria-hidden="true">✦ ✦ ✦</p>
+  <p class="footer-brand">Hearthlight <em>Studio</em>, Ada, Oklahoma</p>
+  <p>Open Monday to Friday, 9 to 5.</p>
+</footer>
+<script>
+(function(){document.documentElement.classList.add('js-reveal');var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver'in window)){els.forEach(function(e){e.classList.add('revealed')});return;}var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('revealed');io.unobserve(en.target);}});},{threshold:.12,rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e);});})();
+</script>
+</body>
+</html>
+
+
+
+
+

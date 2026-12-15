@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearthlight Studio — Interior design studio</title>
+<style>
+  :root{
+    --navy:#0f2a44;
+    --navy-2:#1b4f7a;
+    --blue:#1b6ac9;
+    --ink:#16283c;
+    --muted:#3e556c;
+    --paper:#ffffff;
+    --wash:#eef2f5;
+    --wash-2:#e3eaf0;
+    --line:#0f2a44;
+    --line-soft:#b9c7d4;
+    --accent:#9a6a14;
+    --radius:0;
+    --shadow:5px 5px 0 var(--navy);
+    --shadow-sm:4px 4px 0 var(--navy);
+    --shadow-btn:4px 4px 0 var(--navy);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:Georgia,"Iowan Old Style","Times New Roman",Times,serif;
+    font-size:18px;line-height:1.65;color:var(--ink);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--navy-2);color:#fff}
+  a{color:var(--navy-2);text-underline-offset:3px}
+  img{display:block;max-width:100%}
+
+  /* ---------- single centered column ---------- */
+  .column{max-width:880px;margin:0 auto;padding:0 24px}
+  .label{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  }
+
+  /* ---------- header: centered wordmark, links underneath ---------- */
+  header.site{
+    border-bottom:3px solid var(--navy);
+    background:var(--paper);
+    text-align:center;
+    position:relative;
+  }
+  .header-inner{max-width:880px;margin:0 auto;padding:34px 24px 0;position:relative}
+  .wordmark{
+    font-size:34px;line-height:1.1;font-weight:400;letter-spacing:.01em;
+    color:var(--navy);text-decoration:none;display:inline-block;
+  }
+  .wordmark strong{font-weight:700}
+  .wordmark-sub{
+    margin-top:6px;color:var(--muted);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  }
+  .header-book{
+    position:absolute;top:34px;right:24px;
+  }
+  nav.main{margin-top:22px;border-top:1px solid var(--line-soft)}
+  nav.main ul{
+    list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:0;
+  }
+  nav.main a{
+    display:block;padding:14px 20px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--navy);text-decoration:none;
+    box-shadow:inset 0 0 0 transparent;
+  }
+  nav.main a:hover{background:var(--wash);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+  nav.main a:active{background:var(--wash-2)}
+  nav.main a:focus-visible,
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
+    outline:3px solid var(--blue);outline-offset:3px;
+  }
+
+  /* ---------- buttons: squares with hard offset shadow ---------- */
+  .btn{
+    display:inline-block;cursor:pointer;text-decoration:none;text-align:center;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    padding:15px 26px;border:2px solid var(--navy);
+    box-shadow:var(--shadow-btn);
+    transition:transform .12s ease,box-shadow .12s ease,background .12s ease;
+  }
+  .btn-primary{background:var(--navy);color:#fff}
+  .btn-primary:hover{background:var(--navy-2);transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--navy)}
+  .btn-primary:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--navy);background:var(--navy)}
+  .btn-secondary{background:var(--paper);color:var(--navy)}
+  .btn-secondary:hover{background:var(--wash);transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--navy)}
+  .btn-secondary:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--navy);background:var(--wash-2)}
+  .btn-sm{padding:11px 18px;font-size:12px}
+  .btn:disabled,.btn[disabled]{
+    background:var(--wash-2);color:var(--muted);border-color:var(--muted);
+    box-shadow:none;cursor:not-allowed;transform:none;opacity:.75;
+  }
+  .btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    text-align:center;padding:72px 0 0;
+  }
+  .eyebrow{color:var(--navy-2);display:flex;align-items:center;justify-content:center;gap:14px}
+  .eyebrow::before,.eyebrow::after{content:"";width:44px;height:2px;background:var(--navy)}
+  h1{
+    font-size:56px;line-height:1.08;font-weight:400;color:var(--navy);
+    letter-spacing:-.01em;margin:22px auto 0;max-width:680px;
+  }
+  h1 em{font-style:italic}
+  .hero p.lede{
+    font-size:21px;line-height:1.6;color:var(--muted);
+    max-width:560px;margin:22px auto 0;
+  }
+  .hero-actions{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+  figure.hero-photo{
+    margin:52px 0 0;border:2px solid var(--navy);box-shadow:8px 8px 0 var(--navy-2);
+    background:var(--wash);
+  }
+  figure.hero-photo img{width:100%;height:380px;object-fit:cover}
+  figcaption{
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    padding:12px 16px;border-top:2px solid var(--navy);background:var(--paper);text-align:left;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  }
+  figcaption .fig-right{color:var(--navy)}
+
+  /* ---------- sections ---------- */
+  section{padding:76px 0 0}
+  .section-head{text-align:center;margin-bottom:36px}
+  .section-head .label{color:var(--navy-2)}
+  h2{font-size:36px;line-height:1.15;font-weight:400;color:var(--navy);margin-top:10px}
+  .rule{width:56px;height:3px;background:var(--navy);margin:18px auto 0}
+
+  /* feature cards */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{
+    background:var(--paper);border:2px solid var(--navy);box-shadow:var(--shadow-sm);
+    padding:28px 24px 30px;text-align:left;
+  }
+  .card:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--navy)}
+  .card-index{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:12px;font-weight:700;letter-spacing:.14em;color:#fff;background:var(--navy-2);
+    display:inline-block;padding:4px 10px;margin-bottom:18px;
+  }
+  .card h3{font-size:23px;line-height:1.25;font-weight:400;color:var(--navy);margin-bottom:12px}
+  .card p{font-size:17px;line-height:1.6;color:var(--muted)}
+
+  figure.wide-photo{
+    margin:76px 0 0;border:2px solid var(--navy);box-shadow:var(--shadow);
+  }
+  figure.wide-photo img{width:100%;height:300px;object-fit:cover}
+  figure.wide-photo figcaption{border-top:2px solid var(--navy)}
+
+  /* ---------- pricing ---------- */
+  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+  .price-card{
+    border:2px solid var(--navy);background:var(--paper);box-shadow:var(--shadow-sm);
+    padding:30px 24px;text-align:center;display:flex;flex-direction:column;
+  }
+  .price-card.featured{background:var(--navy);color:#fff;box-shadow:6px 6px 0 var(--navy-2)}
+  .price-card.featured h3,.price-card.featured .price{color:#fff}
+  .price-card.featured p{color:#d6e2ee}
+  .price-card.featured .label{color:#f2c96b}
+  .price-card h3{font-size:24px;font-weight:400;color:var(--navy);margin:10px 0 6px}
+  .price{font-size:42px;line-height:1.1;color:var(--navy);margin:6px 0 14px}
+  .price-card p{font-size:16px;line-height:1.6;color:var(--muted);border-top:1px solid var(--line-soft);padding-top:16px}
+  .price-card.featured p{border-top-color:#3a5a7d}
+  .tag{
+    align-self:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    border:2px solid var(--navy);padding:5px 10px;margin-bottom:6px;background:var(--wash);color:var(--navy);
+  }
+  .price-card.featured .tag{background:#f2c96b;border-color:#f2c96b;color:var(--navy)}
+
+  /* ---------- form ---------- */
+  .form-panel{
+    border:2px solid var(--navy);box-shadow:8px 8px 0 var(--navy-2);background:var(--paper);
+    padding:40px 40px 42px;max-width:640px;margin:0 auto;
+  }
+  .form-panel form{display:grid;grid-template-columns:1fr 1fr;gap:22px 20px;margin-top:8px}
+  .field{display:flex;flex-direction:column;gap:8px;text-align:left}
+  .field.full{grid-column:1 / -1}
+  .field label{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);
+  }
+  .field input[type="text"],.field input[type="email"],.field select{
+    font-family:Georgia,"Times New Roman",serif;font-size:17px;color:var(--ink);
+    background:var(--paper);border:2px solid var(--navy);border-radius:0;
+    padding:13px 14px;width:100%;appearance:none;-webkit-appearance:none;
+  }
+  .field select{
+    background-image:linear-gradient(45deg,transparent 50%,var(--navy) 50%),linear-gradient(135deg,var(--navy) 50%,transparent 50%);
+    background-position:calc(100% - 22px) 55%,calc(100% - 15px) 55%;
+    background-size:7px 7px;background-repeat:no-repeat;padding-right:40px;cursor:pointer;
+  }
+  .field input::placeholder{color:#71879c;font-style:italic}
+  .field input:hover,.field select:hover{background-color:var(--wash)}
+  .field input:focus,.field select:focus{outline:3px solid var(--blue);outline-offset:2px;box-shadow:4px 4px 0 var(--navy)}
+  .field input:disabled,.field select:disabled{background:var(--wash-2);color:var(--muted);border-color:var(--muted);cursor:not-allowed}
+  .check{
+    grid-column:1 / -1;display:flex;align-items:center;gap:12px;cursor:pointer;
+    font-size:17px;color:var(--ink);
+  }
+  .check input[type="checkbox"]{
+    width:22px;height:22px;flex:0 0 22px;margin:0;cursor:pointer;
+    border:2px solid var(--navy);border-radius:0;appearance:none;-webkit-appearance:none;
+    background:var(--paper);display:grid;place-content:center;
+  }
+  .check input[type="checkbox"]::before{
+    content:"";width:12px;height:12px;transform:scale(0);background:var(--navy);
+  }
+  .check input[type="checkbox"]:checked::before{transform:scale(1)}
+  .check input[type="checkbox"]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .form-panel .btn{grid-column:1 / -1;justify-self:center;margin-top:6px;padding-left:44px;padding-right:44px}
+  .form-note{
+    grid-column:1 / -1;text-align:center;font-size:15px;color:var(--muted);font-style:italic;
+  }
+
+  /* ---------- table ---------- */
+  .table-wrap{border:2px solid var(--navy);box-shadow:var(--shadow);overflow-x:auto;background:var(--paper)}
+  table{width:100%;border-collapse:collapse;min-width:520px;text-align:left}
+  caption{
+    text-align:left;padding:14px 18px;border-bottom:2px solid var(--navy);background:var(--wash);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);
+  }
+  thead th{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:#fff;background:var(--navy);padding:13px 18px;border-bottom:2px solid var(--navy);
+  }
+  tbody td{padding:17px 18px;font-size:18px;color:var(--ink);border-bottom:1px solid var(--line-soft);vertical-align:middle}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:var(--wash)}
+  tbody tr:hover{background:var(--wash-2)}
+  td.status{white-space:nowrap}
+  .pill{
+    display:inline-block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    padding:5px 10px;border:2px solid var(--navy);box-shadow:3px 3px 0 var(--navy);background:var(--paper);color:var(--navy);
+  }
+  .pill.done{background:var(--navy-2);color:#fff}
+  .pill.live{background:#f2c96b;color:var(--navy)}
+
+  /* ---------- footer ---------- */
+  footer.site{
+    margin-top:88px;background:var(--navy);color:#fff;text-align:center;
+    border-top:6px solid var(--navy-2);
+  }
+  .footer-inner{max-width:880px;margin:0 auto;padding:46px 24px 42px}
+  .footer-word{font-size:26px;font-weight:400}
+  .footer-word strong{font-weight:700}
+  footer.site .label{color:#f2c96b;margin-top:10px}
+  footer.site p{font-size:16px;color:#d6e2ee;margin-top:14px}
+  .footer-line{width:56px;height:3px;background:#f2c96b;margin:20px auto 0}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:720px){
+    body{font-size:17px}
+    .header-book{position:static;margin-top:18px}
+    .wordmark{font-size:29px}
+    nav.main a{padding:12px 13px}
+    .hero{padding-top:52px}
+    h1{font-size:40px}
+    .hero p.lede{font-size:19px}
+    figure.hero-photo{box-shadow:5px 5px 0 var(--navy-2)}
+    figure.hero-photo img{height:230px}
+    figure.wide-photo img{height:200px}
+    section{padding-top:60px}
+    h2{font-size:30px}
+    .cards,.pricing{grid-template-columns:1fr}
+    .form-panel{padding:30px 22px 34px;box-shadow:5px 5px 0 var(--navy-2)}
+    .form-panel form{grid-template-columns:1fr}
+    .hero-actions .btn{flex:1 1 100%}
+    table{min-width:480px}
+    footer.site{margin-top:64px}
+  }
+  @media (max-width:400px){
+    .column,.header-inner,.footer-inner{padding-left:18px;padding-right:18px}
+    h1{font-size:35px}
+    nav.main ul{gap:2px}
+    nav.main a{padding:11px 9px;font-size:12px}
+    .btn{padding-left:18px;padding-right:18px}
+  }
+
+  /* ---------- SHOWCASE MOTION LAYER: edges meet ---------- */
+  html,body{overflow-x:hidden}
+  @keyframes enterprisesaasEdgesInIn{
+    from{opacity:0;transform:translateX(calc(var(--edge-dir,-1) * 42px))}
+    to{opacity:1;transform:translateX(0)}
+  }
+  @keyframes enterprisesaasEdgeBreathe{
+    from{opacity:.35}
+    to{opacity:1}
+  }
+  /* Hero entrance: alternating edges, 61ms step, 611ms settle (total 855ms) */
+  .hero .eyebrow{
+    --edge-dir:-1;
+    animation:enterprisesaasEdgesInIn 611ms cubic-bezier(0.34,1.3,0.64,1) 0ms both;
+    will-change:opacity;
+  }
+  .hero h1{
+    --edge-dir:1;
+    animation:enterprisesaasEdgesInIn 611ms cubic-bezier(0.34,1.3,0.64,1) 61ms both;
+  }
+  .hero p.lede{
+    --edge-dir:-1;
+    animation:enterprisesaasEdgesInIn 611ms cubic-bezier(0.34,1.3,0.64,1) 122ms both;
+  }
+  .hero-actions{
+    --edge-dir:1;
+    animation:enterprisesaasEdgesInIn 611ms cubic-bezier(0.34,1.3,0.64,1) 183ms both;
+  }
+  figure.hero-photo{
+    --edge-dir:-1;
+    animation:enterprisesaasEdgesInIn 611ms cubic-bezier(0.34,1.3,0.64,1) 244ms both;
+    will-change:transform,opacity;
+  }
+  /* Signature ambient (only one): the eyebrow edge bars breathe inward */
+  .eyebrow::before,.eyebrow::after{
+    animation:enterprisesaasEdgeBreathe 5s ease-in-out infinite alternate;
+  }
+  /* Scroll reveals: only hidden once JS has flagged the document (no-JS stays visible) */
+  .motion-on .reveal{
+    opacity:0;
+    transform:translateX(calc(var(--edge-dir,-1) * 44px));
+    transition:transform 611ms cubic-bezier(0.34,1.3,0.64,1),opacity 450ms ease;
+  }
+  .motion-on .reveal.is-revealed{opacity:1;transform:translateX(0)}
+  main.column > section:nth-of-type(odd) .reveal{--edge-dir:-1}
+  main.column > section:nth-of-type(even) .reveal{--edge-dir:1}
+  figure.wide-photo.reveal{--edge-dir:1}
+  .footer-inner.reveal{--edge-dir:-1}
+  .motion-on .cards .card:nth-child(1),.motion-on .pricing .price-card:nth-child(1){--edge-dir:-1;transition-delay:0ms}
+  .motion-on .cards .card:nth-child(2),.motion-on .pricing .price-card:nth-child(2){--edge-dir:1;transition-delay:61ms}
+  .motion-on .cards .card:nth-child(3),.motion-on .pricing .price-card:nth-child(3){--edge-dir:-1;transition-delay:122ms}
+  /* Cards: hard shadow slides in from the alternating edge */
+  .card,.price-card{transition:transform .18s ease,box-shadow .18s ease}
+  .cards .card:nth-child(odd):hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--navy);transition:transform .18s ease,box-shadow .18s ease}
+  .cards .card:nth-child(even):hover{transform:translate(2px,-2px);box-shadow:-8px 8px 0 var(--navy);transition:transform .18s ease,box-shadow .18s ease}
+  .pricing .price-card:nth-child(odd):hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--navy);transition:transform .18s ease,box-shadow .18s ease}
+  .pricing .price-card:nth-child(even):hover{transform:translate(2px,-2px);box-shadow:-8px 8px 0 var(--navy-2);transition:transform .18s ease,box-shadow .18s ease}
+  .pricing .price-card.featured:nth-child(even):hover{box-shadow:-8px 8px 0 var(--navy-2)}
+  /* Links: marker slides in from the edge */
+  nav.main a{position:relative;transition:transform .18s ease,background .12s ease}
+  nav.main a::before{
+    content:"";position:absolute;left:8px;top:50%;width:14px;height:2px;background:var(--navy);
+    opacity:0;transform:translate(-8px,-50%) scaleX(.4);
+    transition:transform .22s cubic-bezier(0.34,1.3,0.64,1),opacity .18s ease;
+  }
+  nav.main a:hover::before,nav.main a:focus-visible::before{opacity:1;transform:translate(0,-50%) scaleX(1)}
+  /* Buttons keep their press-through-shadow feel; focus stays visible */
+  .btn:active{transition-duration:.06s}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
+    outline:3px solid var(--blue);outline-offset:3px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{
+      animation:none !important;
+      transition:none !important;
+      scroll-behavior:auto !important;
+    }
+    .hero .eyebrow,.hero h1,.hero p.lede,.hero-actions,figure.hero-photo,
+    .motion-on .reveal,.motion-on .reveal.is-revealed{
+      opacity:1 !important;transform:none !important;
+    }
+  }
+</style>
+<script>
+document.documentElement.classList.add('motion-on');
+document.addEventListener('DOMContentLoaded',function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(el){el.classList.add('is-revealed');});
+    return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-revealed');
+        io.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(el){io.observe(el);});
+});
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="header-inner">
+    <a class="wordmark" href="#top"><strong>Hearthlight</strong> Studio</a>
+    <div class="wordmark-sub">Interior design · Ada, Oklahoma</div>
+    <a class="btn btn-secondary btn-sm header-book" href="#contact">Book a consult</a>
+    <nav class="main" aria-label="Primary">
+      <ul>
+        <li><a href="#top">Home</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="column" id="top">
+
+  <!-- Hero -->
+  <div class="hero">
+    <p class="eyebrow label">Interior design studio</p>
+    <h1>Rooms that feel like <em>morning light.</em></h1>
+    <p class="lede">We design calm, practical homes for busy families, from first sketch to final shelf.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#contact">Start a project</a>
+      <a class="btn btn-secondary" href="#work">See our work</a>
+    </div>
+    <figure class="hero-photo">
+      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1600&auto=format&fit=crop" alt="Bright blue corporate office interior with rows of desks, chairs and large windows" width="1600" height="900" loading="eager">
+      <figcaption><span>Office interior — blue tones, daylight throughout</span><span class="fig-right">Hearthlight Studio</span></figcaption>
+    </figure>
+  </div>
+
+  <!-- Features -->
+  <section id="services" aria-labelledby="services-heading">
+    <div class="section-head reveal">
+      <p class="label">01 — What we do</p>
+      <h2 id="services-heading">Everything on schedule, nothing overlooked</h2>
+      <div class="rule" aria-hidden="true"></div>
+    </div>
+    <div class="cards" id="about">
+      <article class="card reveal">
+        <span class="card-index">01</span>
+        <h3>Space planning</h3>
+        <p>Layouts that fit how you actually live, not how a catalog imagines it.</p>
+      </article>
+      <article class="card reveal">
+        <span class="card-index">02</span>
+        <h3>Natural materials</h3>
+        <p>Wood, linen, stone and clay, chosen to age well and clean easily.</p>
+      </article>
+      <article class="card reveal">
+        <span class="card-index">03</span>
+        <h3>Lighting design</h3>
+        <p>Warm, layered light for early mornings and long evenings.</p>
+      </article>
+    </div>
+  </section>
+
+  <figure class="wide-photo reveal">
+    <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=1600&auto=format&fit=crop" alt="Blue enterprise office interior with wooden desks and modern chairs by large windows" width="1600" height="1000" loading="lazy">
+    <figcaption><span>Workplace interior — calm, organized, built to last</span><span class="fig-right">Studio reference</span></figcaption>
+  </figure>
+
+  <!-- Pricing -->
+  <section aria-labelledby="pricing-heading">
+    <div class="section-head reveal">
+      <p class="label">02 — Pricing</p>
+      <h2 id="pricing-heading">Clear prices, no surprises</h2>
+      <div class="rule" aria-hidden="true"></div>
+    </div>
+    <div class="pricing">
+      <article class="price-card reveal">
+        <p class="label">Refresh</p>
+        <h3>Refresh</h3>
+        <p class="price">$450</p>
+        <p>One room, paint, textiles and a new layout.</p>
+      </article>
+      <article class="price-card featured reveal">
+        <span class="tag">Most chosen</span>
+        <p class="label">Whole home</p>
+        <h3>Whole home</h3>
+        <p class="price">$2,400</p>
+        <p>Every room, start to finish, one calm plan.</p>
+      </article>
+      <article class="price-card reveal">
+        <p class="label">Consult</p>
+        <h3>Consult</h3>
+        <p class="price">$95</p>
+        <p>One hour, your questions, a written action list.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Form -->
+  <section id="contact" aria-labelledby="form-heading">
+    <div class="section-head reveal">
+      <p class="label">03 — Contact</p>
+      <h2 id="form-heading">Tell us about your project</h2>
+      <div class="rule" aria-hidden="true"></div>
+    </div>
+    <div class="form-panel reveal">
+      <form action="#" method="get">
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" autocomplete="name" placeholder="Your name">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com">
+        </div>
+        <div class="field full">
+          <label for="project-type">Project type</label>
+          <select id="project-type" name="project-type">
+            <option>One room</option>
+            <option>Whole home</option>
+            <option>Consult</option>
+          </select>
+        </div>
+        <label class="check" for="flexible">
+          <input type="checkbox" id="flexible" name="flexible">
+          <span>I have a flexible timeline</span>
+        </label>
+        <button class="btn btn-primary" type="submit">Send enquiry</button>
+        <p class="form-note">We reply within two working days.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Table -->
+  <section id="work" aria-labelledby="table-heading">
+    <div class="section-head reveal">
+      <p class="label">04 — Recent projects</p>
+      <h2 id="table-heading">Recent projects</h2>
+      <div class="rule" aria-hidden="true"></div>
+    </div>
+    <div class="table-wrap reveal">
+      <table>
+        <caption>Recent projects — Hearthlight Studio</caption>
+        <thead>
+          <tr>
+            <th scope="col">Project</th>
+            <th scope="col">Lead</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Maple Street Kitchen</td>
+            <td>Ada</td>
+            <td class="status"><span class="pill done">Complete</span></td>
+          </tr>
+          <tr>
+            <td>Hillcrest Reading Nook</td>
+            <td>Ada</td>
+            <td class="status"><span class="pill live">In progress</span></td>
+          </tr>
+          <tr>
+            <td>Sunrise Porch</td>
+            <td>Norman</td>
+            <td class="status"><span class="pill done">Complete</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="footer-inner reveal">
+    <p class="footer-word"><strong>Hearthlight</strong> Studio</p>
+    <p class="label">Hearthlight Studio, Ada, Oklahoma</p>
+    <p>Open Monday to Friday, 9 to 5.</p>
+    <div class="footer-line" aria-hidden="true"></div>
+  </div>
+</footer>
+
+</body>
+</html>

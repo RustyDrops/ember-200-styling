@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearthlight Studio — Fine Jewelry</title>
+<style>
+:root{
+  --ink:#17130c;
+  --bar:#14110b;
+  --ivory:#fbf7ee;
+  --paper:#fffdf8;
+  --gold:#9a7b3f;
+  --gold-bright:#c9a35c;
+  --gold-pale:#e9d9b4;
+  --line:#d8c9a3;
+  --line-soft:#e7ddc8;
+  --muted:#5c5340;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--ivory);
+  color:var(--ink);
+  font-size:17px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold-bright);outline-offset:3px}
+/* ---------- NAV : full-width dark bar ---------- */
+header{
+  background:linear-gradient(180deg,#1e1a12 0%,var(--bar) 100%);
+  color:#f5ecd7;
+  border-bottom:1px solid var(--gold-bright);
+  box-shadow:0 1px 0 rgba(201,163,92,.35),0 10px 30px rgba(23,19,12,.18);
+  position:relative;z-index:20;
+}
+.header-inner{
+  max-width:1240px;margin:0 auto;padding:0 32px;
+  min-height:76px;display:flex;align-items:center;gap:36px;flex-wrap:wrap;
+}
+.brand{
+  font-weight:900;font-size:1.18rem;letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;color:#fff8e7;white-space:nowrap;
+}
+.brand::before{content:"";display:inline-block;width:9px;height:9px;background:var(--gold-bright);transform:rotate(45deg);margin-right:12px;vertical-align:2px}
+nav ul{display:flex;gap:6px;list-style:none;flex-wrap:wrap}
+nav a{
+  color:#e8ddc2;text-decoration:none;font-size:.82rem;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;padding:10px 13px;
+  border-bottom:2px solid transparent;
+}
+nav a:hover{color:#fff;border-bottom-color:var(--gold-bright)}
+nav a:active{color:var(--gold-pale)}
+.header-inner .btn{margin-left:auto}
+/* ---------- BUTTONS : sharp rectangles, uppercase ---------- */
+.btn{
+  display:inline-block;font-family:var(--sans);cursor:pointer;text-decoration:none;
+  font-size:.82rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase;
+  padding:15px 26px;border-radius:0;border:1px solid var(--ink);
+  transition:background .18s ease,color .18s ease,border-color .18s ease,transform .12s ease;
+}
+.btn-primary{
+  background:linear-gradient(135deg,#d3af6a 0%,var(--gold-bright) 45%,#a8843f 100%);
+  color:#17130c;border-color:#8a6d33;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 6px 18px rgba(154,123,63,.28);
+}
+.btn-primary:hover{background:linear-gradient(135deg,#e6c887,#d3af6a 55%,#b08d47);color:#000}
+.btn-primary:active{background:#9a7b3f;color:#fff;transform:translateY(1px)}
+.btn-primary:disabled,.btn:disabled{background:#d8d2c2;color:#6b6455;border-color:#b9b09a;cursor:not-allowed;box-shadow:none}
+.btn-secondary{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn-secondary:hover{background:var(--ink);color:var(--gold-pale)}
+.btn-secondary:active{background:#3a3324;color:#fff}
+.btn-secondary:disabled{background:transparent;color:#8a8270;border-color:#b9b09a;cursor:not-allowed}
+.btn-dark{background:transparent;color:#f5ecd7;border-color:var(--gold-bright)}
+.btn-dark:hover{background:var(--gold-bright);color:var(--bar)}
+.btn-dark:active{background:var(--gold-pale);color:var(--bar)}
+.btn-dark:disabled{color:#8a8270;border-color:#5c5340;cursor:not-allowed}
+header .btn{padding:11px 18px;font-size:.75rem}
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;background:var(--bar);color:#fff8e7;overflow:hidden;
+  border-bottom:1px solid var(--gold-bright);
+}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;opacity:.92}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,17,11,.92) 0%,rgba(20,17,11,.78) 46%,rgba(20,17,11,.18) 78%,rgba(20,17,11,.28) 100%)}
+.hero-glint{position:absolute;inset:0;background:radial-gradient(720px 340px at 76% 18%,rgba(233,217,180,.32),transparent 62%)}
+.hero-inner{position:relative;max-width:1240px;margin:0 auto;padding:96px 32px 210px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:12px;font-size:.78rem;font-weight:900;
+  letter-spacing:.32em;text-transform:uppercase;color:var(--gold-pale);
+  border:1px solid rgba(201,163,92,.75);padding:9px 14px;background:rgba(20,17,11,.55);
+}
+.eyebrow::before{content:"";width:7px;height:7px;background:var(--gold-bright);transform:rotate(45deg)}
+h1{
+  font-size:clamp(3.2rem,8.5vw,7.2rem);font-weight:900;line-height:.92;
+  letter-spacing:-.045em;text-transform:uppercase;max-width:9.5ch;margin:26px 0 24px;color:#fffdf6;
+  text-shadow:0 2px 24px rgba(0,0,0,.35);
+}
+.hero p{max-width:34rem;font-size:1.22rem;line-height:1.55;color:#f1e7cd}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+.hero-actions .btn-secondary{color:#fff8e7;border-color:#e9d9b4;background:rgba(20,17,11,.45)}
+.hero-actions .btn-secondary:hover{background:#fff8e7;color:var(--bar)}
+.hero-actions .btn-secondary:active{background:var(--gold-pale);color:var(--bar)}
+main{max-width:1240px;margin:0 auto;padding:0 32px}
+/* ---------- FEATURE CARDS overlapping hero photo ---------- */
+.features{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+  margin-top:-150px;position:relative;z-index:5;
+}
+.card{
+  background:var(--paper);border:1px solid var(--line);padding:34px 30px 38px;
+  box-shadow:0 22px 44px rgba(23,19,12,.20),inset 0 1px 0 #fff;
+  position:relative;
+}
+.card::before{content:"";position:absolute;inset:6px;border:1px solid var(--line-soft);pointer-events:none}
+.card::after{content:"";position:absolute;top:0;left:0;width:38px;height:3px;background:linear-gradient(90deg,var(--gold-bright),var(--gold-pale))}
+.card .num{display:block;font-size:.72rem;font-weight:900;letter-spacing:.30em;color:var(--gold);margin-bottom:16px}
+.card h2,.card h3{font-size:1.55rem;font-weight:900;line-height:1.02;letter-spacing:-.03em;text-transform:uppercase;margin-bottom:12px}
+.card p{color:var(--muted);font-size:1rem}
+.card:hover{border-color:var(--gold-bright)}
+/* ---------- SECTION HEADINGS ---------- */
+.section{padding:84px 0 8px}
+.section-head{display:flex;align-items:center;gap:18px;margin-bottom:30px}
+.section-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold-bright),var(--line-soft))}
+.section-head h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:900;letter-spacing:-.04em;line-height:.95;text-transform:uppercase}
+.kicker{font-size:.72rem;font-weight:900;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:10px}
+/* ---------- PRICING ---------- */
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.price-card{
+  background:var(--paper);border:1px solid var(--line);padding:32px 28px 36px;position:relative;
+  box-shadow:0 10px 28px rgba(23,19,12,.07);
+}
+.price-card.featured{background:var(--bar);color:#f5ecd7;border-color:var(--gold-bright)}
+.price-card.featured p{color:#ddd0ac}
+.price-card.featured .amount{color:var(--gold-pale)}
+.price-card h3{font-size:1.05rem;font-weight:900;letter-spacing:.20em;text-transform:uppercase;border-bottom:1px solid var(--line-soft);padding-bottom:16px;margin-bottom:18px}
+.price-card.featured h3{border-bottom-color:rgba(201,163,92,.45)}
+.amount{font-size:3rem;font-weight:900;letter-spacing:-.05em;line-height:1;display:block;margin-bottom:12px}
+.price-card p{color:var(--muted)}
+.pricing-photo{width:100%;height:210px;object-fit:cover;border:1px solid var(--line);margin-top:26px}
+/* ---------- FORM ---------- */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+form{
+  background:var(--paper);border:1px solid var(--line);padding:36px 34px;
+  box-shadow:0 18px 40px rgba(23,19,12,.10);position:relative;
+}
+form::before{content:"";position:absolute;inset:6px;border:1px solid var(--line-soft);pointer-events:none}
+form h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:900;letter-spacing:-.035em;line-height:.98;text-transform:uppercase;margin-bottom:26px}
+.field{margin-bottom:20px;position:relative}
+label{display:block;font-size:.74rem;font-weight:900;letter-spacing:.22em;text-transform:uppercase;margin-bottom:8px;color:var(--ink)}
+input[type="text"],input[type="email"],select{
+  width:100%;font-family:var(--sans);font-size:1rem;color:var(--ink);
+  background:#fffdf8;border:1px solid #b8a67e;border-radius:0;
+  padding:14px 15px;appearance:none;
+}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:42px}
+input:hover,select:hover{border-color:var(--gold)}
+input:focus,select:focus{outline:3px solid var(--gold-bright);outline-offset:2px;border-color:var(--gold)}
+input:active,select:active{border-color:var(--ink)}
+input:disabled,select:disabled{background:#ece7d8;color:#8a8270;cursor:not-allowed}
+.check{display:flex;align-items:center;gap:12px;margin:4px 0 26px}
+.check label{margin:0;letter-spacing:.14em;cursor:pointer}
+.check input{width:20px;height:20px;flex:0 0 20px;accent-color:var(--gold);border-radius:0;cursor:pointer}
+.check input:focus-visible{outline:3px solid var(--gold-bright);outline-offset:3px}
+form .btn{width:100%}
+/* ---------- TABLE ---------- */
+.table-card{background:var(--paper);border:1px solid var(--line);box-shadow:0 12px 32px rgba(23,19,12,.07)}
+.table-card h2{font-size:1.05rem;font-weight:900;letter-spacing:.20em;text-transform:uppercase;padding:24px 26px;border-bottom:1px solid var(--gold-bright)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.98rem}
+thead th{
+  text-align:left;font-size:.70rem;font-weight:900;letter-spacing:.22em;text-transform:uppercase;
+  color:#fff8e7;background:var(--bar);padding:14px 18px;border-bottom:1px solid var(--gold-bright);
+}
+tbody td{padding:17px 18px;border-bottom:1px solid var(--line-soft);color:var(--ink)}
+tbody tr:hover td{background:#f7efda}
+tbody tr:last-child td{border-bottom:none}
+tbody td:first-child{font-weight:800;letter-spacing:-.01em}
+.status{display:inline-block;font-size:.70rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--gold);color:#6f551f;padding:5px 9px;background:#fdf6e3;white-space:nowrap}
+.side-photo{width:100%;height:230px;object-fit:cover;border:1px solid var(--line);margin-bottom:22px}
+/* ---------- FOOTER ---------- */
+footer{
+  margin-top:96px;background:linear-gradient(180deg,#211c13,var(--bar));color:#e8ddc2;
+  border-top:3px solid var(--gold-bright);
+}
+.footer-inner{max-width:1240px;margin:0 auto;padding:48px 32px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.footer-brand{font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#fff8e7;font-size:1rem}
+.footer-inner p{color:#d6c9a4;font-size:.95rem}
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:900px){
+  .features,.pricing{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .features{margin-top:-110px}
+  .hero-inner{padding-bottom:170px}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .header-inner{padding:16px 18px;gap:14px;min-height:0}
+  .header-inner .btn{margin-left:0}
+  nav ul{gap:2px}
+  nav a{padding:8px 7px;font-size:.72rem}
+  .hero-inner{padding:56px 18px 160px}
+  h1{font-size:3.15rem}
+  .hero p{font-size:1.08rem}
+  main{padding:0 18px}
+  .features{margin-top:-100px}
+  .hero-actions .btn{width:100%;text-align:center}
+  .section{padding:56px 0 4px}
+  form{padding:28px 20px}
+  .footer-inner{padding:36px 18px}
+  table{min-width:480px}
+}
+/* ---------- SHOWCASE MOTION LAYER v2 : Fine Jewelry ---------- */
+html,body{overflow-x:clip}
+@keyframes finejewelrySnapGridIn{
+  0%{opacity:0;transform:translate(var(--sx,12px),var(--sy,-8px))}
+  66%{opacity:1;transform:translate(calc(var(--sx,12px) * .35),calc(var(--sy,-8px) * .35))}
+  100%{opacity:1;transform:translate(0,0)}
+}
+@keyframes finejewelryGridAccent{
+  0%{opacity:.55;transform:translate3d(0,0,0)}
+  16.66%{opacity:.95;transform:translate3d(24px,0,0)}
+  33.33%{opacity:.55;transform:translate3d(48px,6px,0)}
+  50%{opacity:.95;transform:translate3d(72px,0,0)}
+  66.66%{opacity:.6;transform:translate3d(96px,6px,0)}
+  83.33%{opacity:.9;transform:translate3d(120px,0,0)}
+  100%{opacity:.55;transform:translate3d(144px,0,0)}
+}
+.hero-photo{
+  --sx:12px;--sy:-8px;
+  will-change:transform,opacity;
+  animation:finejewelrySnapGridIn 750ms steps(3) 0ms both;
+}
+.hero-glint{
+  will-change:transform,opacity;
+  animation:finejewelryGridAccent 12s steps(1,end) infinite;
+}
+.eyebrow{--sx:-12px;--sy:8px;animation:finejewelrySnapGridIn 750ms steps(3) 138ms both}
+.hero h1{--sx:10px;--sy:12px;animation:finejewelrySnapGridIn 750ms steps(3) 276ms both}
+.hero p{--sx:-10px;--sy:-12px;animation:finejewelrySnapGridIn 750ms steps(3) 414ms both}
+.hero-actions{--sx:12px;--sy:10px;animation:finejewelrySnapGridIn 750ms steps(3) 552ms both}
+/* Scroll reveals: only present when JS adds .reveal, so no-JS stays fully visible */
+.reveal{opacity:0}
+.reveal.is-in{opacity:1;animation:finejewelrySnapGridIn 750ms steps(3) both}
+.card.reveal{--sx:-12px;--sy:8px}
+.card.reveal:nth-of-type(2){--sx:12px;--sy:-8px}
+.card.reveal:nth-of-type(3){--sx:8px;--sy:12px}
+.section-head.reveal{--sx:-12px;--sy:-6px}
+.price-card.reveal{--sx:12px;--sy:8px}
+.price-card.reveal:nth-of-type(2){--sx:-12px;--sy:-8px}
+.price-card.reveal:nth-of-type(3){--sx:10px;--sy:12px}
+.pricing-photo.reveal,.side-photo.reveal{--sx:12px;--sy:10px}
+form.reveal{--sx:-12px;--sy:8px}
+.table-card.reveal{--sx:12px;--sy:-8px}
+/* Segmented indicator: jumps (no transition) between nav links, per M069/E008 */
+nav ul{position:relative}
+nav a{position:relative;isolation:isolate;transition:none}
+nav a::before{
+  content:"";position:absolute;inset:4px 2px;z-index:-1;
+  background:var(--gold-bright);opacity:0;
+}
+nav a:hover::before,nav a:focus-visible::before{opacity:1}
+nav a:hover{color:var(--bar);border-bottom-color:transparent}
+nav a:active::before{opacity:1;background:var(--gold-pale)}
+nav a:focus-visible{outline:3px solid var(--gold-bright);outline-offset:3px}
+/* Instant hover swaps + active press */
+.btn{transition:none}
+.btn-secondary:active,.btn-dark:active{transform:translateY(1px)}
+.btn:focus-visible,a.btn:focus-visible{outline:3px solid var(--gold-bright);outline-offset:3px}
+.card,.btn{transition:none}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation:none !important;
+    transition:none !important;
+  }
+  .hero-photo,.hero-glint,.eyebrow,.hero h1,.hero p,.hero-actions,
+  .reveal,.reveal.is-in{
+    opacity:1 !important;
+    transform:none !important;
+  }
+  .hero-photo{opacity:.92 !important}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a class="brand" href="#">Hearthlight Studio</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-dark" href="#contact">Book a consult</a>
+  </div>
+</header>
+
+<section class="hero">
+  <img class="hero-photo" src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=2000&auto=format&fit=crop" alt="Close-up of a brilliant diamond ring catching warm light in an elegant jewelry boutique">
+  <div class="hero-shade"></div><div class="hero-glint"></div>
+  <div class="hero-inner">
+    <span class="eyebrow">Interior design studio</span>
+    <h1>Rooms that feel like morning light.</h1>
+    <p>We design calm, practical homes for busy families, from first sketch to final shelf.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#contact">Start a project</a>
+      <a class="btn btn-secondary" href="#work">See our work</a>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="features" id="services" aria-label="Services">
+    <article class="card"><span class="num">01</span><h2>Space planning</h2><p>Layouts that fit how you actually live, not how a catalog imagines it.</p></article>
+    <article class="card"><span class="num">02</span><h2>Natural materials</h2><p>Wood, linen, stone and clay, chosen to age well and clean easily.</p></article>
+    <article class="card"><span class="num">03</span><h2>Lighting design</h2><p>Warm, layered light for early mornings and long evenings.</p></article>
+  </section>
+
+  <section class="section" id="about" aria-label="Pricing">
+    <div class="section-head"><h2>Commissions</h2></div>
+    <div class="pricing">
+      <article class="price-card"><h3>Refresh</h3><span class="amount">$450</span><p>One room, paint, textiles and a new layout.</p></article>
+      <article class="price-card featured"><h3>Whole home</h3><span class="amount">$2,400</span><p>Every room, start to finish, one calm plan.</p></article>
+      <article class="price-card"><h3>Consult</h3><span class="amount">$95</span><p>One hour, your questions, a written action list.</p></article>
+    </div>
+    <img class="pricing-photo" src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?q=80&w=1800&auto=format&fit=crop" alt="Delicate gold jewelry worn against soft warm skin in luminous boutique light">
+  </section>
+
+  <section class="section split" id="contact">
+    <form action="#" method="post">
+      <span class="kicker">Begin</span>
+      <h2>Tell us about your project</h2>
+      <div class="field"><label for="name">Name</label><input type="text" id="name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+      <div class="field"><label for="type">Project type</label>
+        <select id="type" name="type">
+          <option>One room</option><option>Whole home</option><option>Consult</option>
+        </select>
+      </div>
+      <div class="field check"><input type="checkbox" id="flexible" name="flexible"><label for="flexible">I have a flexible timeline</label></div>
+      <button class="btn btn-primary" type="submit">Send enquiry</button>
+    </form>
+
+    <div id="work">
+      <img class="side-photo" src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=1400&auto=format&fit=crop" alt="Diamond ring held delicately in an elegant jewelry boutique display">
+      <div class="table-card">
+        <h2>Recent projects</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Project</th><th scope="col">Designer</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><td>Maple Street Kitchen</td><td>Ada</td><td><span class="status">Complete</span></td></tr>
+              <tr><td>Hillcrest Reading Nook</td><td>Ada</td><td><span class="status">In progress</span></td></tr>
+              <tr><td>Sunrise Porch</td><td>Norman</td><td><span class="status">Complete</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div><div class="footer-brand">Hearthlight Studio</div><p>Hearthlight Studio, Ada, Oklahoma</p></div>
+    <p>Open Monday to Friday, 9 to 5.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  if(!("IntersectionObserver" in window))return;
+  var targets=document.querySelectorAll(".card,.section-head,.price-card,.pricing-photo,.side-photo,form,.table-card");
+  targets.forEach(function(el){el.classList.add("reveal")});
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add("is-in");
+        io.unobserve(entry.target);
+      }
+    });
+  },{threshold:.12});
+  targets.forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>

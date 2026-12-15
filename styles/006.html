@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearthlight Studio — Rooms that feel like morning light.</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-soft:#fafaf7;
+    --ink:#141414;
+    --ink-soft:#3f3f3a;
+    --muted:#4d4d46;
+    --line:#e6e6e0;
+    --line-strong:#cfcfc8;
+    --shadow:0 24px 60px rgba(20,20,20,.07), 0 2px 10px rgba(20,20,20,.04);
+    --shadow-hover:0 32px 70px rgba(20,20,20,.10), 0 4px 14px rgba(20,20,20,.05);
+    --radius-photo:4px;
+    --radius-card:18px;
+    --max:1160px;
+    --font:"Avenir Next","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font);
+    font-weight:300;
+    font-size:17px;
+    line-height:1.65;
+    color:var(--ink-soft);
+    background:var(--bg);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 40px}
+
+  /* ---------- Header : sticky translucent bar ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.82);
+    -webkit-backdrop-filter:blur(16px) saturate(1.4);
+    backdrop-filter:blur(16px) saturate(1.4);
+    border-bottom:1px solid rgba(20,20,20,.07);
+  }
+  .header-inner{
+    max-width:var(--max);margin:0 auto;padding:18px 40px;
+    display:flex;align-items:center;gap:40px;
+  }
+  .brand{
+    font-size:19px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);white-space:nowrap;
+  }
+  .brand span{font-weight:300;color:var(--muted)}
+  .main-nav{margin-left:auto}
+  .main-nav ul{display:flex;align-items:center;gap:34px;list-style:none}
+  .main-nav a{
+    font-size:14px;font-weight:400;letter-spacing:.10em;text-transform:uppercase;color:var(--ink-soft);
+    padding:6px 0;position:relative;
+  }
+  .main-nav a::after{
+    content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--ink);
+    transform:scaleX(0);transform-origin:left;transition:transform .35s ease;
+  }
+  .main-nav a:hover::after{transform:scaleX(1)}
+  .main-nav a:hover{color:var(--ink)}
+
+  /* ---------- Buttons : thin-outline pills ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    font-family:var(--font);font-size:14px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;
+    padding:16px 34px;border-radius:999px;border:1px solid var(--ink);
+    cursor:pointer;background:transparent;color:var(--ink);
+    transition:background-color .25s ease,color .25s ease,transform .15s ease,box-shadow .25s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{background:var(--ink);color:#fff}
+  .btn:active{transform:translateY(1px);background:#2b2b2b;border-color:#2b2b2b}
+  .btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .btn--primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btn--primary:hover{background:#fff;color:var(--ink)}
+  .btn--primary:active{background:var(--bg-soft);color:var(--ink)}
+  .btn--secondary{background:transparent;color:var(--ink)}
+  .btn--secondary:hover{background:var(--ink);color:#fff}
+  .btn--small{padding:11px 24px;font-size:12.5px}
+  .btn:disabled,.btn[disabled]{opacity:.38;cursor:not-allowed;pointer-events:none}
+  .btn--primary:disabled{background:var(--ink);color:#fff}
+
+  /* ---------- Hero : two-column, photo right ---------- */
+  .hero{background:linear-gradient(180deg,#ffffff 0%,var(--bg-soft) 100%)}
+  .hero-grid{
+    display:grid;grid-template-columns:1.02fr .98fr;gap:88px;align-items:center;
+    padding:110px 0 120px;
+  }
+  .eyebrow{
+    font-size:12.5px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);
+    display:flex;align-items:center;gap:14px;margin-bottom:30px;
+  }
+  .eyebrow::before{content:"";width:36px;height:1px;background:var(--ink)}
+  h1{
+    font-size:clamp(44px,5.6vw,76px);font-weight:200;line-height:1.08;letter-spacing:-.015em;color:var(--ink);
+    margin-bottom:30px;
+  }
+  .hero-copy p{font-size:20px;line-height:1.7;color:var(--muted);max-width:46ch;margin-bottom:42px;font-weight:300}
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+  .hero-photo{position:relative}
+  .hero-photo img{
+    width:100%;height:560px;object-fit:cover;border-radius:var(--radius-photo);
+    box-shadow:var(--shadow);
+  }
+  .hero-photo::after{
+    content:"";position:absolute;inset:18px auto auto -18px;width:72px;height:72px;
+    border-top:1px solid var(--line-strong);border-left:1px solid var(--line-strong);pointer-events:none;
+  }
+
+  /* ---------- Sections ---------- */
+  section.block{padding:120px 0}
+  section.block--soft{background:var(--bg-soft)}
+  .section-head{max-width:620px;margin-bottom:56px}
+  .section-head h2{
+    font-size:clamp(32px,3.6vw,46px);font-weight:200;line-height:1.15;letter-spacing:-.01em;color:var(--ink);
+  }
+
+  /* ---------- Feature cards : borderless, soft shadow only ---------- */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+  .card{
+    background:#fff;border:none;border-radius:var(--radius-card);overflow:hidden;
+    box-shadow:var(--shadow);transition:box-shadow .35s ease,transform .35s ease;
+  }
+  .card:hover{box-shadow:var(--shadow-hover);transform:translateY(-4px)}
+  .card img{width:100%;height:210px;object-fit:cover}
+  .card-body{padding:34px 34px 40px}
+  .card h3{font-size:21px;font-weight:400;color:var(--ink);margin-bottom:12px;letter-spacing:.01em}
+  .card p{font-size:16px;line-height:1.7;color:var(--muted)}
+
+  /* ---------- Pricing ---------- */
+  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;align-items:stretch}
+  .price-card{
+    background:#fff;border:none;border-radius:var(--radius-card);box-shadow:var(--shadow);
+    padding:44px 38px;display:flex;flex-direction:column;
+    transition:box-shadow .35s ease,transform .35s ease;
+  }
+  .price-card:hover{box-shadow:var(--shadow-hover);transform:translateY(-4px)}
+  .price-card h3{
+    font-size:13px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:22px;
+  }
+  .amount{font-size:52px;font-weight:200;line-height:1;color:var(--ink);letter-spacing:-.02em;margin-bottom:18px}
+  .price-card p{font-size:16px;line-height:1.7;color:var(--muted)}
+
+  /* ---------- Form : fine underlined fields ---------- */
+  .form-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:88px;align-items:start}
+  .form-side h2{
+    font-size:clamp(32px,3.6vw,46px);font-weight:200;line-height:1.15;color:var(--ink);margin-bottom:54px;
+  }
+  .form-side img{width:100%;height:340px;object-fit:cover;border-radius:var(--radius-photo);box-shadow:var(--shadow)}
+  form{display:grid;gap:34px}
+  .field label{
+    display:block;font-size:12.5px;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);margin-bottom:10px;
+  }
+  .field input[type="text"],.field input[type="email"],.field select{
+    width:100%;font-family:var(--font);font-size:17px;font-weight:300;color:var(--ink);
+    background:transparent;border:none;border-bottom:1px solid var(--line-strong);
+    padding:10px 2px 14px;border-radius:0;appearance:none;-webkit-appearance:none;
+    transition:border-color .25s ease;
+  }
+  .field select{
+    background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);
+    background-position:calc(100% - 16px) 55%,calc(100% - 11px) 55%;
+    background-size:5px 5px;background-repeat:no-repeat;cursor:pointer;padding-right:36px;
+  }
+  .field input::placeholder{color:#8a8a82;font-weight:300}
+  .field input:hover,.field select:hover{border-bottom-color:var(--ink)}
+  .field input:focus,.field select:focus{outline:none;border-bottom:2px solid var(--ink);padding-bottom:13px}
+  .field input:focus-visible,.field select:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .check{display:flex;align-items:center;gap:14px;cursor:pointer;font-size:16px;color:var(--ink-soft)}
+  .check input{
+    width:21px;height:21px;flex:0 0 auto;appearance:none;-webkit-appearance:none;cursor:pointer;
+    border:1px solid var(--line-strong);border-radius:50%;background:#fff;position:relative;
+    transition:border-color .2s ease,background-color .2s ease;
+  }
+  .check input:checked{background:var(--ink);border-color:var(--ink)}
+  .check input:checked::after{
+    content:"";position:absolute;left:6px;top:3px;width:5px;height:9px;
+    border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);
+  }
+  .check input:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .check:hover input{border-color:var(--ink)}
+  form .btn{justify-self:start;margin-top:6px}
+  form .btn:disabled{opacity:.38;cursor:not-allowed}
+
+  /* ---------- Table : crisp ruled lines ---------- */
+  .table-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:44px}
+  .table-head h2{font-size:clamp(30px,3.4vw,44px);font-weight:200;color:var(--ink);letter-spacing:-.01em}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;min-width:560px}
+  caption{text-align:left;font-size:14px;color:var(--muted);padding-bottom:16px}
+  thead th{
+    font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);
+    text-align:left;padding:0 24px 16px 0;border-bottom:1px solid var(--ink);
+  }
+  tbody td{
+    font-size:17px;font-weight:300;color:var(--ink-soft);
+    padding:24px 24px 24px 0;border-bottom:1px solid var(--line);vertical-align:middle;
+  }
+  tbody td:first-child{color:var(--ink);font-weight:400}
+  tbody tr{transition:background-color .25s ease}
+  tbody tr:hover{background:var(--bg-soft)}
+  .status{
+    display:inline-block;font-size:12px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;
+    padding:7px 16px;border-radius:999px;border:1px solid var(--line-strong);color:var(--ink);white-space:nowrap;
+  }
+  .status--done{background:var(--ink);border-color:var(--ink);color:#fff}
+  .status--progress{background:transparent;color:var(--ink)}
+
+  /* ---------- Footer ---------- */
+  footer{border-top:1px solid var(--line);background:#fff}
+  .footer-inner{
+    max-width:var(--max);margin:0 auto;padding:56px 40px 64px;
+    display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;
+  }
+  footer p{font-size:15px;font-weight:300;color:var(--muted)}
+  footer p:first-child{font-size:16px;color:var(--ink);letter-spacing:.04em}
+
+  /* ---------- SHOWCASE MOTION LAYER v2 : Ultra Clean ---------- */
+  @keyframes cleanClipReveal{
+    from{clip-path:inset(0 0 100% 0)}
+    to{clip-path:inset(0 0 0% 0)}
+  }
+  @keyframes cleanShimmerSweep{
+    0%{transform:translateX(-180px) skewX(-20deg);opacity:0}
+    6%{opacity:1}
+    26%{transform:translateX(calc(100vw + 180px)) skewX(-20deg);opacity:1}
+    27%{opacity:0}
+    100%{transform:translateX(calc(100vw + 180px)) skewX(-20deg);opacity:0}
+  }
+  /* Hero entrance : clip-path wipe, 500ms ease-out, 60ms stagger, ends at static layout */
+  .hero-copy .eyebrow,.hero-copy h1,.hero-copy p:not(.eyebrow),.hero-actions,.hero-photo{
+    animation:cleanClipReveal 500ms ease-out both;
+  }
+  .hero-copy .eyebrow{animation-delay:0ms}
+  .hero-copy h1{animation-delay:60ms}
+  .hero-copy p:not(.eyebrow){animation-delay:120ms}
+  .hero-actions{animation-delay:180ms}
+  .hero-photo{animation-delay:240ms;will-change:clip-path}
+  /* Signature ambient : thin top line, skewed band sweeps once per 5s with long still rest */
+  .shimmer-line{
+    position:fixed;top:0;left:0;right:0;height:2px;z-index:60;
+    overflow:hidden;pointer-events:none;background:var(--line);
+  }
+  .shimmer-band{
+    position:absolute;top:0;left:0;width:140px;height:100%;
+    background:linear-gradient(90deg,transparent,rgba(20,20,20,.55),transparent);
+    transform:translateX(-180px) skewX(-20deg);opacity:0;
+    will-change:transform;
+    animation:cleanShimmerSweep 5s ease-in-out infinite;
+  }
+  /* Scroll-aware sticky header : shadow/opacity only, never height */
+  .site-header{transition:box-shadow .3s ease,background-color .3s ease}
+  .site-header.is-scrolled{
+    background:rgba(255,255,255,.94);
+    box-shadow:0 10px 30px rgba(20,20,20,.08),0 1px 6px rgba(20,20,20,.04);
+  }
+  /* Focus ring expands crisply 200ms */
+  a,button,input,select,[tabindex]{transition:outline-offset 200ms ease-out}
+  :focus-visible{transition:outline-offset 200ms ease-out}
+  /* Scroll reveals : same clip family; hidden only when JS has marked html.js-motion */
+  html.js-motion .reveal{clip-path:inset(0 0 100% 0)}
+  .reveal.is-revealed{animation:cleanClipReveal 500ms ease-out both}
+  .cards .reveal.is-revealed,.pricing .reveal.is-revealed{animation-delay:0ms}
+  .cards .reveal:nth-child(2).is-revealed,.pricing .reveal:nth-child(2).is-revealed{animation-delay:60ms}
+  .cards .reveal:nth-child(3).is-revealed,.pricing .reveal:nth-child(3).is-revealed{animation-delay:120ms}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:56px;padding:72px 0 88px}
+    .hero-photo img{height:auto;max-height:460px}
+    .cards,.pricing{grid-template-columns:1fr}
+    .form-layout{grid-template-columns:1fr;gap:48px}
+    .form-side h2{margin-bottom:32px}
+    .form-side img{height:auto;max-height:300px}
+    section.block{padding:84px 0}
+  }
+  @media (max-width:640px){
+    body{font-size:16px}
+    .wrap{padding:0 22px}
+    .header-inner{padding:14px 22px;flex-wrap:wrap;gap:14px 20px}
+    .brand{font-size:16px}
+    .header-inner .btn{margin-left:auto}
+    .main-nav{order:3;width:100%;margin-left:0}
+    .main-nav ul{gap:20px;flex-wrap:wrap}
+    .main-nav a{font-size:12.5px}
+    h1{font-size:42px}
+    .hero-copy p{font-size:18px}
+    .hero-actions .btn{flex:1 1 auto}
+    .hero-photo::after{display:none}
+    .card img{height:190px}
+    .amount{font-size:44px}
+    .price-card,.card-body{padding-left:28px;padding-right:28px}
+    .table-head{margin-bottom:28px}
+    .footer-inner{padding:44px 22px 52px}
+    section.block{padding:68px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .eyebrow,h1,.hero-copy p,.hero-actions,.hero-photo,.reveal,html.js-motion .reveal{clip-path:none!important;opacity:1!important;transform:none!important}
+    .shimmer-band{display:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="shimmer-line" aria-hidden="true"><span class="shimmer-band"></span></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#">Hearthlight <span>Studio</span></a>
+    <nav class="main-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--secondary btn--small" href="#contact">Book a consult</a>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Interior design studio</p>
+        <h1>Rooms that feel like morning light.</h1>
+        <p>We design calm, practical homes for busy families, from first sketch to final shelf.</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#contact">Start a project</a>
+          <a class="btn btn--secondary" href="#work">See our work</a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1400&q=80" alt="All-white minimal kitchen with marble counter and pale wood cabinets in soft morning light" width="1400" height="1120" fetchpriority="high">
+      </figure>
+    </div>
+  </section>
+
+  <!-- Feature cards -->
+  <section class="block" id="services" aria-label="What we do">
+    <div class="wrap">
+      <div class="cards">
+        <article class="card reveal">
+          <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1200&q=80" alt="Bright open-plan white kitchen and living space with a marble counter" loading="lazy" width="1200" height="800">
+          <div class="card-body">
+            <h3>Space planning</h3>
+            <p>Layouts that fit how you actually live, not how a catalog imagines it.</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80" alt="Calm white interior with natural wood, linen textiles and a marble surface" loading="lazy" width="1200" height="800">
+          <div class="card-body">
+            <h3>Natural materials</h3>
+            <p>Wood, linen, stone and clay, chosen to age well and clean easily.</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80" alt="Minimal white living room with layered warm lighting and crisp architectural lines" loading="lazy" width="1200" height="800">
+          <div class="card-body">
+            <h3>Lighting design</h3>
+            <p>Warm, layered light for early mornings and long evenings.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="block block--soft" id="work" aria-label="Pricing">
+    <div class="wrap">
+      <div class="pricing">
+        <article class="price-card reveal">
+          <h3>Refresh</h3>
+          <p class="amount">$450</p>
+          <p>One room, paint, textiles and a new layout.</p>
+        </article>
+        <article class="price-card reveal">
+          <h3>Whole home</h3>
+          <p class="amount">$2,400</p>
+          <p>Every room, start to finish, one calm plan.</p>
+        </article>
+        <article class="price-card reveal">
+          <h3>Consult</h3>
+          <p class="amount">$95</p>
+          <p>One hour, your questions, a written action list.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form -->
+  <section class="block" id="contact">
+    <div class="wrap form-layout">
+      <div class="form-side reveal">
+        <h2>Tell us about your project</h2>
+        <img src="https://images.unsplash.com/photo-1556912167-f556f1f39fdf?auto=format&fit=crop&w=1200&q=80" alt="White minimal kitchen island with marble countertop and uncluttered shelves" loading="lazy" width="1200" height="800">
+      </div>
+      <form action="#" method="post" class="reveal">
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" autocomplete="name" placeholder="Your name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="project-type">Project type</label>
+          <select id="project-type" name="project-type">
+            <option>One room</option>
+            <option>Whole home</option>
+            <option>Consult</option>
+          </select>
+        </div>
+        <label class="check" for="flexible">
+          <input type="checkbox" id="flexible" name="flexible-timeline">
+          <span>I have a flexible timeline</span>
+        </label>
+        <button class="btn btn--primary" type="submit">Send enquiry</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Table -->
+  <section class="block block--soft" id="about">
+    <div class="wrap">
+      <div class="table-head reveal">
+        <h2>Recent projects</h2>
+      </div>
+      <div class="table-scroll reveal">
+        <table>
+          <caption>A selection of recent kitchen, reading nook and porch projects.</caption>
+          <thead>
+            <tr><th scope="col">Project</th><th scope="col">Designer</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Maple Street Kitchen</td>
+              <td>Ada</td>
+              <td><span class="status status--done">Complete</span></td>
+            </tr>
+            <tr>
+              <td>Hillcrest Reading Nook</td>
+              <td>Ada</td>
+              <td><span class="status status--progress">In progress</span></td>
+            </tr>
+            <tr>
+              <td>Sunrise Porch</td>
+              <td>Norman</td>
+              <td><span class="status status--done">Complete</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <p>Hearthlight Studio, Ada, Oklahoma</p>
+    <p>Open Monday to Friday, 9 to 5.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js-motion');
+  var header=document.querySelector('.site-header');
+  function onScroll(){header.classList.toggle('is-scrolled',window.scrollY>8);}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var items=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){items.forEach(function(el){el.classList.add('is-revealed');});return;}
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-revealed');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  items.forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>
+
+
+
+
+
+
+

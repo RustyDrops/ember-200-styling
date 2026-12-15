@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember 200 Styling — 200 website styles, each with its own motion</title>
+<meta name="description" content="200 website styles with individual motion design, generated with Ember 1.1. A benchmark showcase.">
+<style>
+:root{
+  --void:#070418; --deep:#0d0827; --panel:#120c31; --panel2:#171040;
+  --line:rgba(199,184,255,.34); --line-soft:rgba(199,184,255,.16);
+  --text:#f5f1ff; --muted:#d3c9f4; --faint:#b7abdf;
+  --tonal:#b6a5ff; --tonal-hover:#cdc0ff; --tonal-deep:#8f7bf2;
+  --ink:#1a0f42; --star:#ffd98a; --focus:#8be9ff;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --condensed:"Arial Narrow","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(900px 520px at 12% -5%, rgba(124,92,255,.34), transparent 62%),
+    radial-gradient(820px 560px at 92% 18%, rgba(38,140,190,.20), transparent 60%),
+    radial-gradient(700px 700px at 50% 115%, rgba(168,85,247,.18), transparent 62%),
+    linear-gradient(180deg,#0a0622 0%,var(--void) 42%,#09051d 100%);
+  background-color:var(--void);min-height:100vh}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 12%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 22% 68%, var(--star) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 37% 30%, #e6dcff 50%, transparent 51%),
+    radial-gradient(1px 1px at 54% 84%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 66% 16%, var(--star) 50%, transparent 51%),
+    radial-gradient(1px 1px at 78% 52%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 88% 76%, #cfeeff 50%, transparent 51%),
+    radial-gradient(1px 1px at 95% 34%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 45% 55%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 15% 90%, #e6dcff 50%, transparent 51%);
+  animation:twinkle 5s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.55}to{opacity:1}}
+header.site{position:sticky;top:0;z-index:50;text-align:center;padding:1.6rem 1rem .9rem;
+  background:linear-gradient(180deg,rgba(7,4,24,.92),rgba(7,4,24,.78));backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line-soft);transition:padding .25s ease}
+header.site.condensed{padding:.55rem 1rem .45rem}
+header.site.condensed .wordmark-sub{display:none}
+.wordmark{font-family:var(--condensed);letter-spacing:.42em;font-weight:700;font-size:1.05rem;text-transform:uppercase}
+.wordmark .star{color:var(--star)}
+.wordmark-sub{font-family:var(--condensed);letter-spacing:.34em;font-size:.68rem;color:var(--faint);text-transform:uppercase;margin-top:.3rem}
+main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 1.4rem 3rem}
+.hero{text-align:center;padding:3.2rem 0 1.6rem}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:900;line-height:1.02;letter-spacing:-.025em;margin:.6rem 0 1.1rem}
+.hero h1 .light{color:var(--tonal)}
+.hero p.lede{max-width:640px;margin:0 auto;color:var(--muted);font-size:1.12rem}
+.eyebrow{font-family:var(--condensed);letter-spacing:.34em;text-transform:uppercase;font-size:.72rem;color:var(--star)}
+.stats{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin:2.2rem auto 0;max-width:820px}
+.stat{flex:1 1 150px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);
+  border-radius:18px;padding:1rem .8rem;text-align:center}
+.stat b{display:block;font-size:2rem;font-weight:900;color:var(--text);font-variant-numeric:tabular-nums}
+.stat span{font-family:var(--condensed);letter-spacing:.22em;text-transform:uppercase;font-size:.66rem;color:var(--faint)}
+.spotlight{margin:2.6rem auto 0;max-width:860px}
+.spotlight h2,.browse h2{font-family:var(--condensed);letter-spacing:.3em;text-transform:uppercase;font-size:.8rem;color:var(--faint);text-align:center;font-weight:700}
+.stage{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/8;background:var(--deep)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;pointer-events:none;text-decoration:none}
+.slide.active{opacity:1;pointer-events:auto}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide-caption{position:absolute;left:0;right:0;bottom:0;padding:2.2rem 1.4rem 1.1rem;color:var(--text);
+  background:linear-gradient(180deg,transparent,rgba(7,4,24,.88) 55%);display:flex;flex-direction:column;gap:.15rem}
+.slide-num{font-family:var(--condensed);letter-spacing:.28em;font-size:.68rem;text-transform:uppercase;color:var(--star)}
+.slide-name{font-size:1.7rem;font-weight:900;line-height:1.05}
+.slide-motion{color:var(--muted);font-size:.85rem}
+.slide-motion code,.card-motion code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--focus);font-size:.92em}
+.dots{display:flex;gap:.5rem;justify-content:center;margin-top:.8rem}
+.dot{width:10px;height:10px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;padding:0}
+.dot.active{background:var(--tonal);border-color:var(--tonal)}
+.browse{margin-top:3rem}
+.controls{position:relative;max-width:640px;margin:1.2rem auto 0}
+.controls input{width:100%;padding:.95rem 1.3rem;border-radius:999px;border:1.5px solid var(--line);
+  background:rgba(18,12,49,.85);color:var(--text);font-size:1rem;font-family:var(--sans);outline:none}
+.controls input:focus{border-color:var(--focus);box-shadow:0 0 0 4px rgba(139,233,255,.18)}
+.suggest{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--panel2);border:1px solid var(--line);
+  border-radius:16px;overflow:hidden;z-index:20;display:none;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.suggest.open{display:block}
+.suggest button{display:flex;width:100%;gap:.8rem;align-items:baseline;background:none;border:0;color:var(--text);
+  padding:.65rem 1.1rem;cursor:pointer;font-size:.95rem;text-align:left;font-family:var(--sans)}
+.suggest button:hover,.suggest button.sel{background:rgba(143,123,242,.28)}
+.suggest .s-num{color:var(--star);font-family:var(--condensed);letter-spacing:.15em;font-size:.75rem}
+.suggest .s-cat{margin-left:auto;color:var(--faint);font-size:.78rem}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:1.4rem auto 0;max-width:900px}
+.pill{border-radius:999px;padding:.5rem 1.05rem;border:1.5px solid var(--line-soft);cursor:pointer;
+  background:rgba(143,123,242,.14);color:#efe9ff;font-family:var(--sans);font-size:.85rem;font-weight:600;transition:background .18s,border-color .18s}
+.pill:hover{background:rgba(143,123,242,.34)}
+.pill.active{background:var(--tonal);color:var(--ink);border-color:var(--tonal)}
+.countline{text-align:center;color:var(--faint);font-size:.85rem;margin:1.1rem 0 0;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-top:1.2rem}
+.card{position:relative;display:flex;flex-direction:column;gap:.3rem;text-decoration:none;color:var(--text);
+  background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:18px;
+  padding:1.05rem 1.1rem 1rem;transition:border-color .2s, box-shadow .25s;transform-style:preserve-3d;will-change:transform}
+.card:hover{border-color:var(--tonal);box-shadow:0 14px 34px rgba(124,92,255,.35),0 0 0 1px rgba(182,165,255,.35)}
+.card-num{font-family:var(--condensed);letter-spacing:.3em;font-size:.7rem;color:var(--star)}
+.card-name{font-size:1.22rem;font-weight:800;line-height:1.15}
+.card-cat{color:var(--faint);font-size:.8rem}
+.card-motion{color:var(--muted);font-size:.76rem;margin-top:.35rem}
+.card-arrow{position:absolute;top:.9rem;right:1rem;color:var(--tonal);font-weight:700;opacity:0;transition:opacity .2s,transform .2s}
+.card:hover .card-arrow{opacity:1;transform:translateX(3px)}
+.card.hidden{display:none}
+.reveal{opacity:0;transform:translateY(14px)}
+.reveal.revealed{opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease}
+footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);text-align:center;color:var(--faint);
+  font-size:.82rem;padding:1.6rem 1rem 2.2rem;max-width:1180px;margin:0 auto}
+footer a{color:var(--tonal)}
+@media (max-width:640px){ .stage{aspect-ratio:4/3} .hero{padding-top:2rem} .slide-name{font-size:1.3rem} }
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<header class="site">
+  <div class="wordmark">Ember <span class="star">✦</span> 200 Styling</div>
+  <div class="wordmark-sub">Website Styling Benchmark · Motion Edition</div>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">✦ Deep field · Style 157 Cosmic Nebula hosts this index</div>
+    <h1>200 website styles,<br><span class="light">each with its own motion</span></h1>
+    <p class="lede">One fixed sample page, restyled 200 ways by Ember 1.1, then given a motion layer where no two styles share an entrance. Pick any style and it opens as its own full page, motion and all. Made with Ember 1.1.</p>
+    <div class="stats">
+      <div class="stat"><b data-count="200">0</b><span>Styles</span></div>
+      <div class="stat"><b data-count="20">0</b><span>Categories</span></div>
+      <div class="stat"><b data-count="200">0</b><span>Unique entrances</span></div>
+      <div class="stat"><b data-count="400">0</b><span>Sister patterns mined</span></div>
+    </div>
+  </section>
+
+  <section class="spotlight">
+    <h2>Featured styles</h2>
+    <div class="stage"><a class="slide active" href="styles/157.html">
+        <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&amp;w=1600&amp;auto=format&amp;fit=crop" alt="Cosmic Nebula hero photograph" loading="lazy">
+        <span class="slide-caption"><span class="slide-num">157 · Dark and atmospheric</span>
+        <span class="slide-name">Cosmic Nebula</span>
+        <span class="slide-motion">entrance · <code>cosmicnebulaDiagDownIn</code></span></span>
+      </a><a class="slide" href="styles/031.html">
+        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&amp;w=1600&amp;auto=format&amp;fit=crop" alt="Cyberpunk hero photograph" loading="lazy">
+        <span class="slide-caption"><span class="slide-num">031 · Futuristic and science fiction</span>
+        <span class="slide-name">Cyberpunk</span>
+        <span class="slide-motion">entrance · <code>cyberpunkGlitchSliceIn</code></span></span>
+      </a><a class="slide" href="styles/051.html">
+        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&amp;w=1600&amp;auto=format&amp;fit=crop" alt="Bauhaus hero photograph" loading="lazy">
+        <span class="slide-caption"><span class="slide-num">051 · Artistic and experimental</span>
+        <span class="slide-name">Bauhaus</span>
+        <span class="slide-motion">entrance · <code>bauhausGlitchSliceIn</code></span></span>
+      </a><a class="slide" href="styles/139.html">
+        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&amp;w=1800&amp;auto=format&amp;fit=crop" alt="Kawaii hero photograph" loading="lazy">
+        <span class="slide-caption"><span class="slide-num">139 · Playful and expressive</span>
+        <span class="slide-name">Kawaii</span>
+        <span class="slide-motion">entrance · <code>kawaiiGrowLinesIn</code></span></span>
+      </a><a class="slide" href="styles/077.html">
+        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&amp;w=1600&amp;auto=format&amp;fit=crop" alt="Winter Frost hero photograph" loading="lazy">
+        <span class="slide-caption"><span class="slide-num">077 · Nature and organic</span>
+        <span class="slide-name">Winter Frost</span>
+        <span class="slide-motion">entrance · <code>winterfrostParallaxLayersIn</code></span></span>
+      </a></div>
+    <div class="dots"><button class="dot active" data-slide="0" aria-label="Featured style 157"></button><button class="dot" data-slide="1" aria-label="Featured style 031"></button><button class="dot" data-slide="2" aria-label="Featured style 051"></button><button class="dot" data-slide="3" aria-label="Featured style 139"></button><button class="dot" data-slide="4" aria-label="Featured style 077"></button></div>
+  </section>
+
+  <section class="browse">
+    <h2>Browse all 200</h2>
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search by name or number, try &quot;zen&quot; or 157…" aria-label="Search styles">
+      <div class="suggest" id="suggest"></div>
+    </div>
+    <div class="pills"><button class="pill active" data-filter="all">All 200</button><button class="pill" data-filter="Modern and minimalist">Modern and minimalist</button><button class="pill" data-filter="Premium and luxury">Premium and luxury</button><button class="pill" data-filter="Technology and SaaS">Technology and SaaS</button><button class="pill" data-filter="Futuristic and science fiction">Futuristic and science fiction</button><button class="pill" data-filter="Retro and vintage">Retro and vintage</button><button class="pill" data-filter="Artistic and experimental">Artistic and experimental</button><button class="pill" data-filter="Depth and material effects">Depth and material effects</button><button class="pill" data-filter="Nature and organic">Nature and organic</button><button class="pill" data-filter="Gaming and entertainment">Gaming and entertainment</button><button class="pill" data-filter="Professional and corporate">Professional and corporate</button><button class="pill" data-filter="Editorial and publishing">Editorial and publishing</button><button class="pill" data-filter="E-commerce and retail">E-commerce and retail</button><button class="pill" data-filter="Cultural and historical">Cultural and historical</button><button class="pill" data-filter="Playful and expressive">Playful and expressive</button><button class="pill" data-filter="Industrial and urban">Industrial and urban</button><button class="pill" data-filter="Dark and atmospheric">Dark and atmospheric</button><button class="pill" data-filter="Light and soft">Light and soft</button><button class="pill" data-filter="Technical and data-driven">Technical and data-driven</button><button class="pill" data-filter="Specialized visual systems">Specialized visual systems</button><button class="pill" data-filter="Accessibility and adaptive systems*">Accessibility and adaptive systems*</button></div>
+    <p class="countline" id="countline">Showing 200 of 200 styles</p>
+    <div class="grid"><a class="card reveal" href="styles/001.html" data-name="pure minimalism" data-num="1" data-cat="Modern and minimalist">
+      <span class="card-num">001</span>
+      <span class="card-name">Pure Minimalism</span>
+      <span class="card-cat">Modern and minimalist</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>pureFadeIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/002.html" data-name="swiss minimalism" data-num="2" data-cat="Modern and minimalist">
+      <span class="card-num">002</span>
+      <span class="card-name">Swiss Minimalism</span>
+      <span class="card-cat">Modern and minimalist</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>swissSnapLeft</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/003.html" data-name="scandinavian" data-num="3" data-cat="Modern and minimalist">
+      <span class="card-num">003</span>
+      <span class="card-name">Scandinavian</span>
+      <span class="card-cat">Modern and minimalist</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>scandSoftRise</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/004.html" data-name="japanese zen" data-num="4" data-cat="Modern and minimalist">
+      <span class="card-num">004</span>
+      <span class="card-name">Japanese Zen</span>
+      <span class="card-cat">Modern and minimalist</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>zenBlurFocus</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/005.html" data-name="monochromatic" data-num="5" data-cat="Modern and minimalist">
+      <span class="card-num">005</span>
+      <span class="card-name">Monochromatic</span>
+      <span class="card-cat">Modern and minimalist</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>monoScaleIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/006.html" data-name="ultra clean" data-num="6" data-cat="Modern and minimalist">
+      <span class="card-num">006</span>
+      <span class="card-name">Ultra Clean</span>
+      <span class="card-cat">Modern and minimalist</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>cleanClipReveal</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/007.html" data-name="soft minimalism" data-num="7" data-cat="Modern and minimalist">
+      <span class="card-num">007</span>
+      <span class="card-name">Soft Minimalism</span>
+      <span class="card-cat">Modern and minimalist</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>softSpringIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/008.html" data-name="geometric minimalism" data-num="8" data-cat="Modern and minimalist">
+      <span class="card-num">008</span>
+      <span class="card-name">Geometric Minimalism</span>
+      <span class="card-cat">Modern and minimalist</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>geoDiagonalSettle</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/009.html" data-name="editorial minimalism" data-num="9" data-cat="Modern and minimalist">
+      <span class="card-num">009</span>
+      <span class="card-name">Editorial Minimalism</span>
+      <span class="card-cat">Modern and minimalist</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>editorialMaskRise</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/010.html" data-name="invisible ui" data-num="10" data-cat="Modern and minimalist">
+      <span class="card-num">010</span>
+      <span class="card-name">Invisible UI</span>
+      <span class="card-cat">Modern and minimalist</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>invisibleChromeFade</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/011.html" data-name="black and gold" data-num="11" data-cat="Premium and luxury">
+      <span class="card-num">011</span>
+      <span class="card-name">Black and Gold</span>
+      <span class="card-cat">Premium and luxury</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>blackandgoldParallaxLayersIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/012.html" data-name="quiet luxury" data-num="12" data-cat="Premium and luxury">
+      <span class="card-num">012</span>
+      <span class="card-name">Quiet Luxury</span>
+      <span class="card-cat">Premium and luxury</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>quietluxuryRiseCascadeIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/013.html" data-name="high fashion" data-num="13" data-cat="Premium and luxury">
+      <span class="card-num">013</span>
+      <span class="card-name">High Fashion</span>
+      <span class="card-cat">Premium and luxury</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>highfashionDiagDownIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/014.html" data-name="luxury automotive" data-num="14" data-cat="Premium and luxury">
+      <span class="card-num">014</span>
+      <span class="card-name">Luxury Automotive</span>
+      <span class="card-cat">Premium and luxury</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>luxuryautomotiveStepFramesIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/015.html" data-name="royal elegance" data-num="15" data-cat="Premium and luxury">
+      <span class="card-num">015</span>
+      <span class="card-name">Royal Elegance</span>
+      <span class="card-cat">Premium and luxury</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>royaleleganceElasticSnapIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/016.html" data-name="fine jewelry" data-num="16" data-cat="Premium and luxury">
+      <span class="card-num">016</span>
+      <span class="card-name">Fine Jewelry</span>
+      <span class="card-cat">Premium and luxury</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>finejewelrySnapGridIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/017.html" data-name="marble and brass" data-num="17" data-cat="Premium and luxury">
+      <span class="card-num">017</span>
+      <span class="card-name">Marble and Brass</span>
+      <span class="card-cat">Premium and luxury</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>marbleandbrassBlurSoftIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/018.html" data-name="premium watchmaker" data-num="18" data-cat="Premium and luxury">
+      <span class="card-num">018</span>
+      <span class="card-name">Premium Watchmaker</span>
+      <span class="card-cat">Premium and luxury</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>premiumwatchmakerClipCircleIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/019.html" data-name="boutique hotel" data-num="19" data-cat="Premium and luxury">
+      <span class="card-num">019</span>
+      <span class="card-name">Boutique Hotel</span>
+      <span class="card-cat">Premium and luxury</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>boutiquehotelCurtainUpIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/020.html" data-name="champagne elegance" data-num="20" data-cat="Premium and luxury">
+      <span class="card-num">020</span>
+      <span class="card-name">Champagne Elegance</span>
+      <span class="card-cat">Premium and luxury</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>champagneeleganceStackFanIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/021.html" data-name="linear-inspired" data-num="21" data-cat="Technology and SaaS">
+      <span class="card-num">021</span>
+      <span class="card-name">Linear-Inspired</span>
+      <span class="card-cat">Technology and SaaS</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>linearinspiredDiagUpIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/022.html" data-name="stripe-inspired" data-num="22" data-cat="Technology and SaaS">
+      <span class="card-num">022</span>
+      <span class="card-name">Stripe-Inspired</span>
+      <span class="card-cat">Technology and SaaS</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>stripeinspiredClipDiamondIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/023.html" data-name="github-inspired" data-num="23" data-cat="Technology and SaaS">
+      <span class="card-num">023</span>
+      <span class="card-name">GitHub-Inspired</span>
+      <span class="card-cat">Technology and SaaS</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>githubinspiredPendulumDropIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/024.html" data-name="apple-inspired" data-num="24" data-cat="Technology and SaaS">
+      <span class="card-num">024</span>
+      <span class="card-name">Apple-Inspired</span>
+      <span class="card-cat">Technology and SaaS</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>appleinspiredFadeLongIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/025.html" data-name="material design" data-num="25" data-cat="Technology and SaaS">
+      <span class="card-num">025</span>
+      <span class="card-name">Material Design</span>
+      <span class="card-cat">Technology and SaaS</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>materialdesignZoomBloomIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/026.html" data-name="fluent design" data-num="26" data-cat="Technology and SaaS">
+      <span class="card-num">026</span>
+      <span class="card-name">Fluent Design</span>
+      <span class="card-cat">Technology and SaaS</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>fluentdesignWordStaggerIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/027.html" data-name="enterprise saas" data-num="27" data-cat="Technology and SaaS">
+      <span class="card-num">027</span>
+      <span class="card-name">Enterprise SaaS</span>
+      <span class="card-cat">Technology and SaaS</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>enterprisesaasEdgesInIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/028.html" data-name="developer console" data-num="28" data-cat="Technology and SaaS">
+      <span class="card-num">028</span>
+      <span class="card-name">Developer Console</span>
+      <span class="card-cat">Technology and SaaS</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>developerconsoleTypewriterIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/029.html" data-name="ai workspace" data-num="29" data-cat="Technology and SaaS">
+      <span class="card-num">029</span>
+      <span class="card-name">AI Workspace</span>
+      <span class="card-cat">Technology and SaaS</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>aiworkspaceLeftWipeIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/030.html" data-name="startup launch" data-num="30" data-cat="Technology and SaaS">
+      <span class="card-num">030</span>
+      <span class="card-name">Startup Launch</span>
+      <span class="card-cat">Technology and SaaS</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>startuplaunchFlipRevealIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/031.html" data-name="cyberpunk" data-num="31" data-cat="Futuristic and science fiction">
+      <span class="card-num">031</span>
+      <span class="card-name">Cyberpunk</span>
+      <span class="card-cat">Futuristic and science fiction</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>cyberpunkGlitchSliceIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/032.html" data-name="holographic" data-num="32" data-cat="Futuristic and science fiction">
+      <span class="card-num">032</span>
+      <span class="card-name">Holographic</span>
+      <span class="card-cat">Futuristic and science fiction</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>holographicShimmerWipeIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/033.html" data-name="spacecraft hud" data-num="33" data-cat="Futuristic and science fiction">
+      <span class="card-num">033</span>
+      <span class="card-name">Spacecraft HUD</span>
+      <span class="card-cat">Futuristic and science fiction</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>spacecrafthudRightDriftIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/034.html" data-name="solarpunk" data-num="34" data-cat="Futuristic and science fiction">
+      <span class="card-num">034</span>
+      <span class="card-name">Solarpunk</span>
+      <span class="card-cat">Futuristic and science fiction</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>solarpunkMaskLinesIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/035.html" data-name="biopunk" data-num="35" data-cat="Futuristic and science fiction">
+      <span class="card-num">035</span>
+      <span class="card-name">Biopunk</span>
+      <span class="card-cat">Futuristic and science fiction</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>biopunkCenterOutIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/036.html" data-name="retro futurism" data-num="36" data-cat="Futuristic and science fiction">
+      <span class="card-num">036</span>
+      <span class="card-name">Retro Futurism</span>
+      <span class="card-cat">Futuristic and science fiction</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>retrofuturismShimmerWipeIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/037.html" data-name="quantum computing" data-num="37" data-cat="Futuristic and science fiction">
+      <span class="card-num">037</span>
+      <span class="card-name">Quantum Computing</span>
+      <span class="card-cat">Futuristic and science fiction</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>quantumcomputingFallSettleIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/038.html" data-name="alien technology" data-num="38" data-cat="Futuristic and science fiction">
+      <span class="card-num">038</span>
+      <span class="card-name">Alien Technology</span>
+      <span class="card-cat">Futuristic and science fiction</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>alientechnologySpinSettleIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/039.html" data-name="space exploration" data-num="39" data-cat="Futuristic and science fiction">
+      <span class="card-num">039</span>
+      <span class="card-name">Space Exploration</span>
+      <span class="card-cat">Futuristic and science fiction</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>spaceexplorationGlitchSliceIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/040.html" data-name="digital dystopia" data-num="40" data-cat="Futuristic and science fiction">
+      <span class="card-num">040</span>
+      <span class="card-name">Digital Dystopia</span>
+      <span class="card-cat">Futuristic and science fiction</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>digitaldystopiaTypewriterIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/041.html" data-name="1920s art deco" data-num="41" data-cat="Retro and vintage">
+      <span class="card-num">041</span>
+      <span class="card-name">1920s Art Deco</span>
+      <span class="card-cat">Retro and vintage</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>1920sartdecoStackFanIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/042.html" data-name="1950s diner" data-num="42" data-cat="Retro and vintage">
+      <span class="card-num">042</span>
+      <span class="card-name">1950s Diner</span>
+      <span class="card-cat">Retro and vintage</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>1950sdinerFlipRevealIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/043.html" data-name="1960s mod" data-num="43" data-cat="Retro and vintage">
+      <span class="card-num">043</span>
+      <span class="card-name">1960s Mod</span>
+      <span class="card-cat">Retro and vintage</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>1960smodWaveRiseIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/044.html" data-name="1970s retro" data-num="44" data-cat="Retro and vintage">
+      <span class="card-num">044</span>
+      <span class="card-name">1970s Retro</span>
+      <span class="card-cat">Retro and vintage</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>1970sretroParallaxLayersIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/045.html" data-name="1980s synthwave" data-num="45" data-cat="Retro and vintage">
+      <span class="card-num">045</span>
+      <span class="card-name">1980s Synthwave</span>
+      <span class="card-cat">Retro and vintage</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>1980ssynthwaveShimmerWipeIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/046.html" data-name="1990s internet" data-num="46" data-cat="Retro and vintage">
+      <span class="card-num">046</span>
+      <span class="card-name">1990s Internet</span>
+      <span class="card-cat">Retro and vintage</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>1990sinternetDiagDownIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/047.html" data-name="y2k" data-num="47" data-cat="Retro and vintage">
+      <span class="card-num">047</span>
+      <span class="card-name">Y2K</span>
+      <span class="card-cat">Retro and vintage</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>y2kStepFramesIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/048.html" data-name="vintage newspaper" data-num="48" data-cat="Retro and vintage">
+      <span class="card-num">048</span>
+      <span class="card-name">Vintage Newspaper</span>
+      <span class="card-cat">Retro and vintage</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>vintagenewspaperElasticSnapIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/049.html" data-name="victorian" data-num="49" data-cat="Retro and vintage">
+      <span class="card-num">049</span>
+      <span class="card-name">Victorian</span>
+      <span class="card-cat">Retro and vintage</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>victorianSnapGridIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/050.html" data-name="vintage americana" data-num="50" data-cat="Retro and vintage">
+      <span class="card-num">050</span>
+      <span class="card-name">Vintage Americana</span>
+      <span class="card-cat">Retro and vintage</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>vintageamericanaBlurSoftIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/051.html" data-name="bauhaus" data-num="51" data-cat="Artistic and experimental">
+      <span class="card-num">051</span>
+      <span class="card-name">Bauhaus</span>
+      <span class="card-cat">Artistic and experimental</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>bauhausGlitchSliceIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/052.html" data-name="neo-brutalism" data-num="52" data-cat="Artistic and experimental">
+      <span class="card-num">052</span>
+      <span class="card-name">Neo-Brutalism</span>
+      <span class="card-cat">Artistic and experimental</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>neobrutalismTypewriterIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/053.html" data-name="web brutalism" data-num="53" data-cat="Artistic and experimental">
+      <span class="card-num">053</span>
+      <span class="card-name">Web Brutalism</span>
+      <span class="card-cat">Artistic and experimental</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>webbrutalismRollInIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/054.html" data-name="abstract expressionism" data-num="54" data-cat="Artistic and experimental">
+      <span class="card-num">054</span>
+      <span class="card-name">Abstract Expressionism</span>
+      <span class="card-cat">Artistic and experimental</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>abstractexpressionismDiagUpIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/055.html" data-name="memphis design" data-num="55" data-cat="Artistic and experimental">
+      <span class="card-num">055</span>
+      <span class="card-name">Memphis Design</span>
+      <span class="card-cat">Artistic and experimental</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>memphisdesignClipDiamondIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/056.html" data-name="de stijl" data-num="56" data-cat="Artistic and experimental">
+      <span class="card-num">056</span>
+      <span class="card-name">De Stijl</span>
+      <span class="card-cat">Artistic and experimental</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>destijlPendulumDropIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/057.html" data-name="constructivism" data-num="57" data-cat="Artistic and experimental">
+      <span class="card-num">057</span>
+      <span class="card-name">Constructivism</span>
+      <span class="card-cat">Artistic and experimental</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>constructivismFadeLongIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/058.html" data-name="surrealism" data-num="58" data-cat="Artistic and experimental">
+      <span class="card-num">058</span>
+      <span class="card-name">Surrealism</span>
+      <span class="card-cat">Artistic and experimental</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>surrealismZoomBloomIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/059.html" data-name="pop art" data-num="59" data-cat="Artistic and experimental">
+      <span class="card-num">059</span>
+      <span class="card-name">Pop Art</span>
+      <span class="card-cat">Artistic and experimental</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>popartWordStaggerIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/060.html" data-name="collage art" data-num="60" data-cat="Artistic and experimental">
+      <span class="card-num">060</span>
+      <span class="card-name">Collage Art</span>
+      <span class="card-cat">Artistic and experimental</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>collageartEdgesInIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/061.html" data-name="glassmorphism" data-num="61" data-cat="Depth and material effects">
+      <span class="card-num">061</span>
+      <span class="card-name">Glassmorphism</span>
+      <span class="card-cat">Depth and material effects</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>glassmorphismBlurSoftIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/062.html" data-name="neumorphism" data-num="62" data-cat="Depth and material effects">
+      <span class="card-num">062</span>
+      <span class="card-name">Neumorphism</span>
+      <span class="card-cat">Depth and material effects</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>neumorphismZoomBloomIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/063.html" data-name="claymorphism" data-num="63" data-cat="Depth and material effects">
+      <span class="card-num">063</span>
+      <span class="card-name">Claymorphism</span>
+      <span class="card-cat">Depth and material effects</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>claymorphismElasticSnapIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/064.html" data-name="skeuomorphism" data-num="64" data-cat="Depth and material effects">
+      <span class="card-num">064</span>
+      <span class="card-name">Skeuomorphism</span>
+      <span class="card-cat">Depth and material effects</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>skeuomorphismFlipRevealIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/065.html" data-name="liquid glass" data-num="65" data-cat="Depth and material effects">
+      <span class="card-num">065</span>
+      <span class="card-name">Liquid Glass</span>
+      <span class="card-cat">Depth and material effects</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>liquidglassBlurSoftIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/066.html" data-name="paper layering" data-num="66" data-cat="Depth and material effects">
+      <span class="card-num">066</span>
+      <span class="card-name">Paper Layering</span>
+      <span class="card-cat">Depth and material effects</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>paperlayeringRightDriftIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/067.html" data-name="metallic ui" data-num="67" data-cat="Depth and material effects">
+      <span class="card-num">067</span>
+      <span class="card-name">Metallic UI</span>
+      <span class="card-cat">Depth and material effects</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>metallicuiMaskLinesIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/068.html" data-name="soft plastic" data-num="68" data-cat="Depth and material effects">
+      <span class="card-num">068</span>
+      <span class="card-name">Soft Plastic</span>
+      <span class="card-cat">Depth and material effects</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>softplasticCenterOutIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/069.html" data-name="embossed leather" data-num="69" data-cat="Depth and material effects">
+      <span class="card-num">069</span>
+      <span class="card-name">Embossed Leather</span>
+      <span class="card-cat">Depth and material effects</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>embossedleatherShimmerWipeIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/070.html" data-name="ceramic ui" data-num="70" data-cat="Depth and material effects">
+      <span class="card-num">070</span>
+      <span class="card-name">Ceramic UI</span>
+      <span class="card-cat">Depth and material effects</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>ceramicuiFallSettleIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/071.html" data-name="forest canopy" data-num="71" data-cat="Nature and organic">
+      <span class="card-num">071</span>
+      <span class="card-name">Forest Canopy</span>
+      <span class="card-cat">Nature and organic</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>forestcanopyWordStaggerIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/072.html" data-name="ocean depths" data-num="72" data-cat="Nature and organic">
+      <span class="card-num">072</span>
+      <span class="card-name">Ocean Depths</span>
+      <span class="card-cat">Nature and organic</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>oceandepthsEdgesInIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/073.html" data-name="desert sand" data-num="73" data-cat="Nature and organic">
+      <span class="card-num">073</span>
+      <span class="card-name">Desert Sand</span>
+      <span class="card-cat">Nature and organic</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>desertsandGrowLinesIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/074.html" data-name="mountain retreat" data-num="74" data-cat="Nature and organic">
+      <span class="card-num">074</span>
+      <span class="card-name">Mountain Retreat</span>
+      <span class="card-cat">Nature and organic</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>mountainretreatLeftWipeIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/075.html" data-name="botanical garden" data-num="75" data-cat="Nature and organic">
+      <span class="card-num">075</span>
+      <span class="card-name">Botanical Garden</span>
+      <span class="card-cat">Nature and organic</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>botanicalgardenFlipRevealIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/076.html" data-name="autumn harvest" data-num="76" data-cat="Nature and organic">
+      <span class="card-num">076</span>
+      <span class="card-name">Autumn Harvest</span>
+      <span class="card-cat">Nature and organic</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>autumnharvestWaveRiseIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/077.html" data-name="winter frost" data-num="77" data-cat="Nature and organic">
+      <span class="card-num">077</span>
+      <span class="card-name">Winter Frost</span>
+      <span class="card-cat">Nature and organic</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>winterfrostParallaxLayersIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/078.html" data-name="tropical island" data-num="78" data-cat="Nature and organic">
+      <span class="card-num">078</span>
+      <span class="card-name">Tropical Island</span>
+      <span class="card-cat">Nature and organic</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>tropicalislandRiseCascadeIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/079.html" data-name="volcanic landscape" data-num="79" data-cat="Nature and organic">
+      <span class="card-num">079</span>
+      <span class="card-name">Volcanic Landscape</span>
+      <span class="card-cat">Nature and organic</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>volcaniclandscapeDiagDownIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/080.html" data-name="earth and stone" data-num="80" data-cat="Nature and organic">
+      <span class="card-num">080</span>
+      <span class="card-name">Earth and Stone</span>
+      <span class="card-cat">Nature and organic</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>earthandstoneStepFramesIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/081.html" data-name="pixel arcade" data-num="81" data-cat="Gaming and entertainment">
+      <span class="card-num">081</span>
+      <span class="card-name">Pixel Arcade</span>
+      <span class="card-cat">Gaming and entertainment</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>pixelarcadeStepFramesIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/082.html" data-name="fantasy rpg" data-num="82" data-cat="Gaming and entertainment">
+      <span class="card-num">082</span>
+      <span class="card-name">Fantasy RPG</span>
+      <span class="card-cat">Gaming and entertainment</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>fantasyrpgFallSettleIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/083.html" data-name="tabletop rpg" data-num="83" data-cat="Gaming and entertainment">
+      <span class="card-num">083</span>
+      <span class="card-name">Tabletop RPG</span>
+      <span class="card-cat">Gaming and entertainment</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>tabletoprpgSpinSettleIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/084.html" data-name="esports arena" data-num="84" data-cat="Gaming and entertainment">
+      <span class="card-num">084</span>
+      <span class="card-name">Esports Arena</span>
+      <span class="card-cat">Gaming and entertainment</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>esportsarenaGlitchSliceIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/085.html" data-name="cozy gaming" data-num="85" data-cat="Gaming and entertainment">
+      <span class="card-num">085</span>
+      <span class="card-name">Cozy Gaming</span>
+      <span class="card-cat">Gaming and entertainment</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>cozygamingTypewriterIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/086.html" data-name="survival horror" data-num="86" data-cat="Gaming and entertainment">
+      <span class="card-num">086</span>
+      <span class="card-name">Survival Horror</span>
+      <span class="card-cat">Gaming and entertainment</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>survivalhorrorRollInIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/087.html" data-name="tactical military" data-num="87" data-cat="Gaming and entertainment">
+      <span class="card-num">087</span>
+      <span class="card-name">Tactical Military</span>
+      <span class="card-cat">Gaming and entertainment</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>tacticalmilitaryDiagUpIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/088.html" data-name="racing simulator" data-num="88" data-cat="Gaming and entertainment">
+      <span class="card-num">088</span>
+      <span class="card-name">Racing Simulator</span>
+      <span class="card-cat">Gaming and entertainment</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>racingsimulatorClipDiamondIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/089.html" data-name="adventure journal" data-num="89" data-cat="Gaming and entertainment">
+      <span class="card-num">089</span>
+      <span class="card-name">Adventure Journal</span>
+      <span class="card-cat">Gaming and entertainment</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>adventurejournalPendulumDropIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/090.html" data-name="anime gaming" data-num="90" data-cat="Gaming and entertainment">
+      <span class="card-num">090</span>
+      <span class="card-name">Anime Gaming</span>
+      <span class="card-cat">Gaming and entertainment</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>animegamingFadeLongIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/091.html" data-name="financial institution" data-num="91" data-cat="Professional and corporate">
+      <span class="card-num">091</span>
+      <span class="card-name">Financial Institution</span>
+      <span class="card-cat">Professional and corporate</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>financialinstitutionDiagDownIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/092.html" data-name="legal professional" data-num="92" data-cat="Professional and corporate">
+      <span class="card-num">092</span>
+      <span class="card-name">Legal Professional</span>
+      <span class="card-cat">Professional and corporate</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>legalprofessionalStepFramesIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/093.html" data-name="medical practice" data-num="93" data-cat="Professional and corporate">
+      <span class="card-num">093</span>
+      <span class="card-name">Medical Practice</span>
+      <span class="card-cat">Professional and corporate</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>medicalpracticeElasticSnapIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/094.html" data-name="architecture firm" data-num="94" data-cat="Professional and corporate">
+      <span class="card-num">094</span>
+      <span class="card-name">Architecture Firm</span>
+      <span class="card-cat">Professional and corporate</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>architecturefirmSnapGridIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/095.html" data-name="real estate" data-num="95" data-cat="Professional and corporate">
+      <span class="card-num">095</span>
+      <span class="card-name">Real Estate</span>
+      <span class="card-cat">Professional and corporate</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>realestateBlurSoftIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/096.html" data-name="engineering firm" data-num="96" data-cat="Professional and corporate">
+      <span class="card-num">096</span>
+      <span class="card-name">Engineering Firm</span>
+      <span class="card-cat">Professional and corporate</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>engineeringfirmClipCircleIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/097.html" data-name="consulting agency" data-num="97" data-cat="Professional and corporate">
+      <span class="card-num">097</span>
+      <span class="card-name">Consulting Agency</span>
+      <span class="card-cat">Professional and corporate</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>consultingagencyCurtainUpIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/098.html" data-name="insurance provider" data-num="98" data-cat="Professional and corporate">
+      <span class="card-num">098</span>
+      <span class="card-name">Insurance Provider</span>
+      <span class="card-cat">Professional and corporate</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>insuranceproviderStackFanIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/099.html" data-name="government portal" data-num="99" data-cat="Professional and corporate">
+      <span class="card-num">099</span>
+      <span class="card-name">Government Portal</span>
+      <span class="card-cat">Professional and corporate</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>governmentportalRightDriftIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/100.html" data-name="executive business" data-num="100" data-cat="Professional and corporate">
+      <span class="card-num">100</span>
+      <span class="card-name">Executive Business</span>
+      <span class="card-cat">Professional and corporate</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>executivebusinessMaskLinesIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/101.html" data-name="modern magazine" data-num="101" data-cat="Editorial and publishing">
+      <span class="card-num">101</span>
+      <span class="card-name">Modern Magazine</span>
+      <span class="card-cat">Editorial and publishing</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>modernmagazinePendulumDropIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/102.html" data-name="literary journal" data-num="102" data-cat="Editorial and publishing">
+      <span class="card-num">102</span>
+      <span class="card-name">Literary Journal</span>
+      <span class="card-cat">Editorial and publishing</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>literaryjournalFadeLongIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/103.html" data-name="academic publication" data-num="103" data-cat="Editorial and publishing">
+      <span class="card-num">103</span>
+      <span class="card-name">Academic Publication</span>
+      <span class="card-cat">Editorial and publishing</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>academicpublicationZoomBloomIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/104.html" data-name="photography journal" data-num="104" data-cat="Editorial and publishing">
+      <span class="card-num">104</span>
+      <span class="card-name">Photography Journal</span>
+      <span class="card-cat">Editorial and publishing</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>photographyjournalWordStaggerIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/105.html" data-name="independent blog" data-num="105" data-cat="Editorial and publishing">
+      <span class="card-num">105</span>
+      <span class="card-name">Independent Blog</span>
+      <span class="card-cat">Editorial and publishing</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>independentblogEdgesInIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/106.html" data-name="digital newsroom" data-num="106" data-cat="Editorial and publishing">
+      <span class="card-num">106</span>
+      <span class="card-name">Digital Newsroom</span>
+      <span class="card-cat">Editorial and publishing</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>digitalnewsroomGrowLinesIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/107.html" data-name="travel journal" data-num="107" data-cat="Editorial and publishing">
+      <span class="card-num">107</span>
+      <span class="card-name">Travel Journal</span>
+      <span class="card-cat">Editorial and publishing</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>traveljournalLeftWipeIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/108.html" data-name="fashion magazine" data-num="108" data-cat="Editorial and publishing">
+      <span class="card-num">108</span>
+      <span class="card-name">Fashion Magazine</span>
+      <span class="card-cat">Editorial and publishing</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>fashionmagazineFlipRevealIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/109.html" data-name="technical documentation" data-num="109" data-cat="Editorial and publishing">
+      <span class="card-num">109</span>
+      <span class="card-name">Technical Documentation</span>
+      <span class="card-cat">Editorial and publishing</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>technicaldocumentationWaveRiseIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/110.html" data-name="digital book" data-num="110" data-cat="Editorial and publishing">
+      <span class="card-num">110</span>
+      <span class="card-name">Digital Book</span>
+      <span class="card-cat">Editorial and publishing</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>digitalbookParallaxLayersIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/111.html" data-name="artisan marketplace" data-num="111" data-cat="E-commerce and retail">
+      <span class="card-num">111</span>
+      <span class="card-name">Artisan Marketplace</span>
+      <span class="card-cat">E-commerce and retail</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>artisanmarketplaceRightDriftIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/112.html" data-name="luxury storefront" data-num="112" data-cat="E-commerce and retail">
+      <span class="card-num">112</span>
+      <span class="card-name">Luxury Storefront</span>
+      <span class="card-cat">E-commerce and retail</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>luxurystorefrontMaskLinesIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/113.html" data-name="modern marketplace" data-num="113" data-cat="E-commerce and retail">
+      <span class="card-num">113</span>
+      <span class="card-name">Modern Marketplace</span>
+      <span class="card-cat">E-commerce and retail</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>modernmarketplaceCenterOutIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/114.html" data-name="streetwear store" data-num="114" data-cat="E-commerce and retail">
+      <span class="card-num">114</span>
+      <span class="card-name">Streetwear Store</span>
+      <span class="card-cat">E-commerce and retail</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>streetwearstoreShimmerWipeIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/115.html" data-name="organic grocery" data-num="115" data-cat="E-commerce and retail">
+      <span class="card-num">115</span>
+      <span class="card-name">Organic Grocery</span>
+      <span class="card-cat">E-commerce and retail</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>organicgroceryFallSettleIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/116.html" data-name="electronics store" data-num="116" data-cat="E-commerce and retail">
+      <span class="card-num">116</span>
+      <span class="card-name">Electronics Store</span>
+      <span class="card-cat">E-commerce and retail</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>electronicsstoreSpinSettleIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/117.html" data-name="handmade boutique" data-num="117" data-cat="E-commerce and retail">
+      <span class="card-num">117</span>
+      <span class="card-name">Handmade Boutique</span>
+      <span class="card-cat">E-commerce and retail</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>handmadeboutiqueGlitchSliceIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/118.html" data-name="furniture showroom" data-num="118" data-cat="E-commerce and retail">
+      <span class="card-num">118</span>
+      <span class="card-name">Furniture Showroom</span>
+      <span class="card-cat">E-commerce and retail</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>furnitureshowroomTypewriterIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/119.html" data-name="outdoor equipment" data-num="119" data-cat="E-commerce and retail">
+      <span class="card-num">119</span>
+      <span class="card-name">Outdoor Equipment</span>
+      <span class="card-cat">E-commerce and retail</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>outdoorequipmentRollInIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/120.html" data-name="discount retail" data-num="120" data-cat="E-commerce and retail">
+      <span class="card-num">120</span>
+      <span class="card-name">Discount Retail</span>
+      <span class="card-cat">E-commerce and retail</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>discountretailDiagUpIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/121.html" data-name="mediterranean" data-num="121" data-cat="Cultural and historical">
+      <span class="card-num">121</span>
+      <span class="card-name">Mediterranean</span>
+      <span class="card-cat">Cultural and historical</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>mediterraneanWaveRiseIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/122.html" data-name="moroccan mosaic" data-num="122" data-cat="Cultural and historical">
+      <span class="card-num">122</span>
+      <span class="card-name">Moroccan Mosaic</span>
+      <span class="card-cat">Cultural and historical</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>moroccanmosaicParallaxLayersIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/123.html" data-name="japanese wabi-sabi" data-num="123" data-cat="Cultural and historical">
+      <span class="card-num">123</span>
+      <span class="card-name">Japanese Wabi-Sabi</span>
+      <span class="card-cat">Cultural and historical</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>japanesewabisabiRiseCascadeIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/124.html" data-name="korean contemporary" data-num="124" data-cat="Cultural and historical">
+      <span class="card-num">124</span>
+      <span class="card-name">Korean Contemporary</span>
+      <span class="card-cat">Cultural and historical</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>koreancontemporaryDiagDownIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/125.html" data-name="chinese ink painting" data-num="125" data-cat="Cultural and historical">
+      <span class="card-num">125</span>
+      <span class="card-name">Chinese Ink Painting</span>
+      <span class="card-cat">Cultural and historical</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>chineseinkpaintingStepFramesIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/126.html" data-name="indian textile" data-num="126" data-cat="Cultural and historical">
+      <span class="card-num">126</span>
+      <span class="card-name">Indian Textile</span>
+      <span class="card-cat">Cultural and historical</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>indiantextileElasticSnapIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/127.html" data-name="west african textile" data-num="127" data-cat="Cultural and historical">
+      <span class="card-num">127</span>
+      <span class="card-name">West African Textile</span>
+      <span class="card-cat">Cultural and historical</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>westafricantextileSnapGridIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/128.html" data-name="nordic folk art" data-num="128" data-cat="Cultural and historical">
+      <span class="card-num">128</span>
+      <span class="card-name">Nordic Folk Art</span>
+      <span class="card-cat">Cultural and historical</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>nordicfolkartBlurSoftIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/129.html" data-name="ancient egyptian" data-num="129" data-cat="Cultural and historical">
+      <span class="card-num">129</span>
+      <span class="card-name">Ancient Egyptian</span>
+      <span class="card-cat">Cultural and historical</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>ancientegyptianClipCircleIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/130.html" data-name="classical greek" data-num="130" data-cat="Cultural and historical">
+      <span class="card-num">130</span>
+      <span class="card-name">Classical Greek</span>
+      <span class="card-cat">Cultural and historical</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>classicalgreekCurtainUpIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/131.html" data-name="candy pop" data-num="131" data-cat="Playful and expressive">
+      <span class="card-num">131</span>
+      <span class="card-name">Candy Pop</span>
+      <span class="card-cat">Playful and expressive</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>candypopRollInIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/132.html" data-name="cartoon network" data-num="132" data-cat="Playful and expressive">
+      <span class="card-num">132</span>
+      <span class="card-name">Cartoon Network</span>
+      <span class="card-cat">Playful and expressive</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>cartoonnetworkDiagUpIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/133.html" data-name="sticker collection" data-num="133" data-cat="Playful and expressive">
+      <span class="card-num">133</span>
+      <span class="card-name">Sticker Collection</span>
+      <span class="card-cat">Playful and expressive</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>stickercollectionClipDiamondIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/134.html" data-name="crayon drawing" data-num="134" data-cat="Playful and expressive">
+      <span class="card-num">134</span>
+      <span class="card-name">Crayon Drawing</span>
+      <span class="card-cat">Playful and expressive</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>crayondrawingPendulumDropIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/135.html" data-name="comic book" data-num="135" data-cat="Playful and expressive">
+      <span class="card-num">135</span>
+      <span class="card-name">Comic Book</span>
+      <span class="card-cat">Playful and expressive</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>comicbookFadeLongIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/136.html" data-name="children&#x27;s storybook" data-num="136" data-cat="Playful and expressive">
+      <span class="card-num">136</span>
+      <span class="card-name">Children&#x27;s Storybook</span>
+      <span class="card-cat">Playful and expressive</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>childrensstorybookZoomBloomIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/137.html" data-name="toy box" data-num="137" data-cat="Playful and expressive">
+      <span class="card-num">137</span>
+      <span class="card-name">Toy Box</span>
+      <span class="card-cat">Playful and expressive</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>toyboxWordStaggerIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/138.html" data-name="confetti" data-num="138" data-cat="Playful and expressive">
+      <span class="card-num">138</span>
+      <span class="card-name">Confetti</span>
+      <span class="card-cat">Playful and expressive</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>confettiEdgesInIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/139.html" data-name="kawaii" data-num="139" data-cat="Playful and expressive">
+      <span class="card-num">139</span>
+      <span class="card-name">Kawaii</span>
+      <span class="card-cat">Playful and expressive</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>kawaiiGrowLinesIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/140.html" data-name="doodle notebook" data-num="140" data-cat="Playful and expressive">
+      <span class="card-num">140</span>
+      <span class="card-name">Doodle Notebook</span>
+      <span class="card-cat">Playful and expressive</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>doodlenotebookLeftWipeIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/141.html" data-name="industrial steel" data-num="141" data-cat="Industrial and urban">
+      <span class="card-num">141</span>
+      <span class="card-name">Industrial Steel</span>
+      <span class="card-cat">Industrial and urban</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>industrialsteelClipCircleIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/142.html" data-name="concrete architecture" data-num="142" data-cat="Industrial and urban">
+      <span class="card-num">142</span>
+      <span class="card-name">Concrete Architecture</span>
+      <span class="card-cat">Industrial and urban</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>concretearchitectureCurtainUpIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/143.html" data-name="urban street art" data-num="143" data-cat="Industrial and urban">
+      <span class="card-num">143</span>
+      <span class="card-name">Urban Street Art</span>
+      <span class="card-cat">Industrial and urban</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>urbanstreetartStackFanIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/144.html" data-name="warehouse loft" data-num="144" data-cat="Industrial and urban">
+      <span class="card-num">144</span>
+      <span class="card-name">Warehouse Loft</span>
+      <span class="card-cat">Industrial and urban</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>warehouseloftRightDriftIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/145.html" data-name="blueprint" data-num="145" data-cat="Industrial and urban">
+      <span class="card-num">145</span>
+      <span class="card-name">Blueprint</span>
+      <span class="card-cat">Industrial and urban</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>blueprintGrowLinesIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/146.html" data-name="steampunk" data-num="146" data-cat="Industrial and urban">
+      <span class="card-num">146</span>
+      <span class="card-name">Steampunk</span>
+      <span class="card-cat">Industrial and urban</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>steampunkPendulumDropIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/147.html" data-name="dieselpunk" data-num="147" data-cat="Industrial and urban">
+      <span class="card-num">147</span>
+      <span class="card-name">Dieselpunk</span>
+      <span class="card-cat">Industrial and urban</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>dieselpunkSnapGridIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/148.html" data-name="construction zone" data-num="148" data-cat="Industrial and urban">
+      <span class="card-num">148</span>
+      <span class="card-name">Construction Zone</span>
+      <span class="card-cat">Industrial and urban</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>constructionzoneFallSettleIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/149.html" data-name="railway industrial" data-num="149" data-cat="Industrial and urban">
+      <span class="card-num">149</span>
+      <span class="card-name">Railway Industrial</span>
+      <span class="card-cat">Industrial and urban</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>railwayindustrialSpinSettleIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/150.html" data-name="underground metro" data-num="150" data-cat="Industrial and urban">
+      <span class="card-num">150</span>
+      <span class="card-name">Underground Metro</span>
+      <span class="card-cat">Industrial and urban</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>undergroundmetroGlitchSliceIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/151.html" data-name="oled black" data-num="151" data-cat="Dark and atmospheric">
+      <span class="card-num">151</span>
+      <span class="card-name">OLED Black</span>
+      <span class="card-cat">Dark and atmospheric</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>oledblackGrowLinesIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/152.html" data-name="midnight blue" data-num="152" data-cat="Dark and atmospheric">
+      <span class="card-num">152</span>
+      <span class="card-name">Midnight Blue</span>
+      <span class="card-cat">Dark and atmospheric</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>midnightblueLeftWipeIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/153.html" data-name="gothic" data-num="153" data-cat="Dark and atmospheric">
+      <span class="card-num">153</span>
+      <span class="card-name">Gothic</span>
+      <span class="card-cat">Dark and atmospheric</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>gothicFlipRevealIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/154.html" data-name="dark academia" data-num="154" data-cat="Dark and atmospheric">
+      <span class="card-num">154</span>
+      <span class="card-name">Dark Academia</span>
+      <span class="card-cat">Dark and atmospheric</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>darkacademiaWaveRiseIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/155.html" data-name="cinematic noir" data-num="155" data-cat="Dark and atmospheric">
+      <span class="card-num">155</span>
+      <span class="card-name">Cinematic Noir</span>
+      <span class="card-cat">Dark and atmospheric</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>cinematicnoirParallaxLayersIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/156.html" data-name="ember glow" data-num="156" data-cat="Dark and atmospheric">
+      <span class="card-num">156</span>
+      <span class="card-name">Ember Glow</span>
+      <span class="card-cat">Dark and atmospheric</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>emberglowRiseCascadeIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/157.html" data-name="cosmic nebula" data-num="157" data-cat="Dark and atmospheric">
+      <span class="card-num">157</span>
+      <span class="card-name">Cosmic Nebula</span>
+      <span class="card-cat">Dark and atmospheric</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>cosmicnebulaDiagDownIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/158.html" data-name="dark forest" data-num="158" data-cat="Dark and atmospheric">
+      <span class="card-num">158</span>
+      <span class="card-name">Dark Forest</span>
+      <span class="card-cat">Dark and atmospheric</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>darkforestStepFramesIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/159.html" data-name="obsidian" data-num="159" data-cat="Dark and atmospheric">
+      <span class="card-num">159</span>
+      <span class="card-name">Obsidian</span>
+      <span class="card-cat">Dark and atmospheric</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>obsidianElasticSnapIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/160.html" data-name="moonlight" data-num="160" data-cat="Dark and atmospheric">
+      <span class="card-num">160</span>
+      <span class="card-name">Moonlight</span>
+      <span class="card-cat">Dark and atmospheric</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>moonlightSnapGridIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/161.html" data-name="pastel dream" data-num="161" data-cat="Light and soft">
+      <span class="card-num">161</span>
+      <span class="card-name">Pastel Dream</span>
+      <span class="card-cat">Light and soft</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>pasteldreamSpinSettleIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/162.html" data-name="light academia" data-num="162" data-cat="Light and soft">
+      <span class="card-num">162</span>
+      <span class="card-name">Light Academia</span>
+      <span class="card-cat">Light and soft</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>lightacademiaGlitchSliceIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/163.html" data-name="cotton cloud" data-num="163" data-cat="Light and soft">
+      <span class="card-num">163</span>
+      <span class="card-name">Cotton Cloud</span>
+      <span class="card-cat">Light and soft</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>cottoncloudTypewriterIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/164.html" data-name="lavender mist" data-num="164" data-cat="Light and soft">
+      <span class="card-num">164</span>
+      <span class="card-name">Lavender Mist</span>
+      <span class="card-cat">Light and soft</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>lavendermistRollInIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/165.html" data-name="peach bloom" data-num="165" data-cat="Light and soft">
+      <span class="card-num">165</span>
+      <span class="card-name">Peach Bloom</span>
+      <span class="card-cat">Light and soft</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>peachbloomDiagUpIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/166.html" data-name="coastal breeze" data-num="166" data-cat="Light and soft">
+      <span class="card-num">166</span>
+      <span class="card-name">Coastal Breeze</span>
+      <span class="card-cat">Light and soft</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>coastalbreezeClipDiamondIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/167.html" data-name="cottagecore" data-num="167" data-cat="Light and soft">
+      <span class="card-num">167</span>
+      <span class="card-name">Cottagecore</span>
+      <span class="card-cat">Light and soft</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>cottagecorePendulumDropIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/168.html" data-name="watercolor" data-num="168" data-cat="Light and soft">
+      <span class="card-num">168</span>
+      <span class="card-name">Watercolor</span>
+      <span class="card-cat">Light and soft</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>watercolorFadeLongIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/169.html" data-name="soft gradient" data-num="169" data-cat="Light and soft">
+      <span class="card-num">169</span>
+      <span class="card-name">Soft Gradient</span>
+      <span class="card-cat">Light and soft</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>softgradientZoomBloomIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/170.html" data-name="porcelain white" data-num="170" data-cat="Light and soft">
+      <span class="card-num">170</span>
+      <span class="card-name">Porcelain White</span>
+      <span class="card-cat">Light and soft</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>porcelainwhiteWordStaggerIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/171.html" data-name="analytics dashboard" data-num="171" data-cat="Technical and data-driven">
+      <span class="card-num">171</span>
+      <span class="card-name">Analytics Dashboard</span>
+      <span class="card-cat">Technical and data-driven</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>analyticsdashboardElasticSnapIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/172.html" data-name="financial trading terminal" data-num="172" data-cat="Technical and data-driven">
+      <span class="card-num">172</span>
+      <span class="card-name">Financial Trading Terminal</span>
+      <span class="card-cat">Technical and data-driven</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>financialtradingterminalSnapGridIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/173.html" data-name="scientific laboratory" data-num="173" data-cat="Technical and data-driven">
+      <span class="card-num">173</span>
+      <span class="card-name">Scientific Laboratory</span>
+      <span class="card-cat">Technical and data-driven</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>scientificlaboratoryBlurSoftIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/174.html" data-name="mission control" data-num="174" data-cat="Technical and data-driven">
+      <span class="card-num">174</span>
+      <span class="card-name">Mission Control</span>
+      <span class="card-cat">Technical and data-driven</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>missioncontrolClipCircleIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/175.html" data-name="network operations" data-num="175" data-cat="Technical and data-driven">
+      <span class="card-num">175</span>
+      <span class="card-name">Network Operations</span>
+      <span class="card-cat">Technical and data-driven</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>networkoperationsCurtainUpIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/176.html" data-name="medical monitoring" data-num="176" data-cat="Technical and data-driven">
+      <span class="card-num">176</span>
+      <span class="card-name">Medical Monitoring</span>
+      <span class="card-cat">Technical and data-driven</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>medicalmonitoringStackFanIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/177.html" data-name="weather station" data-num="177" data-cat="Technical and data-driven">
+      <span class="card-num">177</span>
+      <span class="card-name">Weather Station</span>
+      <span class="card-cat">Technical and data-driven</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>weatherstationRightDriftIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/178.html" data-name="geographic information system" data-num="178" data-cat="Technical and data-driven">
+      <span class="card-num">178</span>
+      <span class="card-name">Geographic Information System</span>
+      <span class="card-cat">Technical and data-driven</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>geographicinformationsystemMaskLinesIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/179.html" data-name="artificial intelligence research" data-num="179" data-cat="Technical and data-driven">
+      <span class="card-num">179</span>
+      <span class="card-name">Artificial Intelligence Research</span>
+      <span class="card-cat">Technical and data-driven</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>artificialintelligenceresearchCenterOutIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/180.html" data-name="command line interface" data-num="180" data-cat="Technical and data-driven">
+      <span class="card-num">180</span>
+      <span class="card-name">Command Line Interface</span>
+      <span class="card-cat">Technical and data-driven</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>commandlineinterfaceTypewriterIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/181.html" data-name="bento grid" data-num="181" data-cat="Specialized visual systems">
+      <span class="card-num">181</span>
+      <span class="card-name">Bento Grid</span>
+      <span class="card-cat">Specialized visual systems</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>bentogridZoomBloomIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/182.html" data-name="asymmetric design" data-num="182" data-cat="Specialized visual systems">
+      <span class="card-num">182</span>
+      <span class="card-name">Asymmetric Design</span>
+      <span class="card-cat">Specialized visual systems</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>asymmetricdesignWordStaggerIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/183.html" data-name="typography only" data-num="183" data-cat="Specialized visual systems">
+      <span class="card-num">183</span>
+      <span class="card-name">Typography Only</span>
+      <span class="card-cat">Specialized visual systems</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>typographyonlyEdgesInIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/184.html" data-name="outline design" data-num="184" data-cat="Specialized visual systems">
+      <span class="card-num">184</span>
+      <span class="card-name">Outline Design</span>
+      <span class="card-cat">Specialized visual systems</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>outlinedesignGrowLinesIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/185.html" data-name="duotone" data-num="185" data-cat="Specialized visual systems">
+      <span class="card-num">185</span>
+      <span class="card-name">Duotone</span>
+      <span class="card-cat">Specialized visual systems</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>duotoneLeftWipeIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/186.html" data-name="monospace grid*" data-num="186" data-cat="Specialized visual systems">
+      <span class="card-num">186</span>
+      <span class="card-name">Monospace Grid*</span>
+      <span class="card-cat">Specialized visual systems</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>monospacegridTypewriterIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/187.html" data-name="card stack*" data-num="187" data-cat="Specialized visual systems">
+      <span class="card-num">187</span>
+      <span class="card-name">Card Stack*</span>
+      <span class="card-cat">Specialized visual systems</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>cardstackStackFanIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/188.html" data-name="split screen*" data-num="188" data-cat="Specialized visual systems">
+      <span class="card-num">188</span>
+      <span class="card-name">Split Screen*</span>
+      <span class="card-cat">Specialized visual systems</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>splitscreenEdgesInIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/189.html" data-name="timeline*" data-num="189" data-cat="Specialized visual systems">
+      <span class="card-num">189</span>
+      <span class="card-name">Timeline*</span>
+      <span class="card-cat">Specialized visual systems</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>timelineGrowLinesIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/190.html" data-name="masonry gallery*" data-num="190" data-cat="Specialized visual systems">
+      <span class="card-num">190</span>
+      <span class="card-name">Masonry Gallery*</span>
+      <span class="card-cat">Specialized visual systems</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>masonrygalleryDiagDownIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/191.html" data-name="high contrast*" data-num="191" data-cat="Accessibility and adaptive systems*">
+      <span class="card-num">191</span>
+      <span class="card-name">High Contrast*</span>
+      <span class="card-cat">Accessibility and adaptive systems*</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>highcontrastCenterOutIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/192.html" data-name="large type*" data-num="192" data-cat="Accessibility and adaptive systems*">
+      <span class="card-num">192</span>
+      <span class="card-name">Large Type*</span>
+      <span class="card-cat">Accessibility and adaptive systems*</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>largetypeShimmerWipeIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/193.html" data-name="reduced motion*" data-num="193" data-cat="Accessibility and adaptive systems*">
+      <span class="card-num">193</span>
+      <span class="card-name">Reduced Motion*</span>
+      <span class="card-cat">Accessibility and adaptive systems*</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>reducedmotionFallSettleIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/194.html" data-name="colorblind safe*" data-num="194" data-cat="Accessibility and adaptive systems*">
+      <span class="card-num">194</span>
+      <span class="card-name">Colorblind Safe*</span>
+      <span class="card-cat">Accessibility and adaptive systems*</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>colorblindsafeSpinSettleIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/195.html" data-name="dyslexia friendly*" data-num="195" data-cat="Accessibility and adaptive systems*">
+      <span class="card-num">195</span>
+      <span class="card-name">Dyslexia Friendly*</span>
+      <span class="card-cat">Accessibility and adaptive systems*</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>dyslexiafriendlyGlitchSliceIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/196.html" data-name="low vision*" data-num="196" data-cat="Accessibility and adaptive systems*">
+      <span class="card-num">196</span>
+      <span class="card-name">Low Vision*</span>
+      <span class="card-cat">Accessibility and adaptive systems*</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>lowvisionTypewriterIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/197.html" data-name="keyboard first*" data-num="197" data-cat="Accessibility and adaptive systems*">
+      <span class="card-num">197</span>
+      <span class="card-name">Keyboard First*</span>
+      <span class="card-cat">Accessibility and adaptive systems*</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>keyboardfirstRollInIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/198.html" data-name="right-to-left*" data-num="198" data-cat="Accessibility and adaptive systems*">
+      <span class="card-num">198</span>
+      <span class="card-name">Right-to-Left*</span>
+      <span class="card-cat">Accessibility and adaptive systems*</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>righttoleftDiagUpIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/199.html" data-name="print first*" data-num="199" data-cat="Accessibility and adaptive systems*">
+      <span class="card-num">199</span>
+      <span class="card-name">Print First*</span>
+      <span class="card-cat">Accessibility and adaptive systems*</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>printfirstClipDiamondIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a><a class="card reveal" href="styles/200.html" data-name="e-ink*" data-num="200" data-cat="Accessibility and adaptive systems*">
+      <span class="card-num">200</span>
+      <span class="card-name">E-Ink*</span>
+      <span class="card-cat">Accessibility and adaptive systems*</span>
+      <span class="card-motion">entrance&nbsp;·&nbsp;<code>einkFadeLongIn</code></span>
+      <span class="card-arrow" aria-hidden="true">→</span>
+    </a></div>
+  </section>
+</main>
+<footer>
+  <p>Generated with Ember 1.1 as a design benchmark: one fixed “Hearthlight Studio” sample page, 200 visual identities, 200 distinct motion entrances. Motion patterns adapted from the Web Motion 200 and Website Elements 200 sister benchmarks. Photos are remote Pexels / Unsplash images. See the README in the repository for method and citations.</p>
+</footer>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+/* E018 scroll-aware sticky header */
+const hdr=$('header.site');
+addEventListener('scroll',()=>hdr.classList.toggle('condensed',scrollY>120),{passive:true});
+/* E048 animated stat counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
+  const end=+e.target.dataset.count,t0=performance.now(),dur=1100;
+  const tick=t=>{const p=Math.min(1,(t-t0)/dur);e.target.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};
+  requestAnimationFrame(tick)}),{threshold:.4});
+$$('.stat b').forEach(el=>io.observe(el));
+/* E082 spotlight carousel */
+const slides=$$('.slide'),dots=$$('.dot');let cur=0,timer;
+function go(i){slides[cur].classList.remove('active');dots[cur].classList.remove('active');cur=(i+slides.length)%slides.length;
+  slides[cur].classList.add('active');dots[cur].classList.add('active');restart()}
+function restart(){clearInterval(timer);timer=setInterval(()=>go(cur+1),4500)}
+dots.forEach(d=>d.addEventListener('click',()=>go(+d.dataset.slide)));restart();
+/* scroll reveals */
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -40px 0px'});
+$$('.reveal').forEach(el=>rio.observe(el));
+/* E074 filterable grid + E023 search suggestions */
+const cards=$$('.card'),input=$('#search'),sug=$('#suggest'),count=$('#countline');let activeCat='all',sel=-1;
+function apply(){const q=input.value.trim().toLowerCase();let shown=0;
+  cards.forEach(c=>{const ok=(activeCat==='all'||c.dataset.cat===activeCat)&&(!q||c.dataset.name.includes(q)||c.dataset.num===q||c.dataset.num.padStart(3,'0')===q.padStart(3,'0'));
+    c.classList.toggle('hidden',!ok);if(ok)shown++});
+  count.textContent='Showing '+shown+' of 200 styles';}
+function suggest(){const q=input.value.trim().toLowerCase();sel=-1;
+  if(!q){sug.classList.remove('open');sug.innerHTML='';return}
+  const hits=cards.filter(c=>c.dataset.name.includes(q)||c.dataset.num===q).slice(0,7);
+  if(!hits.length){sug.classList.remove('open');sug.innerHTML='';return}
+  sug.innerHTML=hits.map(c=>'<button data-href="'+c.getAttribute('href')+'"><span class="s-num">'+c.dataset.num.padStart(3,'0')+'</span><span>'+c.querySelector('.card-name').textContent+'</span><span class="s-cat">'+c.dataset.cat+'</span></button>').join('');
+  sug.classList.add('open');
+  sug.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>location.href=b.dataset.href));}
+input.addEventListener('input',()=>{apply();suggest()});
+input.addEventListener('keydown',e=>{const items=$$('#suggest button');if(!items.length)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;
+    items.forEach((b,i)=>b.classList.toggle('sel',i===sel))}
+  else if(e.key==='Enter'&&sel>=0){location.href=items[sel].dataset.href}});
+document.addEventListener('click',e=>{if(!e.target.closest('.controls'))sug.classList.remove('open')});
+$$('.pill').forEach(p=>p.addEventListener('click',()=>{$$('.pill').forEach(x=>x.classList.remove('active'));
+  p.classList.add('active');activeCat=p.dataset.filter;apply()}));
+/* E171 tilt cards */
+if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  cards.forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),
+    x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform='perspective(700px) rotateX('+(-y*5)+'deg) rotateY('+(x*5)+'deg) translateY(-3px)'});
+    c.addEventListener('pointerleave',()=>c.style.transform='')});}
+apply();
+</script>
+</body>
+</html>

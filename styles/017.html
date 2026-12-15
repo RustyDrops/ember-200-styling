@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearthlight Studio — Marble and Brass</title>
+<style>
+  :root{
+    --marble:#f7f3ec;
+    --marble-2:#efe8dc;
+    --stone:#fffdf8;
+    --ink:#211a14;
+    --ink-soft:#463b30;
+    --brass:#7c551e;
+    --brass-2:#a67c3a;
+    --brass-pale:#e8d5ae;
+    --line:#d9c9a8;
+    --charcoal:#1c1712;
+    --shadow-soft:0 10px 28px rgba(70,52,22,.16);
+    --shadow-lift:0 18px 38px rgba(70,52,22,.24);
+    --radius:22px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:
+      linear-gradient(112deg,transparent 0 68%,rgba(166,124,58,.07) 68.4%,transparent 69%),
+      linear-gradient(28deg,transparent 0 34%,rgba(120,105,85,.06) 34.5%,transparent 35.4%),
+      linear-gradient(160deg,transparent 0 82%,rgba(166,124,58,.08) 82.4%,transparent 83%),
+      var(--marble);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:6px}
+
+  /* ---------- Buttons: fully rounded chunky pills ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:16px 34px;border-radius:999px;
+    font:800 16px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;
+    letter-spacing:.01em;text-decoration:none;cursor:pointer;
+    border:2px solid transparent;
+    box-shadow:0 10px 24px rgba(70,52,22,.22);
+    transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease;
+  }
+  .btn-primary{background:var(--brass);color:#fff}
+  .btn-primary:hover{background:#654517;transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+  .btn-primary:active{background:#543a12;transform:translateY(1px);box-shadow:0 5px 14px rgba(70,52,22,.25)}
+  .btn-secondary{background:var(--stone);color:var(--ink);border-color:var(--brass)}
+  .btn-secondary:hover{background:var(--brass-pale);transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+  .btn-secondary:active{background:#dcc48f;transform:translateY(1px);box-shadow:0 5px 14px rgba(70,52,22,.25)}
+  .btn:disabled,.btn[disabled]{background:#b9ac93;color:#5b5244;border-color:#b9ac93;box-shadow:none;cursor:not-allowed;transform:none}
+  .btn:focus-visible{outline:3px solid var(--charcoal);outline-offset:3px}
+
+  /* ---------- Header: centered wordmark, links underneath ---------- */
+  header{
+    position:relative;text-align:center;
+    padding:34px 24px 26px;
+    background:linear-gradient(180deg,var(--stone),rgba(247,243,236,.92));
+    border-bottom:3px solid var(--brass);
+  }
+  .wordmark{
+    font-size:clamp(30px,4.4vw,46px);font-weight:900;
+    letter-spacing:-.045em;line-height:1;text-transform:none;
+  }
+  .wordmark span{color:var(--brass)}
+  .wordmark-rule{width:92px;height:5px;border-radius:99px;background:var(--brass);margin:14px auto 0}
+  nav{margin-top:18px}
+  nav ul{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:8px 34px}
+  nav a{
+    font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    text-decoration:none;padding:8px 2px;border-bottom:3px solid transparent;
+  }
+  nav a:hover{color:var(--brass);border-bottom-color:var(--brass)}
+  .header-cta{position:absolute;top:34px;right:28px;padding:13px 26px;font-size:15px}
+  .header-cta:hover{background:#654517}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;background:var(--charcoal)}
+  .hero-photo{width:100%;height:min(640px,72vh);min-height:430px;object-fit:cover;opacity:.92}
+  .hero-veil{
+    position:absolute;inset:0;
+    background:linear-gradient(90deg,rgba(24,18,12,.78) 0%,rgba(24,18,12,.55) 46%,rgba(24,18,12,.08) 78%);
+  }
+  .hero-copy{
+    position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+    width:min(680px,92%);padding:48px 0 110px 6vw;color:#fff;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:12px;align-self:flex-start;
+    font-size:13px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:#f0dcae;
+  }
+  .eyebrow::before{content:"";width:42px;height:4px;border-radius:99px;background:var(--brass-2)}
+  h1{
+    margin-top:18px;font-size:clamp(44px,7.2vw,84px);font-weight:900;
+    letter-spacing:-.055em;line-height:.98;text-wrap:balance;
+  }
+  .hero-copy p{margin-top:22px;max-width:520px;font-size:clamp(17px,2vw,20px);color:#f3ead9}
+  .hero-actions{margin-top:32px;display:flex;flex-wrap:wrap;gap:16px}
+
+  /* ---------- Feature cards overlapping the hero photo ---------- */
+  .features{
+    position:relative;z-index:2;
+    width:min(1180px,93%);margin:-84px auto 0;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:26px;
+  }
+  .card{
+    background:linear-gradient(165deg,var(--stone),#f3ecdd);
+    border:1px solid var(--line);border-top:6px solid var(--brass);
+    border-radius:var(--radius);overflow:hidden;
+    box-shadow:var(--shadow-lift);
+  }
+  .card img{width:100%;height:168px;object-fit:cover}
+  .card-body{padding:26px 28px 30px}
+  .card h2{font-size:23px;font-weight:900;letter-spacing:-.03em;line-height:1.12}
+  .card p{margin-top:10px;color:var(--ink-soft);font-size:16px}
+
+  /* ---------- Pricing ---------- */
+  .section{width:min(1180px,93%);margin:0 auto;padding:84px 0 0}
+  .section-title{
+    font-size:clamp(32px,4.6vw,52px);font-weight:900;letter-spacing:-.05em;line-height:1.02;
+  }
+  .section-title::after{content:"";display:block;width:72px;height:5px;border-radius:99px;background:var(--brass);margin-top:16px}
+  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:38px;align-items:stretch}
+  .price-card{
+    display:flex;flex-direction:column;
+    background:var(--stone);border:1px solid var(--line);border-radius:28px;
+    padding:32px 30px;box-shadow:var(--shadow-soft);
+  }
+  .price-card.featured{background:var(--charcoal);color:#fff;border-color:var(--charcoal);box-shadow:var(--shadow-lift)}
+  .price-name{font-size:14px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+  .featured .price-name{color:#eccd8a}
+  .price{margin-top:12px;font-size:52px;font-weight:900;letter-spacing:-.05em;line-height:1}
+  .price-card p{margin-top:14px;color:var(--ink-soft);font-size:16px}
+  .featured p{color:#e9dfca}
+
+  /* ---------- Form ---------- */
+  .form-wrap{
+    margin-top:38px;background:linear-gradient(165deg,var(--stone),#f1e9d8);
+    border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow-soft);
+    padding:clamp(26px,4vw,44px);
+  }
+  form{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:28px}
+  .field{display:flex;flex-direction:column;gap:9px}
+  .field.full{grid-column:1/-1}
+  label{font-size:14px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+  input[type="text"],input[type="email"],select{
+    width:100%;min-height:56px;padding:15px 20px;border-radius:16px;
+    border:2px solid var(--line);background:#fff;color:var(--ink);
+    font:600 16px/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif;
+    box-shadow:inset 0 2px 6px rgba(70,52,22,.07);
+  }
+  select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--brass) 50%),linear-gradient(135deg,var(--brass) 50%,transparent 50%);background-position:calc(100% - 24px) 24px,calc(100% - 17px) 24px;background-size:7px 7px;background-repeat:no-repeat;cursor:pointer}
+  input:focus,select:focus{border-color:var(--brass);outline:3px solid rgba(166,124,58,.35);outline-offset:2px}
+  .check{display:flex;align-items:center;gap:13px;font-size:16px;font-weight:700;text-transform:none;letter-spacing:0;cursor:pointer}
+  .check input{width:26px;height:26px;flex:0 0 26px;accent-color:var(--brass);cursor:pointer;border-radius:8px}
+  .check input:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+  form .btn{grid-column:1/-1;justify-self:start;margin-top:4px}
+
+  /* ---------- Table ---------- */
+  .table-wrap{
+    margin-top:38px;overflow-x:auto;border-radius:24px;
+    border:1px solid var(--line);box-shadow:var(--shadow-soft);background:var(--stone);
+  }
+  table{width:100%;min-width:560px;border-collapse:collapse;text-align:left}
+  thead th{
+    background:var(--charcoal);color:#f0dcae;
+    font-size:13px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;
+    padding:18px 24px;border-bottom:4px solid var(--brass);
+  }
+  tbody td{padding:19px 24px;font-size:16px;border-bottom:1px solid var(--line);color:var(--ink)}
+  tbody tr:nth-child(even){background:#f3ecdd}
+  tbody tr:hover{background:var(--brass-pale)}
+  tbody tr:last-child td{border-bottom:none}
+  td.project{font-weight:900;letter-spacing:-.01em}
+  .status{font-weight:800;color:var(--brass)}
+  tbody tr:hover .status{color:#654517}
+
+  /* ---------- Footer ---------- */
+  footer{
+    margin-top:92px;background:var(--charcoal);color:#f3ead9;text-align:center;
+    padding:56px 24px 48px;border-top:5px solid var(--brass);
+  }
+  .footer-word{font-size:28px;font-weight:900;letter-spacing:-.04em;color:#fff}
+  .footer-word span{color:#d9b36c}
+  footer p{margin-top:12px;font-size:15px;color:#ddd0b8}
+  footer .wordmark-rule{margin:18px auto 0}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    .header-cta{position:static;margin-top:20px}
+    .features,.pricing{grid-template-columns:1fr}
+    .features{margin-top:-56px}
+  }
+  @media (max-width:620px){
+    form{grid-template-columns:1fr}
+    .hero-photo{height:560px}
+    .hero-copy{padding:36px 24px 96px;width:100%}
+    .hero-actions .btn{flex:1 1 100%}
+    nav ul{gap:6px 20px}
+    .section{padding-top:64px}
+    .price{font-size:46px}
+  }
+
+  /* ---------- Showcase motion layer: Marble and Brass ---------- */
+  @keyframes marbleandbrassBlurSoftIn{
+    from{opacity:0;filter:blur(10px);transform:translateY(10px)}
+    to{opacity:1;filter:blur(0);transform:translateY(0)}
+  }
+  @keyframes marbleandbrassPhotoBreathe{
+    from{filter:brightness(1)}
+    to{filter:brightness(1.04)}
+  }
+  .hero-photo{
+    filter:brightness(1);
+    will-change:filter;
+    animation:marbleandbrassPhotoBreathe 13s ease-in-out infinite alternate;
+  }
+  .hero-copy .eyebrow,.hero-copy h1,.hero-copy p:not(.eyebrow),.hero-actions{
+    animation:marbleandbrassBlurSoftIn 750ms cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .hero-copy h1{animation-delay:0ms}
+  .hero-copy .eyebrow{animation-delay:41ms}
+  .hero-copy p:not(.eyebrow){animation-delay:82ms}
+  .hero-actions{animation-delay:123ms}
+
+  .reveal{opacity:0;filter:blur(10px);transform:translateY(12px)}
+  .reveal.revealed{
+    animation:marbleandbrassBlurSoftIn 750ms cubic-bezier(0.22,1,0.36,1) var(--rd,0ms) both;
+  }
+
+  .btn{transition:transform .18s cubic-bezier(0.22,1,0.36,1),box-shadow .18s ease,background .18s ease,color .18s ease}
+  .btn:active{transform:translateY(1px) scale(.98)}
+  .btn:disabled:active,.btn[disabled]:active{transform:none}
+
+  a,button,input,select,textarea{
+    transition:box-shadow .28s cubic-bezier(0.22,1,0.36,1),border-color .28s ease;
+  }
+  :focus-visible{box-shadow:0 0 0 6px rgba(166,124,58,.16)}
+  .btn:focus-visible{box-shadow:0 0 0 6px rgba(166,124,58,.22),var(--shadow-lift)}
+  input:focus,select:focus{box-shadow:0 0 0 6px rgba(166,124,58,.16),inset 0 2px 6px rgba(70,52,22,.07)}
+
+  [data-tooltip]{position:relative}
+  [data-tooltip]::after{
+    content:attr(data-tooltip);
+    position:absolute;left:50%;bottom:calc(100% + 10px);z-index:20;
+    transform:translateX(-50%) translateY(4px);
+    padding:8px 12px;border-radius:10px;white-space:nowrap;
+    background:var(--charcoal);color:#f3ead9;
+    font:700 13px/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:0;text-transform:none;
+    opacity:0;filter:blur(4px);pointer-events:none;
+    transition:opacity .25s cubic-bezier(0.22,1,0.36,1),filter .25s cubic-bezier(0.22,1,0.36,1),transform .25s cubic-bezier(0.22,1,0.36,1);
+  }
+  [data-tooltip]:hover::after,[data-tooltip]:focus-visible::after{
+    opacity:1;filter:blur(0);transform:translateX(-50%) translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{
+      animation:none!important;
+      transition:none!important;
+      scroll-behavior:auto!important;
+    }
+    html{scroll-behavior:auto}
+    .hero-photo{filter:brightness(1)!important}
+    .hero-copy .eyebrow,.hero-copy h1,.hero-copy p:not(.eyebrow),.hero-actions,
+    .reveal,.reveal.revealed{
+      opacity:1!important;filter:none!important;transform:none!important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wordmark">Hearthlight <span>Studio</span></div>
+  <div class="wordmark-rule" aria-hidden="true"></div>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Work</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="btn btn-primary header-cta" href="#contact">Book a consult</a>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-heading">
+    <img class="hero-photo" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?q=80&w=1800&auto=format&fit=crop" alt="Marble and brass kitchen interior with a stone island, warm metallic fixtures and morning light">
+    <div class="hero-veil" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="eyebrow">Interior design studio</p>
+      <h1 id="hero-heading">Rooms that feel like morning light.</h1>
+      <p>We design calm, practical homes for busy families, from first sketch to final shelf.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact">Start a project</a>
+        <a class="btn btn-secondary" href="#work">See our work</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" aria-label="What we do">
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?q=80&w=1000&auto=format&fit=crop" alt="Open-plan marble kitchen flowing into a bright living space">
+      <div class="card-body">
+        <h2>Space planning</h2>
+        <p>Layouts that fit how you actually live, not how a catalog imagines it.</p>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1000&auto=format&fit=crop" alt="Warm interior with natural stone, wood and soft linen textures">
+      <div class="card-body">
+        <h2>Natural materials</h2>
+        <p>Wood, linen, stone and clay, chosen to age well and clean easily.</p>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1000&auto=format&fit=crop" alt="Living room with layered warm lighting and brass-accented furnishings">
+      <div class="card-body">
+        <h2>Lighting design</h2>
+        <p>Warm, layered light for early mornings and long evenings.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="section" aria-labelledby="pricing-heading">
+    <h2 class="section-title" id="pricing-heading">Simple, honest pricing</h2>
+    <div class="pricing">
+      <article class="price-card">
+        <h3 class="price-name">Refresh</h3>
+        <p class="price">$450</p>
+        <p>One room, paint, textiles and a new layout.</p>
+      </article>
+      <article class="price-card featured">
+        <h3 class="price-name">Whole home</h3>
+        <p class="price">$2,400</p>
+        <p>Every room, start to finish, one calm plan.</p>
+      </article>
+      <article class="price-card">
+        <h3 class="price-name">Consult</h3>
+        <p class="price">$95</p>
+        <p>One hour, your questions, a written action list.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="contact" aria-labelledby="form-heading">
+    <h2 class="section-title" id="form-heading">Tell us about your project</h2>
+    <div class="form-wrap">
+      <form action="#" method="post">
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+        <div class="field full">
+          <label for="project-type">Project type</label>
+          <select id="project-type" name="project-type">
+            <option>One room</option>
+            <option>Whole home</option>
+            <option>Consult</option>
+          </select>
+        </div>
+        <label class="check full" for="timeline">
+          <input type="checkbox" id="timeline" name="timeline">
+          I have a flexible timeline
+        </label>
+        <button class="btn btn-primary" type="submit">Send enquiry</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="work" aria-labelledby="table-heading">
+    <h2 class="section-title" id="table-heading">Recent projects</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Project</th><th scope="col">Designer</th><th scope="col">Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="project">Maple Street Kitchen</td><td>Ada</td><td class="status">Complete</td></tr>
+          <tr><td class="project">Hillcrest Reading Nook</td><td>Ada</td><td class="status">In progress</td></tr>
+          <tr><td class="project">Sunrise Porch</td><td>Norman</td><td class="status">Complete</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-word">Hearthlight <span>Studio</span></div>
+  <div class="wordmark-rule" aria-hidden="true"></div>
+  <p>Hearthlight Studio, Ada, Oklahoma</p>
+  <p>Open Monday to Friday, 9 to 5.</p>
+</footer>
+
+<script>
+(function(){
+  var items=document.querySelectorAll('.features .card,.section-title,.pricing .price-card,.form-wrap,.table-wrap');
+  if(!('IntersectionObserver' in window))return;
+  var counts=new Map();
+  items.forEach(function(el){
+    var parent=el.parentElement;
+    var idx=counts.get(parent)||0;
+    counts.set(parent,idx+1);
+    var sec=el.closest('section');
+    var sidx=sec?Array.prototype.indexOf.call(sec.parentElement.children,sec):0;
+    var alt=(sidx%2===1)?41:0;
+    el.style.setProperty('--rd',Math.min(alt+idx*41,246)+'ms');
+    el.classList.add('reveal');
+  });
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('revealed');io.unobserve(e.target);}
+    });
+  },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  items.forEach(function(el){io.observe(el);});
+})();
+</script>
+
+</body>
+</html>

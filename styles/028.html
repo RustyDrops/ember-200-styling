@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearthlight Studio — Developer Console</title>
+<style>
+:root{
+  --bg:#0a0d10; --panel:#10151b; --panel2:#0d1218; --line:#26313d; --line2:#1a232e;
+  --text:#e8eff5; --muted:#aebbc7; --dim:#8fa0ae; --accent:#7ee2a0; --accent-dim:#4cc97a;
+  --warn:#f2c96b; --radius-pill:999px;
+  --sans:system-ui,-apple-system,"Segoe UI","Helvetica Neue",sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#06130a}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px}
+
+/* Header: no visible bar, small inline text links in the flow */
+header{padding:22px 0 8px}
+.header-in{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 28px}
+.brand{font-family:var(--sans);font-weight:800;font-size:15px;letter-spacing:.02em;text-decoration:none;text-transform:uppercase}
+.brand::before{content:"$_ ";color:var(--accent);font-family:var(--mono);font-weight:700;text-transform:none}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-left:auto}
+nav a{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:4px 2px;border-bottom:1px solid transparent}
+nav a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+nav a:active{color:#fff}
+
+/* Buttons: thin-outline pills */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 20px;border:1px solid var(--line);border-radius:var(--radius-pill);background:transparent;color:var(--text);font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease,transform .05s ease}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn:active{transform:translateY(1px);background:#16202a}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn[disabled],.btn:disabled{opacity:.38;cursor:not-allowed;pointer-events:none}
+.btn-primary{border-color:var(--accent-dim);color:var(--accent);background:rgba(126,226,160,.07)}
+.btn-primary:hover{background:var(--accent);color:#06130a;border-color:var(--accent)}
+.btn-primary:active{background:var(--accent-dim);color:#06130a}
+.btn-small{min-height:32px;padding:5px 16px;font-size:11px;flex:none}
+
+/* Sections: single centered column, generous gaps */
+main{padding-bottom:16px}
+section{padding:64px 0 0}
+.kicker{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.kicker::before{content:"> "}
+h1,h2{font-family:var(--sans);font-weight:800;line-height:1.08;letter-spacing:-.02em}
+h2{font-size:clamp(24px,4vw,34px);margin:12px 0 14px}
+.lead{color:var(--muted);max-width:56ch}
+
+/* Hero */
+.hero{padding-top:56px;text-align:left}
+.hero h1{font-size:clamp(38px,7vw,64px);max-width:13ch;margin:16px 0 20px}
+.hero .lead{font-size:16px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.console-figure{margin-top:44px;border:1px solid var(--line);background:var(--panel)}
+.console-bar{display:flex;align-items:center;gap:7px;padding:9px 14px;border-bottom:1px solid var(--line2);font-size:11px;letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
+.dot{width:9px;height:9px;border-radius:50%;background:#39485a;flex:none}
+.dot:first-child{background:#e0655f}.dot:nth-child(2){background:var(--warn)}.dot:nth-child(3){background:var(--accent)}
+.console-bar span:last-child{margin-left:8px}
+.console-figure img{width:100%;height:340px;object-fit:cover;filter:saturate(.82) contrast(1.05)}
+figcaption{padding:10px 14px;font-size:12px;color:var(--dim);border-top:1px solid var(--line2)}
+figcaption b{color:var(--muted);font-weight:700}
+
+/* Feature cards: stacked console rows, not a generic grid */
+.rows{border:1px solid var(--line);background:var(--panel);counter-reset:feat}
+.row{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:22px 22px;border-top:1px solid var(--line2)}
+.row:first-child{border-top:none}
+.row::before{counter-increment:feat;content:"0" counter(feat);font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.1em;padding-top:4px}
+.row h3{font-family:var(--sans);font-size:18px;font-weight:800;line-height:1.25;margin-bottom:6px}
+.row p{color:var(--muted);font-size:14px;max-width:58ch}
+.row:hover{background:#121922}
+
+/* Pricing: dense ruled list in the same column */
+.price-list{border:1px solid var(--line);background:var(--panel2)}
+.price-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;padding:20px 22px;border-top:1px solid var(--line2)}
+.price-row:first-child{border-top:none}
+.price-row h3{font-family:var(--sans);font-size:17px;font-weight:800}
+.price-row .amount{margin-left:auto;font-family:var(--sans);font-size:24px;font-weight:800;color:var(--accent);white-space:nowrap}
+.price-row p{flex-basis:100%;color:var(--muted);font-size:14px}
+.price-row.featured{background:#122019;box-shadow:inset 3px 0 0 var(--accent)}
+
+/* Form: dense labeled controls */
+form{border:1px solid var(--line);background:var(--panel);padding:26px}
+.field{margin-bottom:18px}
+label{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+label .req{color:var(--accent)}
+input[type="text"],input[type="email"],select{width:100%;min-height:42px;padding:10px 12px;border:1px solid var(--line);border-radius:3px;background:#0a0f14;color:var(--text);font-family:var(--mono);font-size:14px;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--accent) 50%),linear-gradient(135deg,var(--accent) 50%,transparent 50%);background-position:calc(100% - 18px) 18px,calc(100% - 12px) 18px;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+input::placeholder{color:#71808e}
+input:hover,select:hover{border-color:#3a4a5c}
+input:focus,select:focus{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+.check{display:flex;align-items:center;gap:11px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:4px 0 22px;cursor:pointer}
+.check input{width:17px;height:17px;flex:none;accent-color:var(--accent);cursor:pointer}
+.check:hover{color:var(--text)}
+form .btn{width:auto}
+.form-note{margin-top:14px;font-size:12px;color:var(--dim)}
+
+/* Table */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);background:var(--panel2)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}
+th{text-align:left;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:13px 18px;border-bottom:1px solid var(--line);background:#0e141b}
+td{padding:14px 18px;border-bottom:1px solid var(--line2);color:var(--text);vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#111922}
+td.project{font-weight:700}
+.status{display:inline-block;padding:3px 12px;border:1px solid var(--line);border-radius:var(--radius-pill);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:var(--muted)}
+.status.done{border-color:var(--accent-dim);color:var(--accent)}
+.status.wip{border-color:#8a6d2f;color:var(--warn)}
+
+/* Footer: inline text flow, no bar */
+footer{margin-top:72px;padding:24px 0 48px;border-top:1px solid var(--line2);display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline}
+footer .f-brand{font-family:var(--sans);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+footer p{font-size:12px;color:var(--dim)}
+footer .prompt{color:var(--accent);font-weight:700}
+
+/* Responsive */
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  section{padding-top:48px}
+  .hero{padding-top:40px}
+  .console-figure img{height:230px}
+  nav{margin-left:0}
+  .header-in{gap:8px 16px}
+  .row{grid-template-columns:38px 1fr;padding:18px 16px}
+  .price-row{padding:18px 16px}
+  .price-row .amount{margin-left:0;font-size:21px}
+  form{padding:20px 16px}
+  form .btn{width:100%}
+  table{min-width:440px}
+  .hero-actions .btn{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn{transition:none}
+}
+
+/* === SHOWCASE MOTION LAYER v2 === */
+/* M050 Animated stepper: stepped line-by-line entrance. E109 Speedometer: discrete stepped progress to rest. */
+@keyframes developerconsoleTypewriterIn{
+  0%{opacity:0;transform:translateY(8px)}
+  35%{opacity:1;transform:translateY(2px)}
+  55%{opacity:.25;transform:translateY(2px)}
+  70%{opacity:1;transform:translateY(0)}
+  100%{opacity:1;transform:none}
+}
+@keyframes developerconsoleCaretBlink{
+  0%,49%{opacity:1}
+  50%,100%{opacity:.15}
+}
+/* Hero entrance: 664ms steps, 74ms per-element step, total 960ms, ends at static layout */
+.hero .kicker,.hero h1,.hero .lead,.hero-actions,.hero .console-figure{animation:developerconsoleTypewriterIn 664ms steps(12,end) both}
+.hero .kicker{animation-delay:0ms}
+.hero h1{animation-delay:74ms}
+.hero .lead{animation-delay:148ms}
+.hero-actions{animation-delay:222ms}
+.hero .console-figure{animation-delay:296ms}
+.hero .console-figure img{will-change:transform,opacity}
+/* Signature ambient (exactly one): caret accent blinks, 6s, opacity only */
+footer .prompt{animation:developerconsoleCaretBlink 6s steps(1,end) infinite;will-change:opacity}
+/* Hover / micro-interactions: block cursor on links, line-by-line row highlight */
+.brand{transition:background-color .15s ease,color .15s ease}
+.brand:hover{background:var(--accent);color:#06130a}
+nav a{transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+nav a:hover{background:var(--accent);color:#06130a;border-bottom-color:var(--accent)}
+footer a,figcaption a{transition:background-color .15s ease,color .15s ease}
+.row,.price-row,tbody tr{transition:background-color .3s steps(4,end),transform .3s steps(4,end)}
+.row:hover{background:#121922;transform:translateX(4px)}
+.price-row:hover{background:#14231b;transform:translateX(4px)}
+.price-row.featured:hover{background:#162b20}
+tbody tr:hover td{background:#111922}
+tbody tr:hover{transform:translateX(2px)}
+.check{transition:color .15s ease}
+input,select{transition:border-color .15s ease}
+/* Scroll reveals: gated behind .motion-ready so no-JS stays fully visible */
+.motion-ready [data-reveal]{opacity:0;transform:translateY(8px)}
+.motion-ready [data-reveal].inview{animation:developerconsoleTypewriterIn 664ms steps(12,end) both}
+/* Stagger pattern: pricing row before features; per-element delay step 74ms */
+.motion-ready .price-row[data-reveal].inview{animation-delay:0ms}
+.motion-ready .price-row:nth-child(2)[data-reveal].inview{animation-delay:74ms}
+.motion-ready .price-row:nth-child(3)[data-reveal].inview{animation-delay:148ms}
+.motion-ready .row[data-reveal].inview{animation-delay:222ms}
+.motion-ready .row:nth-child(2)[data-reveal].inview{animation-delay:296ms}
+.motion-ready .row:nth-child(3)[data-reveal].inview{animation-delay:370ms}
+.motion-ready #work h2[data-reveal].inview,.motion-ready #contact h2[data-reveal].inview{animation-delay:0ms}
+.motion-ready .table-scroll[data-reveal].inview,.motion-ready form[data-reveal].inview{animation-delay:74ms}
+.motion-ready #work .console-figure[data-reveal].inview{animation-delay:148ms}
+.motion-ready footer[data-reveal].inview{animation-delay:0ms}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .motion-ready [data-reveal]{opacity:1!important;transform:none!important}
+  [data-reveal].inview{opacity:1!important;transform:none!important}
+  footer .prompt{animation:none!important;opacity:1!important}
+  .hero .kicker,.hero h1,.hero .lead,.hero-actions,.hero .console-figure{animation:none!important;opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="header-in">
+      <a class="brand" href="#">Hearthlight Studio</a>
+      <nav aria-label="Primary">
+        <a href="#">Home</a>
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-small" href="#contact">Book a consult</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="about">
+      <p class="kicker">Interior design studio</p>
+      <h1>Rooms that feel like morning light.</h1>
+      <p class="lead">We design calm, practical homes for busy families, from first sketch to final shelf.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact">Start a project</a>
+        <a class="btn" href="#work">See our work</a>
+      </div>
+      <figure class="console-figure">
+        <div class="console-bar" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>studio</span></div>
+        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&amp;w=1600&amp;auto=format&amp;fit=crop" alt="Dark developer console room with glowing lines of code across large screens" width="1600" height="900">
+      </figure>
+    </section>
+
+    <section id="services">
+      <div class="rows">
+        <article class="row" data-reveal>
+          <div>
+            <h3>Space planning</h3>
+            <p>Layouts that fit how you actually live, not how a catalog imagines it.</p>
+          </div>
+        </article>
+        <article class="row" data-reveal>
+          <div>
+            <h3>Natural materials</h3>
+            <p>Wood, linen, stone and clay, chosen to age well and clean easily.</p>
+          </div>
+        </article>
+        <article class="row" data-reveal>
+          <div>
+            <h3>Lighting design</h3>
+            <p>Warm, layered light for early mornings and long evenings.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="price-list">
+        <article class="price-row" data-reveal>
+          <h3>Refresh</h3>
+          <span class="amount">$450</span>
+          <p>One room, paint, textiles and a new layout.</p>
+        </article>
+        <article class="price-row featured" data-reveal>
+          <h3>Whole home</h3>
+          <span class="amount">$2,400</span>
+          <p>Every room, start to finish, one calm plan.</p>
+        </article>
+        <article class="price-row" data-reveal>
+          <h3>Consult</h3>
+          <span class="amount">$95</span>
+          <p>One hour, your questions, a written action list.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="work">
+      <h2 data-reveal>Recent projects</h2>
+      <div class="table-scroll" data-reveal>
+        <table>
+          <thead>
+            <tr><th scope="col">Project</th><th scope="col">Lead</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="project">Maple Street Kitchen</td><td>Ada</td><td><span class="status done">Complete</span></td></tr>
+            <tr><td class="project">Hillcrest Reading Nook</td><td>Ada</td><td><span class="status wip">In progress</span></td></tr>
+            <tr><td class="project">Sunrise Porch</td><td>Norman</td><td><span class="status done">Complete</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="console-figure" style="margin-top:28px" data-reveal>
+        <div class="console-bar" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>archive</span></div>
+        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&amp;w=1600&amp;auto=format&amp;fit=crop" alt="Laptop screen showing code in a dark room at night" width="1600" height="900" loading="lazy">
+      </figure>
+    </section>
+
+    <section id="contact">
+      <h2 data-reveal>Tell us about your project</h2>
+      <form action="#" method="get" data-reveal>
+        <div class="field">
+          <label for="name">Name <span class="req">*</span></label>
+          <input type="text" id="name" name="name" autocomplete="name" placeholder="Your name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email <span class="req">*</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="project-type">Project type</label>
+          <select id="project-type" name="project-type">
+            <option>One room</option>
+            <option>Whole home</option>
+            <option>Consult</option>
+          </select>
+        </div>
+        <label class="check" for="flexible">
+          <input type="checkbox" id="flexible" name="flexible">
+          I have a flexible timeline
+        </label>
+        <button class="btn btn-primary" type="submit">Send enquiry</button>
+      </form>
+    </section>
+  </main>
+
+  <footer data-reveal>
+    <span class="f-brand">Hearthlight Studio, Ada, Oklahoma</span>
+    <p><span class="prompt">$_</span> Open Monday to Friday, 9 to 5.</p>
+  </footer>
+
+</div>
+<script>
+document.documentElement.classList.add('motion-ready');
+var motionObserver=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('inview');motionObserver.unobserve(entry.target);}});},{threshold:0.15,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('[data-reveal]').forEach(function(el){motionObserver.observe(el);});
+</script>
+</body>
+</html>
