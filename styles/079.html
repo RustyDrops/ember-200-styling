@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearthlight Studio — Volcanic Landscape</title>
+<style>
+  :root{
+    --char:#16110e;
+    --char2:#211915;
+    --char3:#2d211a;
+    --char4:#3a2a20;
+    --cream:#fff6ea;
+    --sand:#e8d5bf;
+    --muted:#cdb8a3;
+    --molten:#ff7a1a;
+    --amber:#ffa02e;
+    --ember:#e85d04;
+    --coal-line:#4a3628;
+    --radius-pill:999px;
+    --radius-blob:58% 42% 55% 45% / 48% 55% 45% 52%;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:Verdana,Geneva,Tahoma,sans-serif;
+    background:var(--char);
+    color:var(--cream);
+    line-height:1.65;
+    font-size:17px;
+    overflow-x:hidden;
+  }
+  /* subtle molten grain / glow field */
+  body::before{
+    content:"";
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(900px 480px at 85% -5%, rgba(255,122,26,.22), transparent 60%),
+      radial-gradient(700px 420px at -10% 22%, rgba(232,93,4,.14), transparent 55%),
+      radial-gradient(800px 500px at 50% 110%, rgba(255,160,46,.12), transparent 60%);
+  }
+  a{color:inherit}
+  ::selection{background:var(--molten);color:#1c1108}
+
+  /* ---------- SPLIT NAV (logo left / links right / one block CTA) ---------- */
+  header{
+    position:relative;z-index:2;
+    display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+    padding:18px 28px;
+    background:linear-gradient(180deg,#1e1712,#181310);
+    border-bottom:3px solid var(--char4);
+  }
+  header::after{
+    content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;
+    background:linear-gradient(90deg,var(--ember),var(--amber),var(--molten),transparent 72%);
+  }
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+  .brand-mark{
+    width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;
+    background:radial-gradient(circle at 35% 30%,var(--amber),var(--ember) 68%);
+    color:#1c1108;font-size:22px;
+    border-radius:var(--radius-blob);
+    box-shadow:0 8px 22px rgba(232,93,4,.45);
+    transform:rotate(-4deg);
+  }
+  .brand strong{font-size:19px;letter-spacing:.02em;color:var(--cream);line-height:1.2;display:block}
+  .brand span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber)}
+  nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto}
+  nav a{
+    text-decoration:none;font-size:14px;font-weight:700;color:var(--sand);
+    padding:10px 15px;border-radius:var(--radius-pill);
+    transition:background .2s,color .2s,transform .2s;
+  }
+  nav a:hover{background:var(--char3);color:var(--amber);transform:translateY(-2px) rotate(-1deg)}
+  nav a:focus-visible,.brand:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:12px}
+
+  /* block CTA — deliberately squared/blocky vs pill links */
+  .btn{
+    font-family:inherit;font-weight:700;cursor:pointer;text-decoration:none;
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    transition:transform .18s ease,background .18s,color .18s,box-shadow .18s,opacity .18s;
+  }
+  .btn-cta{
+    background:var(--amber);color:#1c1108;font-size:15px;
+    padding:14px 20px;border-radius:14px 28px 14px 28px;
+    border:2px solid var(--amber);
+    box-shadow:5px 5px 0 var(--ember);
+  }
+  .btn-cta:hover{background:var(--molten);transform:scale(1.05) rotate(1deg);box-shadow:7px 7px 0 var(--ember)}
+  .btn-cta:active{transform:scale(.96);box-shadow:2px 2px 0 var(--ember)}
+
+  main{position:relative;z-index:1}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+  /* ---------- HERO: full-width headline + crater photo ---------- */
+  .hero{padding:54px 0 18px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    color:var(--amber);font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+    background:rgba(255,122,26,.12);border:1.5px solid var(--coal-line);
+    padding:9px 16px;border-radius:var(--radius-pill);
+  }
+  .eyebrow::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--molten);box-shadow:0 0 0 5px rgba(255,122,26,.22)}
+  h1{
+    font-size:clamp(2.5rem,6.2vw,4.6rem);line-height:1.08;font-weight:700;letter-spacing:-.01em;
+    margin:22px 0 18px;max-width:100%;
+  }
+  h1 em{font-style:normal;color:var(--amber);position:relative;white-space:nowrap}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center;margin-top:8px}
+  .hero p.lede{font-size:19px;color:var(--sand);max-width:52ch}
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:28px}
+
+  /* pill + circle mix, playful scale */
+  .btn-primary{
+    background:linear-gradient(135deg,var(--amber),var(--molten));color:#1c1108;
+    font-size:16px;padding:16px 28px;border-radius:var(--radius-pill);border:2px solid var(--amber);
+    box-shadow:0 12px 26px rgba(232,93,4,.4);
+  }
+  .btn-primary:hover{transform:scale(1.07) rotate(-1.2deg);box-shadow:0 16px 30px rgba(232,93,4,.5)}
+  .btn-primary:active{transform:scale(.95)}
+  .btn-secondary{
+    background:transparent;color:var(--cream);font-size:16px;
+    padding:12px 24px 12px 12px;border-radius:var(--radius-pill);border:2px solid var(--sand);
+  }
+  .btn-secondary .dot{
+    width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:50%;
+    background:var(--cream);color:#1c1108;font-size:17px;transition:transform .2s,background .2s;
+  }
+  .btn-secondary:hover{border-color:var(--amber);color:var(--amber);transform:scale(1.05) rotate(1deg)}
+  .btn-secondary:hover .dot{background:var(--amber);transform:rotate(-35deg) scale(1.08)}
+  .btn-secondary:active{transform:scale(.95)}
+
+  .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+  .btn:disabled,.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+
+  .crater{
+    position:relative;
+    border-radius:42% 58% 52% 48% / 38% 42% 58% 62%;
+    overflow:hidden;border:4px solid var(--char4);
+    box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 0 10px rgba(255,122,26,.08);
+    transform:rotate(1.2deg);
+  }
+  .crater img{display:block;width:100%;height:420px;object-fit:cover}
+  .crater figcaption{
+    position:absolute;left:18px;bottom:18px;max-width:270px;
+    background:rgba(22,17,14,.88);color:var(--cream);font-size:13px;line-height:1.5;
+    padding:12px 16px;border-radius:18px 26px 18px 26px;border-left:5px solid var(--molten);
+  }
+  .crater figcaption strong{color:var(--amber);display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px}
+
+  /* lava divider */
+  .lava-line{height:14px;margin:44px 0 0;border-radius:var(--radius-pill);
+    background:linear-gradient(90deg,var(--ember),var(--amber) 35%,var(--molten) 55%,var(--ember));
+    box-shadow:0 0 22px rgba(255,122,26,.45);opacity:.9}
+
+  /* ---------- MAGAZINE MULTI-COLUMN FEATURES ---------- */
+  section{padding:52px 0}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--molten);margin-bottom:10px}
+  h2{font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.2;font-weight:700;margin-bottom:14px}
+  .section-intro{color:var(--muted);max-width:62ch;margin-bottom:30px}
+
+  .features{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start;
+    border-top:3px solid var(--char4);padding-top:30px;
+  }
+  .card{
+    background:var(--char2);border:2px solid var(--coal-line);
+    padding:28px 24px 30px;position:relative;
+    transition:transform .2s,border-color .2s;
+  }
+  .card:nth-child(1){border-radius:34px 90px 34px 90px}
+  .card:nth-child(2){border-radius:90px 34px 90px 34px;transform:translateY(22px)}
+  .card:nth-child(3){border-radius:34px 34px 90px 34px}
+  .card:hover{transform:translateY(-6px) rotate(-.6deg);border-color:var(--molten)}
+  .card:nth-child(2):hover{transform:translateY(16px) rotate(.6deg)}
+  .card-num{
+    font-size:13px;font-weight:700;color:#1c1108;background:var(--amber);
+    display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;
+    margin-bottom:16px;box-shadow:3px 3px 0 var(--ember);
+  }
+  .card:nth-child(2) .card-num{border-radius:var(--radius-blob);background:var(--molten)}
+  .card:nth-child(3) .card-num{border-radius:14px 26px 14px 26px;background:var(--cream)}
+  .card h3{font-size:21px;line-height:1.3;margin-bottom:10px;color:var(--cream)}
+  .card p{color:var(--sand);font-size:15.5px}
+
+  /* photo collage strip (magazine plate) */
+  .plates{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;margin-top:34px}
+  .plate{overflow:hidden;position:relative;border:3px solid var(--char4)}
+  .plate.one{border-radius:120px 32px 120px 32px}
+  .plate.two{border-radius:32px 120px 32px 120px;margin-top:26px}
+  .plate img{display:block;width:100%;height:100%;min-height:250px;object-fit:cover}
+  .plate figcaption{
+    position:absolute;left:14px;bottom:14px;background:rgba(22,17,14,.88);color:var(--sand);
+    font-size:12.5px;padding:9px 14px;border-radius:var(--radius-pill);border:1.5px solid var(--coal-line);
+  }
+  .plate figcaption b{color:var(--amber)}
+
+  /* ---------- PRICING ---------- */
+  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  .price-card{
+    background:var(--char3);border:2px solid var(--coal-line);padding:30px 26px 32px;
+    display:flex;flex-direction:column;gap:12px;
+    border-radius:36px 36px 36px 8px;transition:transform .2s,border-color .2s;
+  }
+  .price-card:hover{transform:scale(1.03) rotate(.5deg);border-color:var(--amber)}
+  .price-card.featured{
+    background:linear-gradient(165deg,#3a2413,#2a1a10);border-color:var(--molten);
+    border-radius:8px 36px 8px 36px;box-shadow:0 18px 36px rgba(232,93,4,.28);
+  }
+  .price-card .tag{
+    align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    background:var(--molten);color:#1c1108;padding:6px 12px;border-radius:var(--radius-pill);
+  }
+  .price-card h3{font-size:20px}
+  .price{font-size:2.35rem;font-weight:700;color:var(--amber);line-height:1}
+  .price-card p{color:var(--sand);font-size:15px;flex:1}
+
+  /* ---------- FORM (volcanic controls) ---------- */
+  .form-shell{
+    background:var(--char2);border:2px solid var(--coal-line);
+    border-radius:44px 44px 44px 12px;padding:36px;
+    display:grid;grid-template-columns:.85fr 1.15fr;gap:36px;
+  }
+  .form-shell .side p{color:var(--sand);font-size:15.5px;max-width:34ch}
+  .molten-chip{
+    margin-top:22px;display:inline-block;background:rgba(255,122,26,.14);
+    border:1.5px dashed var(--molten);color:var(--amber);font-size:13px;font-weight:700;
+    padding:12px 16px;border-radius:20px 30px 20px 30px;line-height:1.5;
+  }
+  form{display:grid;gap:18px}
+  .field label{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-bottom:8px}
+  .field input[type="text"],.field input[type="email"],.field select{
+    width:100%;font-family:inherit;font-size:16px;color:var(--cream);
+    background:var(--char);border:2px solid var(--coal-line);
+    padding:15px 18px;border-radius:20px 26px 20px 26px;
+    transition:border-color .2s,box-shadow .2s;
+  }
+  .field textarea{width:100%;font-family:inherit;font-size:16px;color:var(--cream);background:var(--char);border:2px solid var(--coal-line);padding:15px 18px;border-radius:20px 26px 20px 26px}
+  .field select{appearance:none;-webkit-appearance:none;
+    background-image:linear-gradient(45deg,transparent 50%,var(--amber) 50%),linear-gradient(135deg,var(--amber) 50%,transparent 50%);
+    background-position:calc(100% - 24px) 55%,calc(100% - 16px) 55%;background-size:8px 8px;background-repeat:no-repeat;cursor:pointer}
+  .field input::placeholder{color:#9a8471}
+  .field input:hover,.field select:hover{border-color:var(--molten)}
+  .field input:focus,.field select:focus{border-color:var(--amber);box-shadow:0 0 0 4px rgba(255,160,46,.22);outline:none}
+  .check{display:flex;align-items:center;gap:13px;font-size:15px;color:var(--sand);cursor:pointer;padding:6px 2px}
+  .check input{
+    appearance:none;-webkit-appearance:none;width:30px;height:30px;flex:0 0 30px;cursor:pointer;
+    border-radius:50% 46% 54% 50%;border:2.5px solid var(--sand);background:var(--char);
+    display:grid;place-items:center;transition:background .18s,border-color .18s,transform .18s;
+  }
+  .check input::after{content:"";width:13px;height:13px;border-radius:50%;background:#1c1108;transform:scale(0);transition:transform .15s}
+  .check input:checked{background:var(--amber);border-color:var(--amber);transform:scale(1.08) rotate(-6deg)}
+  .check input:checked::after{transform:scale(1)}
+  .check input:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+  .btn-submit{
+    background:linear-gradient(135deg,var(--amber),var(--molten));color:#1c1108;border:2px solid var(--amber);
+    font-size:17px;padding:17px 30px;border-radius:var(--radius-pill);justify-self:start;
+    box-shadow:0 12px 26px rgba(232,93,4,.4);
+  }
+  .btn-submit:hover{transform:scale(1.06) rotate(1deg)}
+  .btn-submit:active{transform:scale(.95)}
+
+  /* ---------- TABLE ---------- */
+  .table-wrap{
+    overflow-x:auto;background:var(--char2);border:2px solid var(--coal-line);
+    border-radius:34px 34px 34px 10px;padding:8px;
+  }
+  table{width:100%;border-collapse:separate;border-spacing:0;min-width:560px}
+  thead th{
+    text-align:left;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#1c1108;
+    background:linear-gradient(90deg,var(--amber),var(--molten));padding:16px 20px;
+  }
+  thead th:first-child{border-radius:24px 0 0 0}
+  thead th:last-child{border-radius:0 24px 0 0}
+  tbody td{padding:17px 20px;border-bottom:1.5px solid var(--char4);color:var(--sand);font-size:15.5px;vertical-align:middle}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr{transition:background .15s}
+  tbody tr:hover td{background:rgba(255,122,26,.1);color:var(--cream)}
+  tbody td:first-child{font-weight:700;color:var(--cream)}
+  .status{display:inline-block;font-size:12.5px;font-weight:700;padding:7px 14px;border-radius:var(--radius-pill);white-space:nowrap}
+  .status.done{background:rgba(255,160,46,.18);color:var(--amber);border:1.5px solid var(--amber)}
+  .status.doing{background:transparent;color:var(--cream);border:1.5px dashed var(--molten)}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    position:relative;z-index:1;margin-top:26px;
+    background:linear-gradient(180deg,var(--char2),#120d0a);
+    border-top:3px solid var(--char4);padding:38px 28px 42px;text-align:center;
+  }
+  footer::before{content:"";display:block;width:64px;height:14px;margin:0 auto 20px;border-radius:var(--radius-pill);
+    background:linear-gradient(90deg,var(--ember),var(--amber),var(--molten));box-shadow:0 0 18px rgba(255,122,26,.5)}
+  footer .fbrand{font-size:19px;font-weight:700;color:var(--cream)}
+  footer p{color:var(--muted);font-size:14.5px;margin-top:6px}
+  footer p b{color:var(--amber);font-weight:700}
+
+  /* ---------- RESPONSIVE 390px ---------- */
+  @media (max-width:860px){
+    .hero-grid,.features,.pricing,.form-shell,.plates{grid-template-columns:1fr}
+    .card:nth-child(2){transform:none}
+    .card:nth-child(2):hover{transform:translateY(-6px)}
+    .plate.two{margin-top:0}
+    .crater img{height:300px}
+    .form-shell{padding:26px 22px}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    header{padding:16px 18px;gap:12px}
+    nav{margin-left:0;width:100%}
+    nav a{padding:9px 12px;font-size:13.5px}
+    .btn-cta{width:100%}
+    .wrap{padding:0 18px}
+    h1{font-size:2.35rem}
+    .hero{padding-top:38px}
+    .hero-actions .btn{width:100%;justify-content:center}
+    .btn-secondary{padding:10px 22px 10px 10px}
+    section{padding:40px 0}
+    .crater figcaption{position:static;max-width:none;border-radius:0;border-left:none;border-top:4px solid var(--molten)}
+    .btn-submit{width:100%}
+    .price{font-size:2rem}
+  }
+
+  /* ---------- SHOWCASE MOTION LAYER v2: Volcanic Landscape ---------- */
+  @keyframes volcaniclandscapeDiagDownIn{
+    from{opacity:0;transform:translate(-17px,-17px)}
+    to{opacity:1;transform:translate(0,0)}
+  }
+  @keyframes volcaniclandscapeDiagDownInOffset{
+    from{opacity:0;transform:translate(-17px,5px)}
+    to{opacity:1;transform:translateY(22px)}
+  }
+  @keyframes volcaniclandscapeBgSlide{
+    from{transform:translate(0,0)}
+    to{transform:translate(8px,8px)}
+  }
+  body::before{
+    inset:-16px;will-change:transform;
+    animation:volcaniclandscapeBgSlide 12s ease-in-out infinite alternate;
+  }
+  .eyebrow{animation:volcaniclandscapeDiagDownIn 887ms ease-out backwards}
+  h1{animation:volcaniclandscapeDiagDownIn 887ms ease-out 77ms backwards}
+  .hero p.lede{animation:volcaniclandscapeDiagDownIn 887ms ease-out 154ms backwards}
+  .hero-actions{animation:volcaniclandscapeDiagDownIn 887ms ease-out 231ms backwards}
+  .crater img{
+    will-change:transform,opacity;
+    animation:volcaniclandscapeDiagDownIn 887ms ease-out 308ms backwards;
+  }
+  .crater figcaption{animation:volcaniclandscapeDiagDownIn 887ms ease-out 385ms backwards}
+  .reveal{opacity:0}
+  .reveal.revealed{
+    opacity:1;
+    animation:volcaniclandscapeDiagDownIn 887ms ease-out backwards;
+  }
+  .card:nth-child(2).reveal.revealed{animation-name:volcaniclandscapeDiagDownInOffset}
+  .features .card:nth-child(1).reveal.revealed{animation-delay:0ms}
+  .features .card:nth-child(2).reveal.revealed{animation-delay:77ms}
+  .features .card:nth-child(3).reveal.revealed{animation-delay:154ms}
+  .plates .plate.one.reveal.revealed{animation-delay:77ms}
+  .plates .plate.two.reveal.revealed{animation-delay:154ms}
+  .pricing .price-card:nth-child(1).reveal.revealed{animation-delay:0ms}
+  .pricing .price-card:nth-child(2).reveal.revealed{animation-delay:77ms}
+  .pricing .price-card:nth-child(3).reveal.revealed{animation-delay:154ms}
+  .price-card:hover{transform:translate(3px,3px) scale(1.03) rotate(.5deg);border-color:var(--amber)}
+  nav a:active{transform:scale(.95)}
+  .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+  @media (max-width:860px){
+    .card:nth-child(2).reveal.revealed{animation-name:volcaniclandscapeDiagDownIn}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto!important}
+    .reveal,.reveal.revealed{opacity:1!important;transform:none!important}
+    .card:nth-child(2).reveal.revealed{transform:translateY(22px)!important}
+    body::before{animation:none!important;transform:none!important}
+  }
+  @media (max-width:860px) and (prefers-reduced-motion:reduce){
+    .card:nth-child(2).reveal.revealed{transform:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#" aria-label="Hearthlight Studio home">
+    <span class="brand-mark" aria-hidden="true">✦</span>
+    <span><strong>Hearthlight Studio</strong><span>Interior design</span></span>
+  </a>
+  <nav aria-label="Primary">
+    <a href="#home">Home</a>
+    <a href="#work">Work</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a class="btn btn-cta" href="#contact">Book a consult</a>
+  </nav>
+</header>
+
+<main id="home">
+  <div class="wrap">
+
+    <!-- HERO -->
+    <div class="hero">
+      <span class="eyebrow">Interior design studio</span>
+      <h1>Rooms that feel like <em>morning light.</em></h1>
+      <div class="hero-grid">
+        <div>
+          <p class="lede">We design calm, practical homes for busy families, from first sketch to final shelf.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Start a project</a>
+            <a class="btn btn-secondary" href="#work"><span class="dot" aria-hidden="true">➜</span> See our work</a>
+          </div>
+        </div>
+        <figure class="crater">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1600&auto=format&fit=crop" alt="Dark volcanic mountain ridge under a starry night sky, with warm light on the horizon" width="1600" height="1067">
+          <figcaption><strong>Volcanic Landscape</strong>Charcoal stone, ember warmth, and rooms grounded like dark ridgelines at dawn.</figcaption>
+        </figure>
+      </div>
+      <div class="lava-line" aria-hidden="true"></div>
+    </div>
+
+    <!-- FEATURES -->
+    <section id="services" aria-labelledby="features-title">
+      <p class="kicker">What we do</p>
+      <h2 id="features-title">Made like a landscape, not a showroom.</h2>
+      <p class="section-intro">Every home starts with the lay of the land: how you move, where the light pools, and which surfaces will take daily life well.</p>
+      <div class="features">
+        <article class="card">
+          <span class="card-num" aria-hidden="true">01</span>
+          <h3>Space planning</h3>
+          <p>Layouts that fit how you actually live, not how a catalog imagines it.</p>
+        </article>
+        <article class="card">
+          <span class="card-num" aria-hidden="true">02</span>
+          <h3>Natural materials</h3>
+          <p>Wood, linen, stone and clay, chosen to age well and clean easily.</p>
+        </article>
+        <article class="card">
+          <span class="card-num" aria-hidden="true">03</span>
+          <h3>Lighting design</h3>
+          <p>Warm, layered light for early mornings and long evenings.</p>
+        </article>
+      </div>
+
+      <div class="plates" aria-label="Landscape inspiration photographs">
+        <figure class="plate one">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1400&auto=format&fit=crop" alt="Rugged dark mountain ridges in layered charcoal tones under a pale sky" loading="lazy" width="1400" height="933">
+          <figcaption><b>Strata</b> · layered stone tones</figcaption>
+        </figure>
+        <figure class="plate two">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=1400&auto=format&fit=crop" alt="Sharp dark mountain peak above a still lake at dawn with warm light on its slopes" loading="lazy" width="1400" height="933">
+          <figcaption><b>First light</b> · calm and grounded</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="work" aria-labelledby="pricing-title" style="padding-top:8px">
+      <p class="kicker">Pricing</p>
+      <h2 id="pricing-title">Simple plans, honest scope.</h2>
+      <p class="section-intro">Pick the size of the change. No surprises buried in the fine print.</p>
+      <div class="pricing">
+        <article class="price-card">
+          <h3>Refresh</h3>
+          <p class="price">$450</p>
+          <p>One room, paint, textiles and a new layout.</p>
+        </article>
+        <article class="price-card featured">
+          <span class="tag">Most chosen</span>
+          <h3>Whole home</h3>
+          <p class="price">$2,400</p>
+          <p>Every room, start to finish, one calm plan.</p>
+        </article>
+        <article class="price-card">
+          <h3>Consult</h3>
+          <p class="price">$95</p>
+          <p>One hour, your questions, a written action list.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FORM -->
+    <section id="contact" aria-labelledby="form-title" style="padding-top:8px">
+      <div class="form-shell">
+        <div class="side">
+          <p class="kicker">Start here</p>
+          <h2 id="form-title">Tell us about your project</h2>
+          <p>A few honest details are enough. We reply within two working days with next steps and a calm plan.</p>
+          <span class="molten-chip">● No pressure, no obligation —<br>just a good conversation.</span>
+        </div>
+        <form action="#" method="post">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" placeholder="Your name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+          <div class="field">
+            <label for="project-type">Project type</label>
+            <select id="project-type" name="project-type">
+              <option>One room</option>
+              <option>Whole home</option>
+              <option>Consult</option>
+            </select>
+          </div>
+          <label class="check">
+            <input type="checkbox" name="flexible-timeline">
+            I have a flexible timeline
+          </label>
+          <button class="btn btn-submit" type="submit">Send enquiry</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TABLE -->
+    <section id="about" aria-labelledby="table-title" style="padding-top:8px">
+      <p class="kicker">Portfolio</p>
+      <h2 id="table-title">Recent projects</h2>
+      <p class="section-intro">Recent rooms, from first sketch to final shelf.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Project</th><th scope="col">Designer</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Maple Street Kitchen</td><td>Ada</td><td><span class="status done">Complete</span></td></tr>
+            <tr><td>Hillcrest Reading Nook</td><td>Ada</td><td><span class="status doing">In progress</span></td></tr>
+            <tr><td>Sunrise Porch</td><td>Norman</td><td><span class="status done">Complete</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <p class="fbrand">Hearthlight Studio, Ada, Oklahoma</p>
+  <p>Open Monday to Friday, 9 to 5.</p>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.features .card,.plates .plate,.pricing .price-card,.form-shell,.table-wrap');
+  els.forEach(function(el){el.classList.add('reveal');});
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(el){el.classList.add('revealed');});
+    return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('revealed');
+        io.unobserve(entry.target);
+      }
+    });
+  },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>
+
+
+
+

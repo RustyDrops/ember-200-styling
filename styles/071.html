@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearthlight Studio — Forest Canopy</title>
+<style>
+  :root{
+    --ink:#14231a;
+    --black:#111613;
+    --forest:#1b3a2a;
+    --canopy:#2e5e3f;
+    --moss:#4d7d5a;
+    --sage:#a8c3a0;
+    --pale:#dfe9d6;
+    --cream:#f4efe2;
+    --paper:#fbf9f2;
+    --bark:#6b4a2f;
+    --amber:#e9b44c;
+    --line:#1b3a2a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI","Trebuchet MS","Lucida Grande",Verdana,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.55;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(77,125,90,.13) 0 90px, transparent 91px),
+      radial-gradient(circle at 92% 22%, rgba(168,195,160,.18) 0 140px, transparent 141px),
+      radial-gradient(circle at 55% 88%, rgba(43,94,63,.10) 0 110px, transparent 111px);
+  }
+  img{display:block;max-width:100%}
+  a{color:var(--forest)}
+  :focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:999px}
+  .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+
+  /* HEADER — black block wordmark + ruled top bar */
+  header{
+    background:var(--paper);
+    border-top:6px solid var(--forest);
+    border-bottom:3px solid var(--black);
+    position:sticky;top:0;z-index:20;
+  }
+  .header-bar{
+    display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+    padding:14px 0 12px;
+    border-bottom:1px solid var(--black);
+  }
+  .wordmark{
+    background:var(--black);color:#fff;
+    font-weight:800;font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase;
+    padding:10px 16px 10px 14px;line-height:1;
+    text-decoration:none;display:inline-flex;align-items:center;gap:10px;
+    box-shadow:5px 5px 0 var(--moss);
+  }
+  .wordmark::before{
+    content:"";width:13px;height:13px;border-radius:50%;
+    background:var(--amber);flex:none;
+    box-shadow:0 0 0 3px #fff;
+  }
+  .wordmark:hover{background:var(--forest)}
+  nav{margin-left:auto}
+  nav ul{display:flex;gap:4px;list-style:none;flex-wrap:wrap;align-items:center}
+  nav a{
+    text-transform:uppercase;font-size:.78rem;font-weight:700;letter-spacing:.14em;
+    text-decoration:none;color:var(--forest);
+    padding:9px 11px;border-bottom:3px solid transparent;
+  }
+  nav a:hover{border-bottom-color:var(--amber);color:var(--black)}
+  nav a[aria-current="page"]{border-bottom-color:var(--canopy)}
+
+  /* BUTTONS — circles + pills, playful scale */
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font:inherit;font-weight:800;font-size:.92rem;letter-spacing:.02em;
+    text-decoration:none;cursor:pointer;border:2px solid var(--black);
+    padding:12px 22px;border-radius:999px;line-height:1.15;
+    transition:transform .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease;
+  }
+  .btn::before{
+    content:"";width:26px;height:26px;flex:none;border-radius:50%;
+    background:currentColor;display:grid;place-items:center;
+    /* inner dot via radial-gradient mask look */
+    background-image:radial-gradient(circle at center, var(--paper) 0 4px, transparent 5px);
+  }
+  .btn-primary{background:var(--forest);color:#fff;box-shadow:5px 5px 0 var(--sage)}
+  .btn-primary::before{background-color:var(--amber)}
+  .btn-primary:hover{background:var(--canopy);transform:scale(1.06) rotate(-1deg);box-shadow:7px 7px 0 var(--amber)}
+  .btn-primary:active{transform:scale(.97);background:var(--black)}
+  .btn-secondary{background:var(--paper);color:var(--forest);box-shadow:5px 5px 0 var(--amber)}
+  .btn-secondary::before{background-color:var(--canopy)}
+  .btn-secondary:hover{background:var(--pale);transform:scale(1.06) rotate(1deg);box-shadow:7px 7px 0 var(--canopy)}
+  .btn-secondary:active{transform:scale(.97);background:var(--sage)}
+  .btn-small{padding:9px 16px;font-size:.82rem;text-transform:uppercase;letter-spacing:.1em}
+  .btn-small::before{width:20px;height:20px}
+  .btn:disabled,.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+  button.btn:disabled{background:#8a9a8d;color:#fff;border-color:#5c6d60}
+  button.btn:disabled:hover{transform:none}
+
+  /* HERO — split-screen, contrasting halves */
+  .hero{
+    display:grid;grid-template-columns:1.05fr .95fr;
+    border-bottom:3px solid var(--black);
+    background:var(--black);
+  }
+  .hero-copy{
+    background:
+      repeating-linear-gradient(0deg, transparent 0 27px, rgba(255,255,255,.06) 27px 28px),
+      linear-gradient(160deg,var(--forest),#122a1d 70%);
+    color:var(--cream);
+    padding:64px 48px 56px;
+    display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px;
+  }
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:.22em;font-size:.74rem;font-weight:800;
+    color:var(--amber);display:inline-flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before,.eyebrow::after{content:"";width:28px;height:2px;background:var(--amber)}
+  .hero h1{
+    font-size:clamp(2.4rem,4.6vw,3.9rem);line-height:1.04;font-weight:800;letter-spacing:-.02em;
+    max-width:12ch;
+  }
+  .hero h1 em{font-style:normal;color:var(--sage);text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:5px;text-underline-offset:6px}
+  .hero p{font-size:1.12rem;max-width:44ch;color:#e8e2cf}
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px}
+  .hero-photo{position:relative;min-height:340px;overflow:hidden}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+  .hero-photo figcaption{
+    position:absolute;left:18px;bottom:18px;z-index:2;
+    background:var(--black);color:#fff;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    padding:9px 14px;border-radius:999px;box-shadow:4px 4px 0 var(--amber);
+  }
+  .hero-photo::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,transparent 55%,rgba(20,35,26,.45));
+  }
+
+  section{padding:64px 0}
+  .section-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+  .section-head h2{
+    font-size:1.9rem;line-height:1.1;color:var(--forest);letter-spacing:-.01em;
+  }
+  .section-head h2::after{content:"";display:block;width:56px;height:5px;background:var(--amber);border-radius:999px;margin-top:10px}
+  .kicker{text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;font-weight:800;color:var(--moss)}
+
+  /* FEATURE CARDS — layered greens, offset canopy shadows */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;list-style:none}
+  .card{
+    background:var(--paper);border:2px solid var(--black);border-radius:22px 22px 22px 6px;
+    overflow:hidden;box-shadow:8px 8px 0 var(--sage);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .card:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:11px 11px 0 var(--canopy)}
+  .card:nth-child(2){border-radius:22px 22px 6px 22px;box-shadow:8px 8px 0 var(--amber)}
+  .card:nth-child(2):hover{box-shadow:11px 11px 0 var(--forest)}
+  .card:nth-child(3){border-radius:6px 22px 22px 22px}
+  .card img{width:100%;height:170px;object-fit:cover;border-bottom:2px solid var(--black)}
+  .card-body{padding:22px 22px 24px;background-image:radial-gradient(circle,rgba(77,125,90,.15) 1.2px,transparent 1.3px);background-size:14px 14px;background-position:bottom right}
+  .card h3{font-size:1.18rem;color:var(--forest);margin-bottom:8px;display:flex;align-items:center;gap:10px}
+  .card h3::before{content:"";width:30px;height:30px;flex:none;border-radius:50% 50% 50% 8px;background:var(--canopy);border:2px solid var(--black)}
+  .card:nth-child(2) h3::before{background:var(--amber);border-radius:50%}
+  .card:nth-child(3) h3::before{background:var(--sage)}
+  .card p{color:#33473a;font-size:.98rem}
+
+  /* PRICING — deep canopy band */
+  .pricing-band{background:linear-gradient(180deg,var(--canopy),var(--forest));border-block:3px solid var(--black);color:var(--cream)}
+  .pricing-band .section-head h2{color:#fff}
+  .pricing-band .kicker{color:var(--amber)}
+  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;list-style:none}
+  .price-card{
+    background:var(--paper);color:var(--ink);border:2px solid var(--black);border-radius:999px 22px 22px 22px;
+    padding:30px 26px 26px;text-align:left;box-shadow:7px 7px 0 rgba(0,0,0,.35);
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .price-card.featured{background:var(--black);color:#fff;box-shadow:7px 7px 0 var(--amber);transform:translateY(-10px) rotate(-1deg)}
+  .price-card h3{text-transform:uppercase;letter-spacing:.14em;font-size:.85rem;color:var(--moss)}
+  .price-card.featured h3{color:var(--amber)}
+  .price{font-size:2.2rem;font-weight:800;letter-spacing:-.03em;color:var(--forest);line-height:1}
+  .price-card.featured .price{color:#fff}
+  .price-card p{color:#3d5546;font-size:.96rem}
+  .price-card.featured p{color:#dfe9d6}
+  .badge{align-self:flex-start;background:var(--amber);color:var(--black);font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 11px;border-radius:999px;border:2px solid var(--black)}
+
+  /* FORM — ruled inputs on pale canopy wash */
+  .form-panel{
+    background:var(--pale);border:2px solid var(--black);border-radius:28px;
+    padding:34px;box-shadow:9px 9px 0 var(--forest);
+    background-image:repeating-linear-gradient(90deg,transparent 0 31px,rgba(27,58,42,.07) 31px 32px);
+  }
+  form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .field{display:flex;flex-direction:column;gap:7px}
+  .field.full{grid-column:1 / -1}
+  label{font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--forest)}
+  input[type="text"],input[type="email"],select{
+    font:inherit;font-size:1rem;color:var(--ink);background:var(--paper);
+    border:2px solid var(--black);border-radius:999px;
+    padding:13px 18px;width:100%;
+    box-shadow:3px 3px 0 var(--sage);
+  }
+  select{border-radius:999px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--forest) 50%),linear-gradient(135deg,var(--forest) 50%,transparent 50%);background-position:calc(100% - 24px) 55%,calc(100% - 16px) 55%;background-size:8px 8px;background-repeat:no-repeat;padding-right:44px}
+  input:hover,select:hover{border-color:var(--canopy)}
+  input:focus,select:focus{outline:3px solid var(--amber);outline-offset:2px;border-color:var(--black);box-shadow:3px 3px 0 var(--amber)}
+  input:disabled,select:disabled{opacity:.5;cursor:not-allowed}
+  .check{
+    flex-direction:row;align-items:center;gap:12px;text-transform:none;letter-spacing:0;
+    font-size:.98rem;font-weight:600;color:var(--ink);cursor:pointer;
+    background:var(--paper);border:2px solid var(--black);border-radius:999px;padding:11px 16px;
+  }
+  .check input{appearance:none;width:26px;height:26px;flex:none;border-radius:50%;border:2px solid var(--black);background:var(--paper);display:grid;place-items:center;cursor:pointer}
+  .check input::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--canopy);transform:scale(0);transition:transform .15s ease}
+  .check input:checked::before{transform:scale(1)}
+  .check input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+  .form-actions{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .form-note{font-size:.88rem;color:#3d5546}
+
+  /* TABLE — ruled ledger under canopy */
+  .table-scroll{overflow-x:auto;border:2px solid var(--black);border-radius:18px 18px 18px 6px;box-shadow:8px 8px 0 var(--sage);background:var(--paper)}
+  table{width:100%;border-collapse:collapse;min-width:520px;font-size:.98rem}
+  caption{text-align:left;padding:16px 18px 6px;font-weight:800;color:var(--forest)}
+  thead th{
+    text-align:left;text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;
+    background:var(--black);color:#fff;padding:13px 18px;
+  }
+  tbody td{padding:15px 18px;border-top:2px solid var(--pale);color:#243b2d}
+  tbody tr:nth-child(even){background:#eef3e4}
+  tbody tr:hover{background:var(--pale)}
+  td.status{font-weight:800;color:var(--forest);white-space:nowrap}
+  td.status::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--moss);border:2px solid var(--black);margin-right:9px;vertical-align:1px}
+  td.project{font-weight:700;color:var(--ink)}
+
+  /* FOOTER — black block, ruled top */
+  footer{background:var(--black);color:var(--cream);border-top:6px solid var(--canopy);padding:38px 0 42px}
+  .footer-inner{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;align-items:flex-start}
+  .footer-brand{background:var(--forest);color:#fff;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:11px 16px;border-radius:0 999px 999px 0;box-shadow:4px 4px 0 var(--amber)}
+  footer p{color:#e8e2cf}
+  footer .hours{margin-top:8px;color:var(--sage);font-size:.92rem}
+
+  .no-top{padding-top:0}
+  .foot-addr{margin-top:16px}
+
+  /* RESPONSIVE — 390px, single column, no overlap */
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr}
+    .hero-copy{padding:42px 22px 36px}
+    .hero h1{font-size:2.3rem}
+    .hero-photo{min-height:250px;position:relative;height:260px}
+    .cards,.pricing{grid-template-columns:1fr}
+    .price-card.featured{transform:none}
+    form{grid-template-columns:1fr}
+    .form-panel{padding:24px 18px;box-shadow:6px 6px 0 var(--forest)}
+    section{padding:44px 0}
+    .header-bar{gap:12px}
+    nav{margin-left:0;width:100%}
+    nav ul{gap:2px}
+    nav a{padding:8px 7px;font-size:.72rem}
+    .btn-small{margin-left:auto}
+    .footer-inner{flex-direction:column}
+    .hero-actions .btn{width:100%;justify-content:flex-start}
+  }
+
+  /* SHOWCASE MOTION LAYER — Forest Canopy */
+  @keyframes forestcanopyWordStaggerIn{
+    from{opacity:0;transform:translateY(.55em)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  @keyframes forestcanopyFirstWordCycle{
+    0%,100%{opacity:1}
+    50%{opacity:.45}
+  }
+  @keyframes forestcanopyRevealIn{
+    from{opacity:0;transform:translateY(.55em)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  .hero h1 .w{
+    display:inline-block;
+    transition:transform .18s ease;
+    animation:forestcanopyWordStaggerIn 463ms cubic-bezier(.25,.8,.35,1) backwards;
+  }
+  /* reverse section order: last word first, 83ms steps backwards */
+  .hero h1 .w:nth-child(6){animation-delay:0ms}
+  .hero h1 .w:nth-child(5){animation-delay:83ms}
+  .hero h1 .w:nth-child(4){animation-delay:166ms}
+  .hero h1 .w:nth-child(3){animation-delay:249ms}
+  .hero h1 .w:nth-child(2){animation-delay:332ms}
+  .hero h1 .w:nth-child(1){
+    animation-delay:415ms,878ms;
+    animation-name:forestcanopyWordStaggerIn,forestcanopyFirstWordCycle;
+    animation-duration:463ms,13s;
+    animation-timing-function:cubic-bezier(.25,.8,.35,1),ease-in-out;
+    animation-iteration-count:1,infinite;
+    animation-fill-mode:backwards,none;
+    will-change:opacity;
+  }
+  .hero:hover h1 .w{transform:translateY(-2px)}
+  /* links underline draws */
+  nav a{position:relative}
+  nav a::after{
+    content:"";position:absolute;left:11px;right:11px;bottom:0;height:3px;
+    background:var(--amber);transform:scaleX(0);transform-origin:left center;
+    transition:transform .28s cubic-bezier(.25,.8,.35,1);
+  }
+  nav a:hover::after,nav a:focus-visible::after{transform:scaleX(1)}
+  nav a[aria-current="page"]::after{transform:scaleX(1)}
+  /* buttons press + focus */
+  .btn:active{transform:scale(.97)}
+  .btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+  /* scroll reveals: hidden only after JS adds .reveal-init; no-JS stays visible */
+  .reveal-init{opacity:0}
+  .reveal-init.reveal-in{opacity:1;animation:forestcanopyRevealIn 463ms cubic-bezier(.25,.8,.35,1) backwards}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    html{scroll-behavior:auto}
+    .hero h1 .w{opacity:1 !important;transform:none !important}
+    .reveal-init,.reveal-init.reveal-in{opacity:1 !important;transform:none !important}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap header-bar">
+    <a class="wordmark" href="#">Hearthlight Studio</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#" aria-current="page">Home</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-secondary btn-small" href="#contact">Book a consult</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Interior design studio</p>
+      <h1><span class="w">Rooms</span> <span class="w">that</span> <span class="w">feel</span> <span class="w">like</span> <span class="w">morning</span> <span class="w">light.</span></h1>
+      <p>We design calm, practical homes for busy families, from first sketch to final shelf.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact">Start a project</a>
+        <a class="btn btn-secondary" href="#work">See our work</a>
+      </div>
+    </div>
+    <figure class="hero-photo">
+      <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1600&auto=format&fit=crop" alt="Sunlight streaming through a dense green forest canopy of tall trees" width="1600" height="1067">
+      <figcaption>Forest canopy green</figcaption>
+    </figure>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <ul class="cards" data-reveal>
+        <li class="card">
+          <img src="https://images.unsplash.com/photo-1476231682828-37e571bc172f?q=80&w=1200&auto=format&fit=crop" alt="Looking up through green tree canopy leaves toward bright sky" width="1200" height="800">
+          <div class="card-body"><h3>Space planning</h3><p>Layouts that fit how you actually live, not how a catalog imagines it.</p></div>
+        </li>
+        <li class="card">
+          <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=1200&auto=format&fit=crop" alt="Tall green forest trees with sunbeams filtering through woodland" width="1200" height="800">
+          <div class="card-body"><h3>Natural materials</h3><p>Wood, linen, stone and clay, chosen to age well and clean easily.</p></div>
+        </li>
+        <li class="card" id="about">
+          <img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=1200&auto=format&fit=crop" alt="Lush green leaves and dense forest foliage in soft daylight" width="1200" height="800">
+          <div class="card-body"><h3>Lighting design</h3><p>Warm, layered light for early mornings and long evenings.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pricing-band" id="services">
+    <div class="wrap">
+      <ul class="pricing" data-reveal>
+        <li class="price-card"><h3>Refresh</h3><p class="price">$450</p><p>One room, paint, textiles and a new layout.</p></li>
+        <li class="price-card featured"><h3>Whole home</h3><p class="price">$2,400</p><p>Every room, start to finish, one calm plan.</p></li>
+        <li class="price-card"><h3>Consult</h3><p class="price">$95</p><p>One hour, your questions, a written action list.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head" data-reveal><h2>Tell us about your project</h2></div>
+      <div class="form-panel" data-reveal>
+        <form action="#" method="post">
+          <div class="field"><label for="name">Name</label><input type="text" id="name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+          <div class="field full"><label for="type">Project type</label>
+            <select id="type" name="type">
+              <option>One room</option><option>Whole home</option><option>Consult</option>
+            </select>
+          </div>
+          <label class="check field full" for="flex"><input type="checkbox" id="flex" name="flexible"> I have a flexible timeline</label>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Send enquiry</button>
+            <p class="form-note">We reply within two working days.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="no-top">
+    <div class="wrap">
+      <div class="section-head" data-reveal><h2>Recent projects</h2></div>
+      <div class="table-scroll" data-reveal>
+        <table>
+          <caption>Recent projects</caption>
+          <thead><tr><th scope="col">Project</th><th scope="col">Lead</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><td class="project">Maple Street Kitchen</td><td>Ada</td><td class="status">Complete</td></tr>
+            <tr><td class="project">Hillcrest Reading Nook</td><td>Ada</td><td class="status">In progress</td></tr>
+            <tr><td class="project">Sunrise Porch</td><td>Norman</td><td class="status">Complete</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Hearthlight Studio</p>
+      <p class="foot-addr">Hearthlight Studio, Ada, Oklahoma</p>
+      <p class="hours">Open Monday to Friday, 9 to 5.</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){var els=document.querySelectorAll("[data-reveal]");if(!("IntersectionObserver"in window)){return}els.forEach(function(el){el.classList.add("reveal-init")});var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("reveal-in");io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(el){io.observe(el)})})();
+</script>
+</body>
+</html>

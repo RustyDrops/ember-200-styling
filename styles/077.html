@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearthlight Studio — Winter Frost</title>
+<style>
+:root{
+  --ink:#132f3a;
+  --ink-soft:#2e5263;
+  --muted:#3d6577;
+  --ice-50:#f3f8fa;
+  --ice-100:#e6f0f4;
+  --ice-200:#d3e5ec;
+  --ice-300:#aacbd9;
+  --ice-400:#78a8bc;
+  --ice-600:#1b5b74;
+  --ice-700:#144a61;
+  --ice-800:#0f3a4d;
+  --ice-900:#0b2f3f;
+  --white:#ffffff;
+  --radius:24px;
+  --radius-lg:32px;
+  --shadow:0 18px 40px rgba(15,58,77,.14);
+  --shadow-sm:0 8px 22px rgba(15,58,77,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(700px 420px at 15% 0%, rgba(170,203,217,.45), transparent 60%),
+    radial-gradient(800px 500px at 90% 12%, rgba(211,229,236,.7), transparent 60%),
+    linear-gradient(135deg,#f3f8fa 0%,#eaf2f6 48%,#f3f8fa 100%);
+  background-color:var(--ice-50);
+  line-height:1.65;
+  font-size:17px;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background:
+    repeating-linear-gradient(45deg, rgba(27,91,116,.035) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(-45deg, rgba(27,91,116,.035) 0 1px, transparent 1px 26px);
+}
+img{max-width:100%;display:block}
+a{color:var(--ice-700)}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--ice-800);outline-offset:3px;border-radius:6px}
+.wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 24px}
+.kicker{
+  font-family:"Arial Narrow","Liberation Sans Narrow","Helvetica Neue Condensed",Arial,sans-serif;
+  text-transform:uppercase;letter-spacing:.22em;font-weight:700;
+  font-size:.82rem;line-height:1.3;color:var(--ice-700);
+}
+h1,h2,h3{font-family:Arial,Helvetica,sans-serif;font-weight:800;line-height:1.12;color:var(--ink);letter-spacing:-.02em}
+h2{font-size:2rem;text-align:center}
+h3{font-size:1.3rem}
+.diamond{width:9px;height:9px;background:var(--ice-600);transform:rotate(45deg);display:inline-block;flex:none}
+.diamond.sm{width:7px;height:7px;background:var(--ice-400)}
+.diamond.lg{width:12px;height:12px;background:var(--white);border:2px solid var(--ice-600)}
+.rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px auto 0}
+.rule::before,.rule::after{content:"";height:1px;width:72px;background:var(--ice-300)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:1rem;line-height:1.2;
+  padding:16px 30px;border-radius:999px;border:2px solid transparent;
+  cursor:pointer;text-decoration:none;text-align:center;
+  transition:background-color .2s ease,border-color .2s ease,transform .15s ease,box-shadow .2s ease;
+}
+.btn-primary{background:var(--ice-700);color:var(--white);box-shadow:0 10px 24px rgba(20,74,97,.28)}
+.btn-primary:hover{background:var(--ice-800);transform:translateY(-2px);box-shadow:0 14px 28px rgba(20,74,97,.32)}
+.btn-primary:active{background:var(--ice-900);transform:translateY(0)}
+.btn-secondary{background:var(--ice-200);color:var(--ice-900);border-color:var(--ice-400)}
+.btn-secondary:hover{background:var(--ice-300);border-color:var(--ice-600);transform:translateY(-2px)}
+.btn-secondary:active{background:var(--ice-400);color:var(--ice-900);transform:translateY(0)}
+.btn:disabled,.btn[disabled]{background:#b9ccd4;color:#33505e;border-color:#9fb8c2;cursor:not-allowed;transform:none;box-shadow:none}
+.btn:focus-visible{outline:3px solid var(--ice-900);outline-offset:3px}
+.btn-sm{padding:12px 24px;font-size:.95rem}
+header{
+  position:relative;text-align:center;
+  padding:44px 24px 34px;
+  background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(230,240,244,.72));
+  border-bottom:1px solid var(--ice-300);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.wordmark{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.wordmark .brand{
+  font-family:"Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;
+  font-size:2rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ice-900);line-height:1;text-decoration:none;
+}
+.wordmark .studio{display:block;font-size:.72rem;letter-spacing:.34em;color:var(--muted);margin-top:6px}
+nav{margin-top:26px}
+nav ul{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:8px 10px}
+nav a{
+  display:inline-block;padding:10px 18px;border-radius:999px;
+  font-family:"Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;
+  text-transform:uppercase;letter-spacing:.16em;font-weight:700;font-size:.92rem;
+  color:var(--ink-soft);text-decoration:none;border:1px solid transparent;
+  transition:background-color .2s,color .2s,border-color .2s;
+}
+nav a:hover{background:var(--ice-200);color:var(--ice-900);border-color:var(--ice-300)}
+nav a:active{background:var(--ice-300)}
+.header-cta{margin-top:22px;display:flex;justify-content:center}
+header .frost-line{width:min(640px,84%);height:1px;background:linear-gradient(90deg,transparent,var(--ice-400),transparent);margin:26px auto 0}
+.hero{text-align:center;padding:84px 0 0}
+.hero .kicker{display:flex;align-items:center;justify-content:center;gap:14px}
+.hero .kicker::before,.hero .kicker::after{content:"";width:44px;height:1px;background:var(--ice-400)}
+.hero h1{font-size:clamp(2.6rem,6vw,4.4rem);max-width:760px;margin:22px auto 0;text-wrap:balance}
+.hero p{max-width:600px;margin:22px auto 0;font-size:1.18rem;color:var(--ink-soft)}
+.hero .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:36px}
+.hero-figure{margin:56px auto 0;position:relative}
+.hero-figure::before{content:"";position:absolute;inset:-12px;border:1px solid var(--ice-300);border-radius:calc(var(--radius-lg) + 10px);pointer-events:none}
+.hero-figure img{
+  width:100%;height:440px;object-fit:cover;border-radius:var(--radius-lg);
+  border:1px solid var(--ice-300);box-shadow:var(--shadow);
+  filter:saturate(.82) brightness(1.04) contrast(1.02);
+}
+.hero-figure figcaption{margin-top:18px;font-size:.92rem;color:var(--muted)}
+.hero-figure .corner{position:absolute;width:18px;height:18px;border-color:var(--ice-700);border-style:solid;opacity:.9}
+.corner.tl{top:16px;left:16px;border-width:2px 0 0 2px}
+.corner.tr{top:16px;right:16px;border-width:2px 2px 0 0}
+.corner.bl{bottom:52px;left:16px;border-width:0 0 2px 2px}
+.corner.br{bottom:52px;right:16px;border-width:0 2px 2px 0}
+section{padding:96px 0 0}
+.section-intro{text-align:center;max-width:560px;margin:0 auto}
+.section-intro p{margin-top:16px;color:var(--ink-soft);font-size:1.05rem}
+.cards{display:flex;flex-direction:column;gap:28px;margin-top:48px}
+.card{
+  display:grid;grid-template-columns:280px 1fr;overflow:hidden;text-align:left;
+  background:rgba(255,255,255,.92);border:1px solid var(--ice-300);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-sm);
+}
+.card img{width:100%;height:100%;min-height:210px;object-fit:cover;filter:saturate(.8) brightness(1.03)}
+.card-body{padding:34px 36px}
+.card-body .num{
+  font-family:"Arial Narrow",Arial,sans-serif;text-transform:uppercase;letter-spacing:.2em;
+  font-size:.78rem;font-weight:700;color:var(--ice-600);
+  display:flex;align-items:center;gap:10px;margin-bottom:12px;
+}
+.card-body p{margin-top:10px;color:var(--ink-soft);max-width:440px}
+.pricing-list{display:flex;flex-direction:column;gap:24px;margin-top:48px;max-width:640px;margin-left:auto;margin-right:auto}
+.price-card{
+  background:rgba(255,255,255,.94);border:1px solid var(--ice-300);border-radius:var(--radius-lg);
+  padding:36px 40px;text-align:center;box-shadow:var(--shadow-sm);position:relative;
+}
+.price-card.featured{background:var(--ice-800);color:var(--white);border-color:var(--ice-800);box-shadow:var(--shadow)}
+.price-card.featured h3,.price-card.featured .amount{color:var(--white)}
+.price-card.featured p{color:var(--ice-200)}
+.price-card.featured .kicker{color:var(--ice-200)}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;background:var(--ice-200);color:var(--ice-900);
+  font-family:"Arial Narrow",Arial,sans-serif;text-transform:uppercase;letter-spacing:.16em;
+  font-size:.75rem;font-weight:700;padding:6px 14px;border-radius:999px;margin-bottom:14px;
+}
+.amount{font-size:2.6rem;font-weight:800;letter-spacing:-.03em;color:var(--ice-900);line-height:1;margin:14px 0 10px}
+.price-card p{color:var(--ink-soft);max-width:420px;margin:0 auto}
+form{
+  max-width:640px;margin:48px auto 0;background:rgba(255,255,255,.94);
+  border:1px solid var(--ice-300);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:40px;
+}
+.field{margin-bottom:24px}
+label,.check-label{
+  display:block;font-family:"Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;
+  text-transform:uppercase;letter-spacing:.16em;font-weight:700;font-size:.85rem;color:var(--ink-soft);margin-bottom:10px;
+}
+input[type="text"],input[type="email"],select{
+  width:100%;font:inherit;font-size:1rem;color:var(--ink);
+  background:var(--ice-50);border:1.5px solid var(--ice-400);border-radius:16px;
+  padding:15px 18px;appearance:auto;
+}
+input::placeholder{color:var(--muted)}
+input:hover,select:hover{border-color:var(--ice-600)}
+input:focus,select:focus{outline:3px solid var(--ice-700);outline-offset:2px;border-color:var(--ice-700);background:var(--white)}
+.check{display:flex;align-items:flex-start;gap:12px;margin:6px 0 28px}
+.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--ice-700);cursor:pointer}
+.check input:focus-visible{outline:3px solid var(--ice-800);outline-offset:3px}
+.check .check-label{margin:0;text-transform:none;letter-spacing:.01em;font-family:Arial,Helvetica,sans-serif;font-size:1rem;font-weight:400;color:var(--ink);cursor:pointer}
+form .btn{width:100%}
+.table-wrap{margin-top:44px;border:1px solid var(--ice-300);border-radius:var(--radius);overflow:hidden;overflow-x:auto;box-shadow:var(--shadow-sm);background:var(--white)}
+table{width:100%;border-collapse:collapse;min-width:520px;text-align:left}
+th{
+  background:var(--ice-800);color:var(--white);
+  font-family:"Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;
+  text-transform:uppercase;letter-spacing:.16em;font-size:.82rem;font-weight:700;
+  padding:18px 22px;white-space:nowrap;
+}
+td{padding:20px 22px;color:var(--ink-soft);border-top:1px solid var(--ice-200);vertical-align:middle}
+td:first-child{color:var(--ink);font-weight:700}
+tbody tr:nth-child(even){background:var(--ice-100)}
+tbody tr:hover{background:var(--ice-200)}
+.status{display:inline-block;padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:700;white-space:nowrap}
+.status.complete{background:var(--ice-200);color:var(--ice-900);border:1px solid var(--ice-400)}
+.status.progress{background:var(--white);color:var(--ice-800);border:1.5px dashed var(--ice-600)}
+footer{margin-top:110px;padding:0 24px 56px}
+.footer-inner{
+  max-width:920px;margin:0 auto;text-align:center;
+  background:linear-gradient(180deg,var(--ice-800),var(--ice-900));color:var(--white);
+  border-radius:var(--radius-lg);padding:48px 32px 44px;box-shadow:var(--shadow);
+}
+.footer-inner .brand-line{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
+  font-family:"Arial Narrow",Arial,sans-serif;text-transform:uppercase;letter-spacing:.2em;font-weight:800;font-size:1.15rem}
+.footer-inner p{color:var(--ice-200);margin-top:14px}
+.footer-inner .rule::before,.footer-inner .rule::after{background:rgba(255,255,255,.35)}
+/* === SHOWCASE MOTION LAYER — Winter Frost (077) === */
+/* M187 layered cutout reveal, adapted: three depth layers travel
+   29px / 14.5px (half) / 7.25px (quarter) and land exactly on the static layout.
+   Per-element delay step 51ms; odd/even sections alternate the travel distance. */
+@keyframes winterfrostParallaxLayersIn{
+  from{opacity:0;transform:translate3d(0,var(--wf-dist,29px),0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes winterfrostBackgroundDrift{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-6px,6px,0)}
+}
+/* Signature ambient (exactly one): the fixed crystalline background
+   layer drifts 6px over 10s, opposite-feeling to the foreground content. */
+body::before{
+  inset:-8px;
+  will-change:transform;
+  animation:winterfrostBackgroundDrift 10s cubic-bezier(0.25,0.8,0.35,1) 0s infinite alternate;
+}
+/* Hero entrance — back layer quarter, middle layer half, front layer full.
+   204ms max delay + 781ms duration = 985ms total (<= 1.4s). */
+.hero .kicker{
+  --wf-dist:7.25px;
+  animation:winterfrostParallaxLayersIn 781ms cubic-bezier(0.25,0.8,0.35,1) 0ms both;
+}
+.hero h1{
+  --wf-dist:14.5px;
+  animation:winterfrostParallaxLayersIn 781ms cubic-bezier(0.25,0.8,0.35,1) 51ms both;
+}
+.hero>p:not(.kicker){
+  --wf-dist:14.5px;
+  animation:winterfrostParallaxLayersIn 781ms cubic-bezier(0.25,0.8,0.35,1) 102ms both;
+}
+.hero .actions{
+  --wf-dist:14.5px;
+  animation:winterfrostParallaxLayersIn 781ms cubic-bezier(0.25,0.8,0.35,1) 153ms both;
+}
+.hero-figure{
+  --wf-dist:29px;
+  animation:winterfrostParallaxLayersIn 781ms cubic-bezier(0.25,0.8,0.35,1) 204ms both;
+}
+.hero-figure img{will-change:transform}
+/* Scroll reveals (below the fold): same entrance character.
+   Hidden state is gated on .wf-js (added by the inline observer script),
+   so content is fully visible when JavaScript is disabled. */
+.wf-js .wf-reveal:not(.wf-in){
+  opacity:0;
+  transform:translate3d(0,var(--wf-dist,29px),0);
+}
+.wf-reveal.wf-in{
+  animation:winterfrostParallaxLayersIn 781ms cubic-bezier(0.25,0.8,0.35,1) var(--wf-delay,0ms) both;
+}
+/* Alternating odd/even sections: odd travels the full 29px, even half. */
+main section:nth-of-type(odd) .wf-reveal{--wf-dist:29px}
+main section:nth-of-type(even) .wf-reveal{--wf-dist:14.5px}
+footer .wf-reveal{--wf-dist:7.25px}
+/* 51ms stagger steps within each group */
+.cards .card:nth-child(1){--wf-delay:0ms}
+.cards .card:nth-child(2){--wf-delay:51ms}
+.cards .card:nth-child(3){--wf-delay:102ms}
+.pricing-list .price-card:nth-child(1){--wf-delay:0ms}
+.pricing-list .price-card:nth-child(2){--wf-delay:51ms}
+.pricing-list .price-card:nth-child(3){--wf-delay:102ms}
+tbody tr{transition:background-color .2s ease}
+/* Hover micro-interaction: card layers separate — photo and text
+   shift 2px apart (layered cutout feel, transform/opacity only). */
+.card img,.card-body{transition:transform .35s cubic-bezier(0.25,0.8,0.35,1)}
+.card:hover img{transform:translate3d(-2px,0,0)}
+.card:hover .card-body{transform:translate3d(2px,0,0)}
+.price-card{transition:transform .3s cubic-bezier(0.25,0.8,0.35,1),box-shadow .3s ease}
+.price-card:hover{transform:translateY(-3px)}
+.footer-inner{transition:transform .3s cubic-bezier(0.25,0.8,0.35,1)}
+/* Buttons: pressed state (in addition to the existing tonal active colours). */
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn-primary:active{transform:translateY(1px) scale(.98)}
+.btn-secondary:active{transform:translateY(1px) scale(.98)}
+nav a{transition:background-color .2s,color .2s,border-color .2s,transform .15s ease}
+nav a:active{transform:translateY(1px) scale(.97)}
+/* Focus-visible (kept strong on every interactive element). */
+a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ice-800);outline-offset:3px}
+input[type="text"],input[type="email"],select{transition:border-color .2s ease,background-color .2s ease}
+/* Responsive */
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  header{padding:36px 18px 28px}
+  .wordmark{gap:10px}
+  .wordmark .brand{font-size:1.45rem;letter-spacing:.14em}
+  nav a{padding:9px 12px;font-size:.85rem}
+  .hero{padding-top:60px}
+  .hero h1{font-size:2.45rem}
+  .hero p{font-size:1.05rem}
+  .hero-figure img{height:280px}
+  .corner.bl,.corner.br{bottom:64px}
+  section{padding-top:72px}
+  h2{font-size:1.65rem}
+  .card{grid-template-columns:1fr}
+  .card img{height:200px;min-height:0}
+  .card-body{padding:28px 24px}
+  .price-card{padding:32px 24px}
+  form{padding:28px 22px}
+  td,th{padding:16px 16px}
+  footer{margin-top:80px;padding:0 18px 40px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+  body::before{transform:none!important}
+  .hero .kicker,.hero h1,.hero>p:not(.kicker),.hero .actions,.hero-figure,
+  .wf-js .wf-reveal,.wf-reveal.wf-in{
+    opacity:1!important;
+    transform:none!important;
+  }
+  .card:hover img,.card:hover .card-body,.price-card:hover,
+  .btn:hover,.btn:active,nav a:hover,nav a:active{transform:none!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wordmark">
+    <span class="diamond lg" aria-hidden="true"></span>
+    <a class="brand" href="#home">Hearthlight Studio<span class="studio">Interior Design</span></a>
+    <span class="diamond lg" aria-hidden="true"></span>
+  </div>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="header-cta"><a class="btn btn-primary btn-sm" href="#contact">Book a consult</a></div>
+  <div class="frost-line" aria-hidden="true"></div>
+</header>
+
+<main class="wrap" id="home">
+  <section class="hero" style="padding-top:72px">
+    <p class="kicker">Interior design studio</p>
+    <h1>Rooms that feel like morning light.</h1>
+    <p>We design calm, practical homes for busy families, from first sketch to final shelf.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#contact">Start a project</a>
+      <a class="btn btn-secondary" href="#work">See our work</a>
+    </div>
+    <figure class="hero-figure">
+      <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&amp;w=1600&amp;auto=format&amp;fit=crop" alt="Calm living room in cool daylight with a pale blue-grey sofa, light wood, and large windows" width="1600" height="900">
+      <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+      <figcaption>A bright, uncluttered living room washed in cool morning light.</figcaption>
+    </figure>
+  </section>
+
+  <section id="services" aria-labelledby="services-heading">
+    <div class="section-intro">
+      <p class="kicker">What we do</p>
+      <h2 id="services-heading" style="margin-top:14px">Designed around real life</h2>
+      <div class="rule" aria-hidden="true"><span class="diamond"></span></div>
+      <p>Crisp lines, natural textures, and layouts that stay calm under everyday use.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Open-plan living space with pale walls, a light sofa, and clean architectural lines" width="1200" height="800" loading="lazy">
+        <div class="card-body">
+          <p class="num"><span class="diamond sm" aria-hidden="true"></span> 01 — Layout</p>
+          <h3>Space planning</h3>
+          <p>Layouts that fit how you actually live, not how a catalog imagines it.</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Kitchen and living interior with pale stone surfaces, light wood, and soft grey upholstery" width="1200" height="800" loading="lazy">
+        <div class="card-body">
+          <p class="num"><span class="diamond sm" aria-hidden="true"></span> 02 — Materials</p>
+          <h3>Natural materials</h3>
+          <p>Wood, linen, stone and clay, chosen to age well and clean easily.</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Dining room with a wooden table, pendant lights, and large windows filling the room with daylight" width="1200" height="800" loading="lazy">
+        <div class="card-body">
+          <p class="num"><span class="diamond sm" aria-hidden="true"></span> 03 — Light</p>
+          <h3>Lighting design</h3>
+          <p>Warm, layered light for early mornings and long evenings.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="pricing-heading">
+    <div class="section-intro">
+      <p class="kicker">Pricing</p>
+      <h2 id="pricing-heading" style="margin-top:14px">Simple, clear packages</h2>
+      <div class="rule" aria-hidden="true"><span class="diamond"></span></div>
+    </div>
+    <div class="pricing-list">
+      <article class="price-card">
+        <h3>Refresh</h3>
+        <p class="amount">$450</p>
+        <p>One room, paint, textiles and a new layout.</p>
+      </article>
+      <article class="price-card featured">
+        <p class="badge"><span class="diamond sm" aria-hidden="true"></span> Most chosen</p>
+        <h3>Whole home</h3>
+        <p class="amount">$2,400</p>
+        <p>Every room, start to finish, one calm plan.</p>
+      </article>
+      <article class="price-card">
+        <h3>Consult</h3>
+        <p class="amount">$95</p>
+        <p>One hour, your questions, a written action list.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="form-heading">
+    <div class="section-intro">
+      <p class="kicker">Start here</p>
+      <h2 id="form-heading" style="margin-top:14px">Tell us about your project</h2>
+      <div class="rule" aria-hidden="true"><span class="diamond"></span></div>
+    </div>
+    <form action="#" method="post">
+      <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="type">Project type</label>
+        <select id="type" name="type">
+          <option>One room</option>
+          <option>Whole home</option>
+          <option>Consult</option>
+        </select>
+      </div>
+      <div class="check">
+        <input type="checkbox" id="flexible" name="flexible">
+        <label class="check-label" for="flexible">I have a flexible timeline</label>
+      </div>
+      <button class="btn btn-primary" type="submit">Send enquiry</button>
+    </form>
+  </section>
+
+  <section id="about" aria-labelledby="table-heading">
+    <div class="section-intro">
+      <p class="kicker">Recent work</p>
+      <h2 id="table-heading" style="margin-top:14px">Recent projects</h2>
+      <div class="rule" aria-hidden="true"><span class="diamond"></span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Project</th><th scope="col">Lead</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><td>Maple Street Kitchen</td><td>Ada</td><td><span class="status complete">Complete</span></td></tr>
+          <tr><td>Hillcrest Reading Nook</td><td>Ada</td><td><span class="status progress">In progress</span></td></tr>
+          <tr><td>Sunrise Porch</td><td>Norman</td><td><span class="status complete">Complete</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="brand-line"><span class="diamond" style="background:#aacbd9" aria-hidden="true"></span> Hearthlight Studio <span class="diamond" style="background:#aacbd9" aria-hidden="true"></span></div>
+    <div class="rule" aria-hidden="true"><span class="diamond sm" style="background:#aacbd9"></span></div>
+    <p>Hearthlight Studio, Ada, Oklahoma</p>
+    <p>Open Monday to Friday, 9 to 5.</p>
+  </div>
+</footer>
+<script>
+document.documentElement.classList.add('wf-js');
+(function(){
+  var els=document.querySelectorAll('.section-intro, .card, .price-card, form, .table-wrap, .footer-inner');
+  els.forEach(function(el){el.classList.add('wf-reveal');});
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(el){el.classList.add('wf-in');});
+    return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('wf-in');
+        io.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearthlight Studio — Tropical Island</title>
+<style>
+  :root{
+    --ink:#07281b;
+    --deep:#064e35;
+    --green:#0e7a4a;
+    --leaf:#2fa866;
+    --lime:#cde86b;
+    --sand:#fff3d0;
+    --cream:#fffaf0;
+    --paper:#ffffff;
+    --coral:#e85d26;
+    --coral-dark:#c94a1a;
+    --warm:#ffb347;
+    --muted:#33584a;
+    --line:#b9d8c3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:Verdana,Geneva,Tahoma,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.65;
+    font-size:16px;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%}
+  a{color:var(--deep)}
+  :focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+
+  /* HEADER — no visible bar, small inline links in the flow */
+  header{
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;
+    padding:22px 5vw 8px;
+  }
+  .brand{
+    font-weight:700;font-size:1.05rem;letter-spacing:.02em;color:var(--deep);
+    text-decoration:none;margin-right:auto;
+  }
+  .brand::after{content:"✿";color:var(--coral);margin-left:8px;font-size:.9em}
+  nav{display:inline-flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+  nav a{
+    font-size:.82rem;color:var(--muted);text-decoration:none;
+    padding:6px 2px;border-bottom:2px solid transparent;
+  }
+  nav a:hover{color:var(--coral-dark);border-bottom-color:var(--warm)}
+  nav a:active{color:var(--coral-dark)}
+
+  /* BUTTONS — one black block + arrow text links */
+  .btn-primary{
+    display:inline-block;background:#111510;color:#fff;border:2px solid #111510;
+    font-family:inherit;font-weight:700;font-size:.95rem;
+    padding:14px 26px;border-radius:4px;text-decoration:none;cursor:pointer;
+    box-shadow:5px 5px 0 var(--lime);
+    transition:transform .15s ease,background .15s ease,box-shadow .15s ease;
+  }
+  .btn-primary:hover{background:var(--deep);border-color:var(--deep);transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--warm)}
+  .btn-primary:active{background:#000;transform:translate(2px,2px);box-shadow:2px 2px 0 var(--warm)}
+  .btn-primary:disabled{background:#8a9a90;border-color:#8a9a90;color:#e8eee9;cursor:not-allowed;box-shadow:none;transform:none}
+  .btn-primary:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+  header .btn-primary{padding:10px 18px;font-size:.82rem;box-shadow:4px 4px 0 var(--lime)}
+  .arrow-link{
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--coral-dark);font-weight:700;font-size:.98rem;text-decoration:none;
+    border-bottom:3px solid var(--lime);padding:10px 2px;background:none;border-top:0;border-left:0;border-right:0;font-family:inherit;cursor:pointer;
+  }
+  .arrow-link::after{content:"→";font-size:1.15em;transition:transform .15s ease}
+  .arrow-link:hover{color:var(--deep);border-bottom-color:var(--warm)}
+  .arrow-link:hover::after{transform:translateX(5px)}
+  .arrow-link:active{color:#000}
+  .arrow-link:disabled{color:#7d8f84;border-bottom-color:#ccc;cursor:not-allowed}
+  .arrow-link:disabled::after{transform:none}
+
+  main{padding:0 5vw}
+  section{max-width:1180px;margin:0 auto}
+
+  /* HERO — full-width magazine headline */
+  .hero{padding:26px 0 54px;position:relative}
+  .hero::before{
+    content:"";position:absolute;top:6px;right:2%;width:110px;height:110px;border-radius:50%;
+    background:var(--sand);border:2px dashed var(--leaf);z-index:0;
+  }
+  .eyebrow{
+    display:inline-block;background:var(--deep);color:var(--lime);
+    font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    padding:7px 14px;border-radius:999px 999px 999px 4px;margin-bottom:20px;position:relative;z-index:1;
+  }
+  h1{
+    font-size:clamp(2.4rem,6.2vw,4.6rem);line-height:1.08;letter-spacing:-.02em;
+    color:var(--deep);font-weight:700;max-width:12ch;position:relative;z-index:1;
+  }
+  h1 span{color:var(--coral);background:linear-gradient(transparent 68%,var(--lime) 68%)}
+  .hero-grid{
+    display:grid;grid-template-columns:1fr 1.15fr;gap:36px;align-items:start;margin-top:28px;position:relative;z-index:1;
+  }
+  .hero-copy p{font-size:1.08rem;color:var(--muted);max-width:42ch;margin-bottom:26px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center}
+  .hero-note{margin-top:22px;font-size:.8rem;color:var(--green);font-weight:700;letter-spacing:.04em}
+  .hero-photo{position:relative}
+  .hero-photo img{
+    width:100%;height:380px;object-fit:cover;
+    border-radius:200px 200px 18px 18px;border:4px solid var(--deep);
+    box-shadow:10px 10px 0 var(--warm);
+  }
+  .hero-photo figcaption{
+    position:absolute;left:-10px;bottom:16px;background:var(--lime);color:var(--ink);
+    font-size:.75rem;font-weight:700;padding:8px 14px;border-radius:4px 999px 999px 4px;transform:rotate(-2deg);
+  }
+
+  /* FEATURES — magazine multi-column */
+  .features{padding:18px 0 30px}
+  .feature-columns{columns:3 240px;column-gap:22px}
+  .card{
+    break-inside:avoid;display:inline-block;width:100%;margin:0 0 22px;
+    background:var(--paper);border:2px solid var(--line);border-top:8px solid var(--leaf);
+    border-radius:6px 28px 6px 28px;padding:0 0 22px;overflow:hidden;
+    box-shadow:0 6px 0 var(--sand);
+  }
+  .card:nth-child(2){border-top-color:var(--coral);transform:translateY(14px)}
+  .card:nth-child(3){border-top-color:var(--warm)}
+  .card img{width:100%;height:150px;object-fit:cover}
+  .card h3,.card p{padding-left:22px;padding-right:22px}
+  .card h3{font-size:1.15rem;color:var(--deep);margin:18px 0 8px;line-height:1.3}
+  .card p{color:var(--muted);font-size:.93rem}
+
+  /* PRICING */
+  .pricing{padding:36px 0 10px}
+  .pricing-row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .price-card{
+    background:var(--sand);border:2px solid var(--warm);border-radius:22px;padding:28px 24px;
+  }
+  .price-card:nth-child(2){background:var(--deep);color:#fff;border-color:var(--deep);border-radius:22px 22px 22px 4px;transform:rotate(-1deg)}
+  .price-card h3{font-size:1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--coral-dark)}
+  .price-card:nth-child(2) h3{color:var(--lime)}
+  .price{font-size:2rem;font-weight:700;color:var(--deep);margin:10px 0 8px}
+  .price-card:nth-child(2) .price{color:#fff}
+  .price-card p{font-size:.92rem;color:var(--muted)}
+  .price-card:nth-child(2) p{color:#d6ecd9}
+
+  /* FORM */
+  .enquiry{padding:44px 0}
+  .form-panel{
+    background:var(--deep);border-radius:28px 8px 28px 8px;padding:36px;color:#fff;
+    display:grid;grid-template-columns:1fr 1.4fr;gap:32px;box-shadow:8px 8px 0 var(--lime);
+  }
+  .form-panel h2{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.25;color:#fff}
+  .form-panel h2::after{content:"";display:block;width:64px;height:6px;background:var(--coral);border-radius:99px;margin-top:16px}
+  .form-side p{color:#cfe8d4;font-size:.95rem;margin-top:16px;max-width:34ch}
+  form{display:grid;gap:16px}
+  label{font-size:.82rem;font-weight:700;letter-spacing:.04em;color:var(--lime);display:block;margin-bottom:6px}
+  input[type="text"],input[type="email"],select{
+    width:100%;font-family:inherit;font-size:1rem;color:var(--ink);
+    background:var(--cream);border:2px solid var(--lime);border-radius:12px;padding:13px 15px;
+  }
+  input[type="text"]:focus,input[type="email"]:focus,select:focus{outline:3px solid var(--coral);outline-offset:2px;border-color:var(--coral)}
+  .check{display:flex;gap:12px;align-items:flex-start;font-size:.92rem;color:#fff;font-weight:400;letter-spacing:0;text-transform:none}
+  .check input{width:20px;height:20px;accent-color:var(--coral);flex:none;margin-top:3px}
+  .check label{margin:0;color:#fff;font-weight:400}
+  form .btn-primary{justify-self:start;box-shadow:5px 5px 0 var(--coral)}
+
+  /* TABLE */
+  .projects{padding:10px 0 52px}
+  .projects h2{font-size:clamp(1.5rem,3vw,2rem);color:var(--deep);margin-bottom:18px}
+  .projects h2::after{content:" ✿";color:var(--coral);font-size:.7em}
+  .table-wrap{overflow-x:auto;border:2px solid var(--deep);border-radius:18px;background:#fff}
+  table{border-collapse:collapse;width:100%;min-width:480px;font-size:.94rem}
+  caption{text-align:left;padding:14px 18px;font-weight:700;color:var(--deep);background:var(--sand)}
+  th{background:var(--deep);color:var(--lime);text-align:left;padding:14px 18px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+  td{padding:15px 18px;color:var(--muted);border-top:1px solid var(--line);vertical-align:middle}
+  td:first-child{color:var(--ink);font-weight:700}
+  tbody tr:nth-child(even){background:#f2f8ec}
+  tbody tr:hover{background:var(--sand)}
+  td:last-child{white-space:nowrap}
+  td:last-child::before{content:"● ";color:var(--leaf);font-size:.7em}
+  tbody tr td:last-child{color:var(--deep);font-weight:700}
+  tbody tr:nth-child(2) td:last-child::before{color:var(--coral)}
+
+  /* FOOTER */
+  footer{
+    background:var(--deep);color:#eaf6ec;padding:38px 5vw 30px;border-radius:28px 28px 0 0;
+    display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center;
+  }
+  footer .foot-brand{font-weight:700;color:var(--lime)}
+  footer p{font-size:.88rem;color:#cfe8d4}
+
+  /* SHOWCASE MOTION LAYER — Tropical Island */
+  @keyframes tropicalislandRiseCascadeIn{
+    from{opacity:0;transform:translateY(10px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  @keyframes tropicalislandRiseCardOffset{
+    from{opacity:0;transform:translateY(24px)}
+    to{opacity:1;transform:translateY(14px)}
+  }
+  @keyframes tropicalislandRisePriceOffset{
+    from{opacity:0;transform:translateY(10px) rotate(-1deg)}
+    to{opacity:1;transform:rotate(-1deg)}
+  }
+  @keyframes tropicalislandShadowSwell{
+    0%,100%{box-shadow:10px 10px 0 var(--warm)}
+    50%{box-shadow:18px 18px 0 var(--warm)}
+  }
+  header{animation:tropicalislandRiseCascadeIn 834ms cubic-bezier(0.22,1,0.36,1) backwards}
+  .hero .eyebrow{animation:tropicalislandRiseCascadeIn 834ms cubic-bezier(0.22,1,0.36,1) backwards;animation-delay:64ms}
+  .hero h1{animation:tropicalislandRiseCascadeIn 834ms cubic-bezier(0.22,1,0.36,1) backwards;animation-delay:128ms}
+  .hero-copy p{animation:tropicalislandRiseCascadeIn 834ms cubic-bezier(0.22,1,0.36,1) backwards;animation-delay:192ms}
+  .hero-actions{animation:tropicalislandRiseCascadeIn 834ms cubic-bezier(0.22,1,0.36,1) backwards;animation-delay:256ms}
+  .hero-copy .hero-note{animation:tropicalislandRiseCascadeIn 834ms cubic-bezier(0.22,1,0.36,1) backwards;animation-delay:320ms}
+  .hero-photo{animation:tropicalislandRiseCascadeIn 834ms cubic-bezier(0.22,1,0.36,1) backwards;animation-delay:384ms;will-change:transform}
+  .hero-photo img{animation:tropicalislandShadowSwell 11s ease-in-out infinite}
+
+  /* Scroll reveals: hidden state gated on .js so content stays visible without JavaScript.
+     Stagger: pricing row (0/64/128ms) before features (192/256/320ms), 64ms steps. */
+  .js .reveal{opacity:0}
+  .js .reveal.revealed{opacity:1;animation:tropicalislandRiseCascadeIn 834ms cubic-bezier(0.22,1,0.36,1) backwards}
+  .pricing .price-card.revealed{animation-delay:0ms}
+  .pricing .price-card:nth-child(2).revealed{animation-name:tropicalislandRisePriceOffset;animation-delay:64ms}
+  .pricing .price-card:nth-child(3).revealed{animation-delay:128ms}
+  .features .card.revealed{animation-delay:192ms}
+  .features .card:nth-child(2).revealed{animation-name:tropicalislandRiseCardOffset;animation-delay:256ms}
+  .features .card:nth-child(3).revealed{animation-delay:320ms}
+  .enquiry .form-panel.revealed{animation-delay:64ms}
+  .projects h2.revealed{animation-delay:64ms}
+  .projects .table-wrap.revealed{animation-delay:128ms}
+
+  /* Hover / micro-interactions */
+  .card,.price-card{transition:transform 220ms ease,box-shadow 220ms ease}
+  .card:hover{transform:translateY(-4px);box-shadow:0 12px 0 var(--sand)}
+  .card:nth-child(2):hover{transform:translateY(10px)}
+  .price-card:hover{transform:translateY(-4px);box-shadow:0 16px 28px rgba(6,78,53,.16)}
+  .price-card:nth-child(2):hover{transform:translateY(-4px) rotate(-1deg)}
+  nav a,.brand,.arrow-link{transition:background-color 220ms ease,color 220ms ease,border-color 220ms ease}
+  nav a:hover,.brand:hover{background:var(--sand);border-radius:6px}
+  .arrow-link:hover{background:var(--sand)}
+  .arrow-link:active{transform:translateY(1px)}
+  nav a:focus-visible,.arrow-link:focus-visible,.brand:focus-visible{background:var(--sand)}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .js .reveal,.js .reveal.revealed{opacity:1 !important;transform:none !important}
+    .card:nth-child(2){transform:translateY(14px) !important}
+    .price-card:nth-child(2){transform:rotate(-1deg) !important}
+  }
+
+  @media (max-width:720px){
+    header{padding:18px 20px 4px}
+    main{padding:0 20px}
+    .hero-grid,.form-panel{grid-template-columns:1fr}
+    .pricing-row{grid-template-columns:1fr}
+    .hero-photo img{height:260px}
+    .hero-photo figcaption{left:8px}
+    .card:nth-child(2){transform:none}
+    .price-card:nth-child(2){transform:none}
+    .form-panel{padding:26px 20px}
+    h1{font-size:2.45rem}
+    .feature-columns{columns:1}
+  }
+  @media (max-width:720px){
+    .features .card:nth-child(2).revealed{animation-name:tropicalislandRiseCascadeIn}
+    .pricing .price-card:nth-child(2).revealed{animation-name:tropicalislandRiseCascadeIn}
+    .card:nth-child(2):hover{transform:translateY(-4px)}
+    .price-card:nth-child(2):hover{transform:translateY(-4px)}
+  }
+  @media (max-width:720px) and (prefers-reduced-motion: reduce){
+    .card:nth-child(2),.price-card:nth-child(2){transform:none !important}
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#">Hearthlight Studio</a>
+  <nav aria-label="Primary">
+    <a href="#">Home</a>
+    <a href="#">Work</a>
+    <a href="#">Services</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </nav>
+  <a class="btn-primary" href="#enquiry">Book a consult</a>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="eyebrow">Interior design studio</span>
+    <h1>Rooms that feel like <span>morning light.</span></h1>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p>We design calm, practical homes for busy families, from first sketch to final shelf.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#enquiry">Start a project</a>
+          <a class="arrow-link" href="#work">See our work</a>
+        </div>
+        <p class="hero-note">Tropical greens ✿ Warm timber ✿ Easy living</p>
+      </div>
+      <figure class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1800&auto=format&fit=crop" alt="Turquoise tropical island beach with white sand and palm shade under bright morning sky">
+        <figcaption>Island light, at home</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="features" aria-label="Services">
+    <div class="feature-columns">
+      <article class="card reveal">
+        <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?q=80&w=1200&auto=format&fit=crop" alt="Tropical resort palms and pool surrounded by vibrant green foliage">
+        <h3>Space planning</h3>
+        <p>Layouts that fit how you actually live, not how a catalog imagines it.</p>
+      </article>
+      <article class="card reveal">
+        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=1200&auto=format&fit=crop" alt="Palm trees leaning over a tropical island lagoon with vibrant green leaves">
+        <h3>Natural materials</h3>
+        <p>Wood, linen, stone and clay, chosen to age well and clean easily.</p>
+      </article>
+      <article class="card reveal">
+        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=1200&auto=format&fit=crop" alt="Aerial view of a tropical island with turquoise water, white sand and green palms">
+        <h3>Lighting design</h3>
+        <p>Warm, layered light for early mornings and long evenings.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="pricing" aria-label="Pricing">
+    <div class="pricing-row">
+      <article class="price-card reveal">
+        <h3>Refresh</h3>
+        <p class="price">$450</p>
+        <p>One room, paint, textiles and a new layout.</p>
+      </article>
+      <article class="price-card reveal">
+        <h3>Whole home</h3>
+        <p class="price">$2,400</p>
+        <p>Every room, start to finish, one calm plan.</p>
+      </article>
+      <article class="price-card reveal">
+        <h3>Consult</h3>
+        <p class="price">$95</p>
+        <p>One hour, your questions, a written action list.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="enquiry" id="enquiry">
+    <div class="form-panel reveal">
+      <div class="form-side">
+        <h2>Tell us about your project</h2>
+        <p>Calm, practical homes for busy families — from first sketch to final shelf.</p>
+      </div>
+      <form action="#" method="post">
+        <div>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" autocomplete="name" required>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+        <div>
+          <label for="type">Project type</label>
+          <select id="type" name="type">
+            <option>One room</option>
+            <option>Whole home</option>
+            <option>Consult</option>
+          </select>
+        </div>
+        <div class="check">
+          <input type="checkbox" id="flexible" name="flexible">
+          <label for="flexible">I have a flexible timeline</label>
+        </div>
+        <button class="btn-primary" type="submit">Send enquiry</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="projects" id="work">
+    <h2 class="reveal">Recent projects</h2>
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr><th>Project</th><th>Designer</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Maple Street Kitchen</td><td>Ada</td><td>Complete</td></tr>
+          <tr><td>Hillcrest Reading Nook</td><td>Ada</td><td>In progress</td></tr>
+          <tr><td>Sunrise Porch</td><td>Norman</td><td>Complete</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <p class="foot-brand">Hearthlight Studio, Ada, Oklahoma</p>
+    <p>Open Monday to Friday, 9 to 5.</p>
+  </div>
+  <a class="arrow-link" href="#enquiry" style="color:var(--lime)">Book a consult</a>
+</footer>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('revealed')});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){entry.target.classList.add('revealed');io.unobserve(entry.target);}
+    });
+  },{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>
+
+

@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearthlight Studio — Embossed Leather</title>
+<style>
+  :root{
+    --ink:#2a1a10;
+    --ink-soft:#4a3320;
+    --cream:#f4ead3;
+    --cream-2:#eadfc2;
+    --parchment:#efe3c8;
+    --tan:#b07a45;
+    --saddle:#8a5a33;
+    --cognac:#9c6536;
+    --espresso:#241509;
+    --espresso-2:#35200f;
+    --highlight:rgba(255,248,220,.55);
+    --shadow-dark:rgba(20,10,4,.08);
+    --stitch:#d9b77c;
+    --radius:28px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:Georgia,"Times New Roman",Times,serif;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 18% 8%, rgba(176,122,69,.28), transparent 34%),
+      radial-gradient(circle at 84% 22%, rgba(138,90,51,.22), transparent 30%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 1px, transparent 1px 5px),
+      linear-gradient(160deg,#2b190c,#1d1107 58%,#2a180b);
+    min-height:100vh;
+    line-height:1.55;
+  }
+  /* leather grain overlay */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+    background-image:
+      radial-gradient(rgba(255,225,170,.07) 1px, transparent 1.4px),
+      radial-gradient(rgba(0,0,0,.16) 1px, transparent 1.4px);
+    background-size:7px 7px,11px 11px;background-position:0 0,3px 5px;
+  }
+  .page{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:22px 22px 0}
+
+  /* ---------- NAV : split bar ---------- */
+  header.site-header{
+    position:relative;
+    display:flex;align-items:center;gap:22px;flex-wrap:wrap;
+    padding:16px 22px 18px;
+    color:var(--cream);
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 2px, transparent 2px 6px),
+      linear-gradient(180deg,#6f4423,#4a2b14 55%,#5b371c);
+    border:2px solid #2e1a0b;
+    border-radius:18px;
+    box-shadow:inset 0 2px 0 rgba(255,220,160,.35), inset 0 -3px 6px rgba(0,0,0,.45), 0 14px 28px rgba(0,0,0,.45);
+  }
+  header.site-header::after{
+    content:"";position:absolute;inset:7px;border:2px dashed var(--stitch);
+    border-radius:12px;pointer-events:none;opacity:.9;
+  }
+  .brand{
+    font-size:1.45rem;font-weight:bold;letter-spacing:.02em;color:#fdf3d8;line-height:1.1;
+    text-shadow:0 1px 0 rgba(255,240,200,.25), 0 -1px 2px rgba(0,0,0,.7);
+    margin-right:auto;padding-left:6px;
+  }
+  .brand em{color:#eecf92;font-style:italic;font-weight:normal}
+  nav.main-nav ul{display:flex;align-items:center;gap:6px;list-style:none;flex-wrap:wrap}
+  nav.main-nav a{
+    color:var(--cream);text-decoration:none;font-size:.98rem;padding:8px 12px;border-radius:999px;
+    text-shadow:0 -1px 1px rgba(0,0,0,.65);
+  }
+  nav.main-nav a:hover{background:rgba(244,234,211,.14);text-decoration:underline;text-underline-offset:4px}
+  nav.main-nav a:active{transform:translateY(1px)}
+
+  /* ---------- BUTTONS : tonal filled, large radius ---------- */
+  .btn{
+    display:inline-block;font-family:inherit;font-size:1rem;font-weight:bold;cursor:pointer;
+    text-decoration:none;text-align:center;border-radius:999px;
+    padding:15px 30px;border:2px solid #2e1a0b;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn-primary{
+    color:#fff7e0;
+    background:linear-gradient(180deg,#a8743f,#7c4f27 60%,#8a5a33);
+    box-shadow:inset 0 2px 0 rgba(255,230,180,.5), inset 0 -3px 5px rgba(0,0,0,.35), 0 6px 14px rgba(30,16,5,.4);
+    text-shadow:0 -1px 1px rgba(0,0,0,.5);
+  }
+  .btn-primary:hover{background:linear-gradient(180deg,#bb874e,#8f5e30 60%,#9c6536);transform:translateY(-2px)}
+  .btn-primary:active{transform:translateY(1px);box-shadow:inset 0 3px 6px rgba(0,0,0,.45)}
+  .btn-secondary{
+    color:var(--ink);
+    background:linear-gradient(180deg,#f7eed2,#e3d3ab);
+    box-shadow:inset 0 2px 0 #fffdf2, inset 0 -3px 5px rgba(120,82,40,.35), 0 6px 14px rgba(30,16,5,.28);
+  }
+  .btn-secondary:hover{background:linear-gradient(180deg,#fff8e2,#eedcae);transform:translateY(-2px)}
+  .btn-secondary:active{transform:translateY(1px)}
+  .btn-nav{
+    color:#fff7e0;padding:12px 24px;font-size:.95rem;
+    background:linear-gradient(180deg,#3d2612,#241509);
+    border-color:#140a03;
+    box-shadow:inset 0 2px 0 rgba(255,220,160,.35), inset 0 -2px 4px rgba(0,0,0,.6), 0 5px 10px rgba(0,0,0,.4);
+  }
+  .btn-nav:hover{background:linear-gradient(180deg,#54341a,#2e1a0b);transform:translateY(-1px)}
+  .btn-nav:active{transform:translateY(1px)}
+  .btn:disabled,.btn.disabled{
+    opacity:.45;cursor:not-allowed;transform:none;filter:grayscale(.4);
+    box-shadow:inset 0 2px 4px rgba(0,0,0,.3);
+  }
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+    outline:3px dashed #ffdf8a;outline-offset:3px;
+  }
+  .btn:focus-visible{outline:3px dashed #7a4a12;outline-offset:3px}
+
+  main{display:block}
+
+  /* ---------- HERO : split-screen, contrasting halves ---------- */
+  .hero{
+    margin-top:22px;display:grid;grid-template-columns:1.02fr .98fr;
+    border:2px solid #1c0f05;border-radius:26px;overflow:hidden;
+    box-shadow:0 22px 44px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,240,200,.4);
+    background:var(--cream);
+  }
+  .hero-copy{
+    position:relative;padding:52px 46px 48px;
+    background:
+      radial-gradient(circle at 20% 15%, rgba(176,122,69,.16), transparent 45%),
+      repeating-linear-gradient(0deg, rgba(120,80,40,.035) 0 1px, transparent 1px 4px),
+      linear-gradient(165deg,#f7efd8,#eadfc0 70%,#e7d6b0);
+    color:var(--ink);
+  }
+  .hero-copy::after{
+    content:"";position:absolute;inset:12px;border:2px dashed #a97c46;border-radius:18px;pointer-events:none;
+  }
+  .eyebrow{
+    font-style:italic;font-size:1.02rem;letter-spacing:.14em;text-transform:uppercase;color:#6f4423;
+    margin-bottom:16px;text-shadow:0 1px 0 var(--highlight);
+  }
+  .eyebrow::after{content:"";display:block;width:64px;border-top:3px dashed #a97c46;margin-top:10px}
+  h1{
+    font-size:clamp(2.4rem,4.6vw,4rem);line-height:1.05;font-weight:bold;letter-spacing:-.01em;margin-bottom:20px;
+    color:#2a180a;text-shadow:0 1px 0 rgba(255,250,230,.8), 0 2px 3px rgba(90,55,20,.25);
+  }
+  h1 em{font-style:italic;color:#7c4a20}
+  .hero-copy p{font-size:1.18rem;color:#3d2812;max-width:32rem;margin-bottom:32px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;position:relative;z-index:1}
+  .hero-photo{
+    position:relative;min-height:440px;background:#2b190c;
+  }
+  .hero-photo img.main{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+    filter:sepia(.22) saturate(.92) contrast(1.04);
+  }
+  .hero-photo::after{
+    content:"";position:absolute;inset:14px;border:2px dashed rgba(246,230,190,.95);border-radius:14px;pointer-events:none;
+    box-shadow:inset 0 0 0 2px rgba(30,16,5,.35);
+  }
+  .hero-inset{
+    position:absolute;left:22px;bottom:22px;width:44%;max-width:230px;z-index:2;
+    border:3px solid #f0e2bc;border-radius:14px;overflow:hidden;
+    box-shadow:0 12px 24px rgba(0,0,0,.55), inset 0 0 0 2px #2e1a0b;
+    transform:rotate(-2deg);background:#2b190c;
+  }
+  .hero-inset img{width:100%;height:150px;object-fit:cover;display:block;filter:sepia(.18)}
+  .hero-caption{
+    position:absolute;right:22px;bottom:22px;z-index:2;max-width:210px;
+    background:linear-gradient(180deg,#4a2b14,#2e1a0b);color:#f7ecd0;
+    border:2px solid #180b03;border-radius:12px;padding:10px 14px;font-style:italic;font-size:.88rem;line-height:1.35;
+    box-shadow:inset 0 1px 0 rgba(255,220,160,.4), 0 10px 20px rgba(0,0,0,.5);
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section.block{margin-top:26px}
+  .section-head{padding:0 4px 16px;color:var(--cream)}
+  .section-head h2{
+    font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.15;color:#fdf3d8;
+    text-shadow:0 -1px 2px rgba(0,0,0,.75), 0 1px 0 rgba(255,230,180,.22);
+  }
+  .section-head h2 em{font-style:italic;color:#eecf92}
+  .section-head p{color:#e8d9b8;font-style:italic;margin-top:6px}
+
+  /* cards — debossed leather panels */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{
+    position:relative;padding:34px 28px 30px;border-radius:20px;color:var(--ink);
+    background:
+      radial-gradient(circle at 25% 12%, rgba(255,246,215,.5), transparent 50%),
+      repeating-linear-gradient(90deg, rgba(120,80,40,.03) 0 1px, transparent 1px 5px),
+      linear-gradient(170deg,#f2e6c8,#e2d0a8);
+    border:2px solid #3a2210;
+    box-shadow:inset 0 2px 0 rgba(255,250,230,.8), inset 0 -4px 8px rgba(110,70,30,.25), 0 14px 26px rgba(0,0,0,.42);
+  }
+  .card::after{content:"";position:absolute;inset:9px;border:2px dashed #a97c46;border-radius:14px;pointer-events:none}
+  .card .num{
+    display:inline-block;font-style:italic;font-weight:bold;color:#fff3d0;background:linear-gradient(180deg,#7c4f27,#4a2b14);
+    border:2px solid #2e1a0b;border-radius:999px;padding:4px 14px;margin-bottom:16px;font-size:.9rem;
+    box-shadow:inset 0 1px 0 rgba(255,220,160,.5);
+  }
+  .card h3{font-size:1.45rem;margin-bottom:10px;color:#2e1a0b;text-shadow:0 1px 0 rgba(255,250,230,.85)}
+  .card h3 em{font-style:italic;color:#7c4a20}
+  .card p{color:#43301b;font-size:1.02rem}
+
+  /* pricing */
+  .pricing .card{text-align:left}
+  .price{font-size:2.2rem;font-weight:bold;color:#2e1a0b;line-height:1;margin:8px 0 12px;text-shadow:0 1px 0 rgba(255,250,230,.85)}
+  .price span{font-size:1rem;font-style:italic;font-weight:normal;color:#6f4423}
+  .pricing .card.featured{
+    background:
+      radial-gradient(circle at 30% 10%, rgba(255,220,160,.22), transparent 50%),
+      linear-gradient(170deg,#5b371c,#33200f 65%,#40260f);
+    color:#f7ecd0;border-color:#180b03;
+    box-shadow:inset 0 2px 0 rgba(255,220,160,.4), inset 0 -4px 8px rgba(0,0,0,.5), 0 18px 30px rgba(0,0,0,.5);
+    transform:translateY(-6px);
+  }
+  .pricing .card.featured::after{border-color:var(--stitch)}
+  .pricing .card.featured h3{color:#fdf3d8;text-shadow:0 -1px 2px rgba(0,0,0,.7)}
+  .pricing .card.featured h3 em{color:#eecf92}
+  .pricing .card.featured p{color:#ecdfc2}
+  .pricing .card.featured .price{color:#fff3d0;text-shadow:0 -1px 2px rgba(0,0,0,.7)}
+  .pricing .card.featured .price span{color:#e8cf9a}
+  .tag{
+    display:inline-block;font-style:italic;font-size:.85rem;color:#fff3d0;margin-bottom:10px;
+    background:#7c4f27;border:2px dashed #eecf92;border-radius:999px;padding:3px 12px;
+  }
+
+  /* form — inset wells */
+  .form-panel{
+    position:relative;padding:38px 36px 34px;border-radius:22px;color:var(--ink);
+    background:
+      radial-gradient(circle at 15% 10%, rgba(176,122,69,.18), transparent 45%),
+      linear-gradient(165deg,#f5ecd2,#e6d5ae);
+    border:2px solid #2e1a0b;
+    box-shadow:inset 0 2px 0 rgba(255,250,230,.85), inset 0 -4px 10px rgba(110,70,30,.22), 0 16px 30px rgba(0,0,0,.45);
+  }
+  .form-panel::after{content:"";position:absolute;inset:10px;border:2px dashed #a97c46;border-radius:16px;pointer-events:none}
+  .form-panel h2{font-size:1.9rem;margin-bottom:8px;color:#2e1a0b;text-shadow:0 1px 0 rgba(255,250,230,.85)}
+  .form-panel h2 em{font-style:italic;color:#7c4a20}
+  .form-panel>p{color:#4a3320;font-style:italic;margin-bottom:24px}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:18px;position:relative;z-index:1}
+  .field{display:flex;flex-direction:column;gap:7px}
+  .field.full{grid-column:1/-1}
+  label{font-weight:bold;color:#33200f;font-size:.98rem}
+  label em{font-style:italic;font-weight:normal;color:#6f4423}
+  input[type="text"],input[type="email"],select{
+    font-family:inherit;font-size:1rem;color:var(--ink);
+    padding:14px 16px;border-radius:14px;border:2px solid #6f4a26;
+    background:linear-gradient(180deg,#fdf8e7,#f0e3c0);
+    box-shadow:inset 0 3px 6px rgba(90,55,20,.28), inset 0 -1px 0 rgba(255,255,255,.7);
+  }
+  input::placeholder{color:#8a6f4d;font-style:italic}
+  input:hover,select:hover{border-color:#8a5a33}
+  .check{
+    grid-column:1/-1;display:flex;align-items:center;gap:12px;font-weight:normal;cursor:pointer;
+    background:rgba(255,250,230,.55);border:2px dashed #a97c46;border-radius:14px;padding:13px 16px;
+  }
+  .check input{width:22px;height:22px;accent-color:#7c4f27;flex:none;cursor:pointer}
+  form .btn{justify-self:start;margin-top:2px}
+
+  /* table — ledger */
+  .table-panel{
+    border-radius:20px;overflow:hidden;border:2px solid #180b03;
+    box-shadow:inset 0 1px 0 rgba(255,220,160,.35), 0 16px 30px rgba(0,0,0,.45);
+    background:linear-gradient(180deg,#4a2b14,#2e1a0b);
+  }
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;color:#f7ecd0;min-width:520px}
+  caption,th,td{text-align:left;padding:16px 20px}
+  caption{font-size:1.5rem;font-weight:bold;color:#fdf3d8;padding:20px 20px 14px;text-shadow:0 -1px 2px rgba(0,0,0,.7)}
+  caption em{font-style:italic;color:#eecf92;font-weight:normal}
+  thead th{
+    font-style:italic;font-weight:normal;letter-spacing:.06em;text-transform:uppercase;font-size:.82rem;color:#eecf92;
+    border-top:2px dashed var(--stitch);border-bottom:2px dashed var(--stitch);
+    background:rgba(0,0,0,.22);
+  }
+  tbody td{border-bottom:1px dashed rgba(238,207,146,.45);color:#f2e6c8}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:rgba(244,234,211,.09)}
+  td.status{font-style:italic;color:#ffe9b0;white-space:nowrap}
+  td.project{font-weight:bold;color:#fdf3d8}
+
+  /* footer */
+  footer.site-footer{
+    position:relative;margin:26px 0 24px;padding:30px 28px 28px;text-align:center;
+    color:#f0e2bc;border-radius:18px;border:2px solid #180b03;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0 2px, transparent 2px 6px),
+      linear-gradient(180deg,#3a2210,#201205);
+    box-shadow:inset 0 2px 0 rgba(255,220,160,.3), inset 0 -3px 6px rgba(0,0,0,.5), 0 14px 26px rgba(0,0,0,.45);
+  }
+  footer.site-footer::before{content:"";position:absolute;left:24px;right:24px;top:9px;border-top:2px dashed var(--stitch)}
+  footer .f-brand{font-size:1.25rem;font-weight:bold;color:#fdf3d8;text-shadow:0 -1px 2px rgba(0,0,0,.8)}
+  footer .f-brand em{font-style:italic;color:#eecf92;font-weight:normal}
+  footer p{margin-top:6px;color:#e6d3a3;font-style:italic}
+
+  @media (max-width:820px){
+    .hero{grid-template-columns:1fr}
+    .hero-photo{min-height:300px}
+    .cards{grid-template-columns:1fr}
+    .pricing .card.featured{transform:none}
+    form{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){
+    .page{padding:14px 12px 0}
+    header.site-header{padding:18px 16px 20px;gap:12px}
+    .brand{margin-right:0;font-size:1.25rem}
+    nav.main-nav{width:100%}
+    nav.main-nav ul{gap:2px}
+    nav.main-nav a{padding:7px 9px;font-size:.92rem}
+    .btn-nav{width:100%}
+    .hero-copy{padding:38px 24px 34px}
+    h1{font-size:2.35rem}
+    .hero-actions .btn{width:100%}
+    .hero-photo{min-height:260px}
+    .hero-inset{width:46%;left:14px;bottom:14px}
+    .hero-inset img{height:105px}
+    .hero-caption{display:none}
+    .card,.form-panel{padding-left:22px;padding-right:22px}
+    form .btn{width:100%}
+    caption,th,td{padding:13px 14px}
+  }
+
+  /* ---------- SHOWCASE MOTION LAYER : embossed leather shimmer ---------- */
+  @keyframes embossedleatherShimmerWipeIn{
+    0%{opacity:0;transform:translateY(14px)}
+    100%{opacity:1;transform:translateY(0)}
+  }
+  @keyframes embossedleatherShimmerSweep{
+    0%{opacity:0;transform:translateX(-240%) skewX(-18deg)}
+    18%{opacity:1}
+    72%{opacity:1}
+    100%{opacity:0;transform:translateX(460%) skewX(-18deg)}
+  }
+  @keyframes embossedleatherAmbientShine{
+    0%{transform:translateX(-240%) skewX(-18deg)}
+    14%{transform:translateX(460%) skewX(-18deg)}
+    100%{transform:translateX(460%) skewX(-18deg)}
+  }
+  .hero{position:relative}
+  .hero::before{
+    content:"";position:absolute;top:-18%;bottom:-18%;left:0;width:32%;z-index:3;pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(255,246,212,.55) 42%,rgba(255,220,160,.72) 50%,rgba(255,246,212,.55) 58%,transparent);
+    transform:translateX(-240%) skewX(-18deg);
+    animation:embossedleatherShimmerSweep 977ms cubic-bezier(0.34,1.3,0.64,1) both;
+  }
+  .hero-photo{will-change:transform,opacity}
+  .hero-photo::before{
+    content:"";position:absolute;top:-18%;bottom:-18%;left:0;width:34%;z-index:1;pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(255,246,212,.34) 45%,rgba(255,226,170,.5) 52%,transparent);
+    transform:translateX(-240%) skewX(-18deg);
+    will-change:transform;
+    animation:embossedleatherAmbientShine 11s linear infinite;
+  }
+  .hero-copy>*{
+    animation:embossedleatherShimmerWipeIn 977ms cubic-bezier(0.34,1.3,0.64,1) both;
+  }
+  .hero-copy>*:nth-child(1){animation-delay:0ms}
+  .hero-copy>*:nth-child(2){animation-delay:57ms}
+  .hero-copy>*:nth-child(3){animation-delay:114ms}
+  .hero-copy>*:nth-child(4){animation-delay:171ms}
+  .hero-photo{
+    animation:embossedleatherShimmerWipeIn 977ms cubic-bezier(0.34,1.3,0.64,1) both;
+    animation-delay:57ms;
+  }
+
+  /* scroll reveals: hidden only when JS has added .js (visible with no JS) */
+  .js .reveal{
+    opacity:0;
+    transform:translateY(16px);
+    transition:opacity 977ms cubic-bezier(0.34,1.3,0.64,1),transform 977ms cubic-bezier(0.34,1.3,0.64,1);
+  }
+  .js .reveal.is-visible{opacity:1;transform:translateY(0)}
+  .js .pricing .card.featured.reveal.is-visible{transform:translateY(-6px)}
+  /* features row before pricing row: 57ms steps */
+  .js #services .card:nth-child(1){transition-delay:0ms}
+  .js #services .card:nth-child(2){transition-delay:57ms}
+  .js #services .card:nth-child(3){transition-delay:114ms}
+  .js .pricing .card:nth-child(1){transition-delay:171ms}
+  .js .pricing .card:nth-child(2){transition-delay:228ms}
+  .js .pricing .card:nth-child(3){transition-delay:285ms}
+
+  /* buttons: shimmer sweep on hover, press state retained above */
+  .btn{position:relative;overflow:hidden}
+  .btn::after{
+    content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:38%;pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(255,248,220,.62),transparent);
+    transform:translateX(-220%) skewX(-18deg);
+    transition:transform .65s cubic-bezier(0.34,1.3,0.64,1);
+  }
+  .btn:hover::after{transform:translateX(360%) skewX(-18deg)}
+  .btn:active{transform:translateY(1px) scale(.98)}
+
+  /* cards: photo-style shine pass on hover */
+  .card{overflow:hidden}
+  .card::before{
+    content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:36%;z-index:0;pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(255,248,220,.5),transparent);
+    transform:translateX(-240%) skewX(-18deg);
+    transition:transform .8s cubic-bezier(0.34,1.3,0.64,1);
+  }
+  .card:hover::before{transform:translateX(380%) skewX(-18deg)}
+  .card>*{position:relative;z-index:1}
+  .card::after{z-index:2}
+
+  /* hero inset keeps its resting rotation above the ambient shine */
+  .hero-inset{z-index:2}
+
+  a:focus-visible,button:focus-visible{outline:3px dashed #ffdf8a;outline-offset:3px}
+  .btn:focus-visible{outline:3px dashed #7a4a12;outline-offset:3px}
+
+  @media (max-width:820px){
+    .js .pricing .card.featured.reveal.is-visible{transform:none}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{
+      animation:none !important;
+      transition:none !important;
+      scroll-behavior:auto !important;
+    }
+    html{scroll-behavior:auto !important}
+    .js .reveal,.js .reveal.is-visible{opacity:1 !important;transform:none !important}
+    .hero-copy>*,.hero-photo,.hero::before,.hero-photo::before{opacity:1}
+    .pricing .card.featured.reveal.is-visible{transform:translateY(-6px) !important}
+  }
+  @media (prefers-reduced-motion: reduce) and (max-width:820px){
+    .pricing .card.featured.reveal.is-visible{transform:none !important}
+  }
+</style>
+<script>document.documentElement.classList.add('js');document.addEventListener('DOMContentLoaded',function(){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');o.unobserve(e.target);}});},{threshold:0.15,rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.reveal').forEach(function(el){o.observe(el);});});</script>
+</head>
+<body>
+<div class="page">
+
+  <header class="site-header">
+    <div class="brand">Hearthlight <em>Studio</em></div>
+    <nav class="main-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="btn btn-nav" href="#contact">Book a consult</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-copy">
+        <p class="eyebrow">Interior design studio</p>
+        <h1>Rooms that feel like <em>morning light.</em></h1>
+        <p>We design calm, practical homes for busy families, from first sketch to final shelf.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Start a project</a>
+          <a class="btn btn-secondary" href="#work">See our work</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img class="main" src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1600&auto=format&fit=crop" alt="Warm sitting room with a dark leather sofa, timber panelling and soft morning light">
+        <div class="hero-inset">
+          <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=900&auto=format&fit=crop" alt="Reading corner with a tan leather chair, linen cushion and wooden side table">
+        </div>
+        <p class="hero-caption">Saddle-stitched, softened by years of evenings at home.</p>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="block" id="services" aria-label="Services">
+      <div class="section-head reveal">
+        <h2>Made to be <em>touched</em> daily</h2>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <span class="num">No. 1</span>
+          <h3>Space <em>planning</em></h3>
+          <p>Layouts that fit how you actually live, not how a catalog imagines it.</p>
+        </article>
+        <article class="card reveal">
+          <span class="num">No. 2</span>
+          <h3>Natural <em>materials</em></h3>
+          <p>Wood, linen, stone and clay, chosen to age well and clean easily.</p>
+        </article>
+        <article class="card reveal">
+          <span class="num">No. 3</span>
+          <h3>Lighting <em>design</em></h3>
+          <p>Warm, layered light for early mornings and long evenings.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="block pricing" id="about" aria-label="Pricing">
+      <div class="section-head reveal">
+        <h2>Clear pricing, <em>no surprises</em></h2>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <h3>Refresh</h3>
+          <p class="price">$450 <span>per room</span></p>
+          <p>One room, paint, textiles and a new layout.</p>
+        </article>
+        <article class="card featured reveal">
+          <span class="tag">Most chosen</span>
+          <h3>Whole <em>home</em></h3>
+          <p class="price">$2,400 <span>start to finish</span></p>
+          <p>Every room, start to finish, one calm plan.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Consult</h3>
+          <p class="price">$95 <span>per hour</span></p>
+          <p>One hour, your questions, a written action list.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FORM -->
+    <section class="block form-panel reveal" id="contact" aria-label="Contact form">
+      <h2>Tell us about your <em>project</em></h2>
+      <p>Write a few lines below — we reply within two working days.</p>
+      <form action="#" method="post">
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+        </div>
+        <div class="field full">
+          <label for="project-type">Project type</label>
+          <select id="project-type" name="project-type">
+            <option>One room</option>
+            <option>Whole home</option>
+            <option>Consult</option>
+          </select>
+        </div>
+        <label class="check" for="flexible">
+          <input type="checkbox" id="flexible" name="flexible-timeline">
+          <span>I have a flexible timeline</span>
+        </label>
+        <button class="btn btn-primary" type="submit">Send enquiry</button>
+      </form>
+    </section>
+
+    <!-- TABLE -->
+    <section class="block" id="work" aria-label="Recent projects">
+      <div class="table-panel reveal">
+        <div class="table-wrap">
+          <table>
+            <caption>Recent <em>projects</em></caption>
+            <thead>
+              <tr><th scope="col">Project</th><th scope="col">Lead</th><th scope="col">Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="project">Maple Street Kitchen</td><td>Ada</td><td class="status">Complete</td></tr>
+              <tr><td class="project">Hillcrest Reading Nook</td><td>Ada</td><td class="status">In progress</td></tr>
+              <tr><td class="project">Sunrise Porch</td><td>Norman</td><td class="status">Complete</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer reveal">
+    <p class="f-brand">Hearthlight <em>Studio</em>, Ada, Oklahoma</p>
+    <p>Open Monday to Friday, 9 to 5.</p>
+  </footer>
+
+</div>
+</body>
+</html>
+
+
+
+
+
