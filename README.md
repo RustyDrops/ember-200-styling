@@ -2,7 +2,9 @@
 
 **200 website styles, each with its own motion — made with Ember 1.1.**
 
-Browse it live: open `index.html` (or the GitHub Pages site for this repo) and click any style. Every style opens as its own full page in `styles/NNN.html`.
+Browse all 200 styles live: **Live site: https://rustydrops.github.io/ember-200-styling/**
+
+Or open `index.html` locally and click any style. Every style opens as its own full page in `styles/NNN.html`.
 
 ## What this is
 
