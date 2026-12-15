@@ -78,15 +78,6 @@
   .count{font-size:14px; color:#8b949e; white-space:nowrap}
   .count b{color:#f0f6fc; font-weight:600}
 
-  .pills{display:flex; gap:8px; flex-wrap:wrap; margin-top:16px}
-  .pill{
-    font-family:var(--sans); font-size:13px; font-weight:500; cursor:pointer;
-    border:1px solid var(--dark-line); background:var(--dark-2); color:#d6deeb;
-    border-radius:999px; padding:4px 13px; line-height:1.6;
-    transition:background .12s ease, color .12s ease, border-color .12s ease;
-  }
-  .pill:hover{background:#21262d; border-color:#3d444d; color:#fff}
-  .pill.is-active{background:var(--green); border-color:rgba(31,111,51,.9); color:#fff}
 
   /* ---------- list box ---------- */
   .box{
@@ -175,29 +166,6 @@
     <span class="count" id="count">Showing <b>200</b> of 200 styles</span>
   </div>
 
-  <div class="pills" id="pills" role="group" aria-label="Filter by category">
-<button class="pill is-active" data-filter="all" type="button">All 200</button>
-    <button class="pill" data-filter="Modern and minimalist" type="button">Modern and minimalist</button>
-    <button class="pill" data-filter="Premium and luxury" type="button">Premium and luxury</button>
-    <button class="pill" data-filter="Technology and SaaS" type="button">Technology and SaaS</button>
-    <button class="pill" data-filter="Futuristic and science fiction" type="button">Futuristic and science fiction</button>
-    <button class="pill" data-filter="Retro and vintage" type="button">Retro and vintage</button>
-    <button class="pill" data-filter="Artistic and experimental" type="button">Artistic and experimental</button>
-    <button class="pill" data-filter="Depth and material effects" type="button">Depth and material effects</button>
-    <button class="pill" data-filter="Nature and organic" type="button">Nature and organic</button>
-    <button class="pill" data-filter="Gaming and entertainment" type="button">Gaming and entertainment</button>
-    <button class="pill" data-filter="Professional and corporate" type="button">Professional and corporate</button>
-    <button class="pill" data-filter="Editorial and publishing" type="button">Editorial and publishing</button>
-    <button class="pill" data-filter="E-commerce and retail" type="button">E-commerce and retail</button>
-    <button class="pill" data-filter="Cultural and historical" type="button">Cultural and historical</button>
-    <button class="pill" data-filter="Playful and expressive" type="button">Playful and expressive</button>
-    <button class="pill" data-filter="Industrial and urban" type="button">Industrial and urban</button>
-    <button class="pill" data-filter="Dark and atmospheric" type="button">Dark and atmospheric</button>
-    <button class="pill" data-filter="Light and soft" type="button">Light and soft</button>
-    <button class="pill" data-filter="Technical and data-driven" type="button">Technical and data-driven</button>
-    <button class="pill" data-filter="Specialized visual systems" type="button">Specialized visual systems</button>
-    <button class="pill" data-filter="Accessibility and adaptive systems*" type="button">Accessibility and adaptive systems*</button>
-  </div>
 
   <div class="box">
     <div class="box-head"><b>styles/</b><span>200 files</span><span class="mono">each opens as its own page · thumbnails show the settled first screen</span></div>
@@ -1803,7 +1771,7 @@
         <span class="chev" aria-hidden="true">&rsaquo;</span>
       </a>
     </div>
-    <div class="empty" id="empty">No styles match. <b>Clear the search or pick another category.</b></div>
+    <div class="empty" id="empty">No styles match. <b>Clear the search.</b></div>
   </div>
 </main>
 
@@ -1818,16 +1786,12 @@ const q = document.getElementById('q');
 const rows = [...document.querySelectorAll('.row')];
 const count = document.getElementById('count');
 const empty = document.getElementById('empty');
-const pills = [...document.querySelectorAll('.pill')];
-let activeCat = 'all';
 
 function apply(){
   const term = q.value.trim().toLowerCase();
   let shown = 0;
   for (const r of rows){
-    const okCat = activeCat === 'all' || r.dataset.cat === activeCat;
-    const okTerm = !term || r.dataset.search.includes(term);
-    const show = okCat && okTerm;
+    const show = !term || r.dataset.search.includes(term);
     r.style.display = show ? '' : 'none';
     if (show) shown++;
   }
@@ -1835,20 +1799,10 @@ function apply(){
   empty.style.display = shown ? 'none' : 'block';
 }
 q.addEventListener('input', apply);
-pills.forEach(p => p.addEventListener('click', () => {
-  pills.forEach(x => x.classList.toggle('is-active', x === p));
-  activeCat = p.dataset.filter;
-  apply();
-}));
 </script>
 <script src="thumbs-data/thumbs-01.js"></script>
 <script src="thumbs-data/thumbs-02.js"></script>
 <script src="thumbs-data/thumbs-03.js"></script>
-<script src="thumbs-data/thumbs-04.js"></script>
-<script src="thumbs-data/thumbs-05.js"></script>
-<script src="thumbs-data/thumbs-06.js"></script>
-<script src="thumbs-data/thumbs-07.js"></script>
-<script src="thumbs-data/thumbs-08.js"></script>
 <script>
 document.querySelectorAll('img[data-thumb]').forEach(function(im){var u=window.THUMBS&&window.THUMBS[im.getAttribute('data-thumb')];if(u){im.loading='eager';im.src=u;}});
 </script>
